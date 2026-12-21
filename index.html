@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>英文稿术语检查</title>
+<meta name="claude:search" content="A checker for English translations of Chinese articles. Paste the Chinese source and the English draft to flag missing official product names, banned spellings, wrong capitalization, leftover Chinese, full-width punctuation and untranslated Chinese comments in code, then fix the simple ones in one click or copy a revision prompt for an AI. Blue and white look with a blue header band, plus a navy dark look. Also called a terminology QA tool or translation linter.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&display=swap" media="print" onload="this.media='all'">
+<script>try{const v=JSON.parse(localStorage.getItem('tc.v1.look'));if(v==='light'||v==='dark')document.documentElement.dataset.look=v}catch(e){}</script>
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#fff,#0b1433);--panel:light-dark(#fff,#121d48);--field:light-dark(#fff,#0e1839);--tint:light-dark(#f2f7ff,#14215a);
+--band:light-dark(#1772f6,#13235f);--line:light-dark(#dde6f5,#2a3876);--rule:light-dark(#b9d1fb,#34468c);
+--ink:light-dark(#121212,#eef1ff);--mute:light-dark(#5e6a84,#aab4de);
+--acc:light-dark(#1772f6,#6ea8ff);--accbg:light-dark(#1772f6,#2f6fe8);--soft:light-dark(#ebf3ff,#1b2d6e);
+--err:light-dark(#e2362f,#ff6b5b);--warn:light-dark(#c26a00,#ffbe4d);
+--hl-err:light-dark(#ffdfdb,#ff6b5b);--hl-warn:light-dark(#ffeeb8,#ffd166);--mk:light-dark(#121212,#0b1433);
+--on-c:light-dark(#fff,#0b1433);
+--sans:-apple-system,BlinkMacSystemFont,"Helvetica Neue","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,"PingFang SC","Microsoft YaHei",monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root[data-look=light]{color-scheme:light}:root[data-look=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--sans);overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:max(4vw,16px)}
+.band{background:var(--band);color:#fff;padding-block:24px 22px}
+.hrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 20px}
+h1{font:800 clamp(30px,4.4vw,42px)/1.1 var(--sans);margin:0}
+.lede{color:rgba(255,255,255,.9);margin:8px 0 0;max-width:64ch}
+.seg{display:inline-flex;border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:3px;gap:2px}
+.seg button{min-height:36px;border:0;background:none;padding:0 14px;border-radius:999px;font-size:14px;color:#fff}
+.seg button:hover{background:rgba(255,255,255,.15)}
+.seg button[aria-pressed=true]{background:#fff;color:#1772f6;font-weight:700}
+.lib{border-bottom:1px solid var(--line);padding-block:12px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#libInfo{font-weight:600;margin-right:auto}
+button{display:inline-flex;align-items:center;justify-content:center;gap:8px;font:500 15px/1.2 var(--sans);min-height:44px;padding:0 16px;border-radius:6px;border:1px solid transparent;background:var(--soft);color:var(--acc);cursor:pointer}
+button:hover{border-color:var(--acc)}
+.pri{background:var(--accbg);border-color:var(--accbg);color:#fff;font-weight:600}
+.pri:hover{filter:brightness(1.1)}
+.quiet{background:none;color:var(--mute);text-decoration:underline;text-underline-offset:3px;padding-inline:6px}
+.quiet:hover{border-color:transparent;color:var(--acc)}
+button:disabled{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.msg{margin:8px 0 0;color:var(--mute);font-size:14px}
+.msg:empty{display:none}
+.msg.bad{color:var(--err)}
+#pasteBox{margin-top:12px}
+#libText{height:140px}
+.fmt{color:var(--mute);font-size:14px}
+.fmt summary{min-height:40px;color:var(--acc);font-weight:500}
+.fmt ul{margin:0 0 10px;padding-left:20px}
+main.wrap{display:grid;gap:28px 40px;padding-block:24px 64px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:980px){main.wrap{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}}
+label{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;font-weight:700;font-size:17px;margin:0 0 8px}
+label small{font-weight:400;color:var(--mute);font-size:14px}
+textarea{display:block;width:100%;font:15px/1.6 var(--mono);background:var(--field);color:var(--ink);border:1px solid var(--line);border-radius:6px;padding:12px 14px;resize:vertical}
+textarea:focus{border-color:var(--acc);outline:none;box-shadow:0 0 0 3px var(--soft)}
+#zh{height:200px}#en{height:360px}
+.gap{height:22px}
+.sample{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px;margin-bottom:18px;border-radius:6px;background:var(--tint);border:1px solid var(--rule);font-size:15px}
+.note{color:var(--mute);font-size:14px;margin:8px 0 0}
+.box{margin-top:12px;padding:14px;border:1px solid var(--line);border-radius:6px;background:var(--tint)}
+.box textarea{height:220px;margin:8px 0;font-size:14px}
+.box strong{font-size:16px}
+#res{border-top:1px solid var(--line);padding-top:14px}
+@media(min-width:980px){#res{border-top:0;padding-top:0}}
+#verdict{font:800 clamp(30px,4vw,42px)/1.1 var(--sans);margin:0 0 6px}
+#verdict.err{color:var(--err)}#verdict.ok{color:var(--acc)}
+#sub{color:var(--mute);margin:0 0 16px}
+.fixbar{display:grid;gap:12px;padding:16px;border-radius:6px;background:var(--tint);border:1px solid var(--rule);margin-bottom:16px}
+.fixbar b{display:block;font-size:18px;line-height:1.3}
+.fixbar span{display:block;color:var(--mute);font-size:14px;margin-top:2px}
+#chips{display:flex;flex-wrap:wrap;gap:6px}
+#chips button{min-height:36px;padding:0 12px;border-radius:999px;font-size:14px;background:none;border-color:var(--line);color:var(--ink)}
+#chips button:hover{border-color:var(--acc)}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.grp{margin-top:24px}
+.grp h3{display:flex;flex-wrap:wrap;align-items:center;gap:10px;font:700 19px/1.3 var(--sans);margin:0;padding-bottom:8px;border-bottom:2px solid var(--rule)}
+.lvl{font:600 13px/1 var(--sans);padding:5px 8px;border-radius:4px;background:var(--c);color:var(--on-c)}
+.lvl.w{background:none;color:var(--c);box-shadow:inset 0 0 0 1.5px var(--c)}
+.grp>p{color:var(--mute);font-size:14px;margin:8px 0 4px}
+.grp.flash h3{background:var(--soft)}
+.it{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:4px 0}
+.tx{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:8px 6px;margin:0 -6px;border-radius:6px;font:inherit;min-height:0}
+button.tx:hover{background:var(--tint)}
+.meta{display:block;color:var(--mute);font-size:13px;margin-bottom:3px}
+.tx code{font:14px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+mark{background:var(--h);color:var(--mk);border-radius:3px;padding:0 2px}
+.sug{display:block;font-size:14px;font-weight:600;margin-top:4px}
+.fix{min-height:38px;padding:0 14px;font-size:14px;font-weight:600;color:var(--acc);border-color:var(--acc);background:none;border-radius:999px}
+.fix:hover{background:var(--accbg);border-color:var(--accbg);color:#fff}
+#terms{margin-top:26px}
+#terms summary{font-weight:700;font-size:17px;border-bottom:2px solid var(--rule)}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--mute);font-weight:500}
+td:nth-child(2){font-family:var(--mono)}
+.s-ok{color:var(--acc)}.s-err{color:var(--err);font-weight:700}.s-warn{color:var(--warn);font-weight:700}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+</style>
+</head>
+<body>
+<header><div class="band"><div class="wrap">
+<div class="hrow">
+<h1>英文稿术语检查</h1>
+<div class="seg" id="look" role="group" aria-label="外观"><button type="button" data-v="light">浅色</button><button type="button" data-v="dark">深色</button><button type="button" data-v="auto" title="跟随系统外观">自动</button></div>
+</div>
+<p class="lede">粘贴中文原文和英文稿，自动检查产品名写法和常见翻译错误，能直接改的一键修好。检查在本页面里完成，稿件不会上传。</p>
+</div></div>
+<div class="wrap">
+<div class="lib">
+<div class="bar">
+<span id="libInfo"></span>
+<button id="pasteBtn" type="button">粘贴表格</button>
+<button id="fileBtn" type="button">导入 CSV</button>
+<input type="file" id="libFile" accept=".csv,.tsv,.txt" hidden>
+<button id="resetLib" type="button" hidden>恢复示例词库</button>
+</div>
+<div id="pasteBox" hidden>
+<label for="libText">粘贴词库 <small>从飞书表格、Excel 复制的内容，或 CSV 内容（含表头）</small></label>
+<textarea id="libText" spellcheck="false" placeholder="在 Excel 或飞书表格里选中整张表复制，粘贴到这里"></textarea>
+<div class="bar" style="margin-top:8px"><button id="pasteGo" class="pri" type="button">确认导入</button><button id="pasteCancel" type="button">取消</button></div>
+</div>
+<p id="libMsg" class="msg" role="status"></p>
+<details class="fmt"><summary>词库表格格式（维护用）</summary>
+<ul>
+<li>必填列：中文、英文（表头含这两个词即可识别）。</li>
+<li>选填列：类别、SKU、别名、禁用写法、锁定级别、备注。多个别名或禁用写法用 | 隔开。</li>
+<li>同一个中文只能对应一个英文。表格里有冲突时不会导入，会列出冲突的行号。</li>
+<li>锁定级别填「硬锁定」（写法和大小写必须一致）或「参考」（只做提示）。留空时，类别含「通用」的按参考处理，其余按硬锁定；填了其他写法会在导入时提示。</li>
+<li>推荐做法：在 Excel 或飞书表格里选中整张表复制，点「粘贴表格」导入。也可以导入 CSV 文件，Excel 另存时选「CSV UTF-8」最稳妥。</li>
+</ul>
+<button id="tplBtn" type="button">复制模板</button>
+</details>
+</div>
+</div></header>
+<main class="wrap">
+<section>
+<div id="sampleNote" class="sample"><span>当前是示例稿，英文里故意留了几处错误，可以先试试一键修复。</span><button id="sampleClear" class="pri" type="button">清空示例，开始检查</button></div>
+<label for="zh">中文原文 <small>选填，贴了才能查漏用的官方译名</small></label>
+<textarea id="zh" spellcheck="false" placeholder="粘贴中文原文"></textarea>
+<div class="bar" style="margin-top:10px"><button id="promptBtn" type="button">生成翻译提示词</button></div>
+<div id="promptBox" class="box" hidden>
+<strong>翻译提示词</strong>
+<p class="note" id="promptNote"></p>
+<textarea id="promptText" readonly spellcheck="false"></textarea>
+<div class="bar"><button id="copyBtn" class="pri" type="button">复制提示词</button><button id="promptClose" type="button">收起</button></div>
+</div>
+<div class="gap"></div>
+<label for="en">英文稿 <small>含代码时，在代码前后各加一行 ``` 识别更准</small></label>
+<textarea id="en" spellcheck="false" placeholder="粘贴英文稿，自动开始检查"></textarea>
+<div class="bar" style="margin-top:10px">
+<button id="copyEn" type="button">复制英文稿</button>
+<button id="clearBtn" type="button">清空英文稿</button>
+<button id="undoBtn" type="button" hidden>恢复刚才的稿件</button>
+<button id="sampleBtn" type="button">填入示例稿</button>
+</div>
+</section>
+<section id="res" aria-live="polite">
+<p id="verdict"></p>
+<p id="sub"></p>
+<div id="fixbar" class="fixbar" hidden>
+<div><b id="fixHead"></b><span id="fixSub"></span></div>
+<div class="bar"><button id="fixAllBtn" class="pri" type="button">一键修复</button><button id="aiBtn" type="button">复制给 AI 改</button><button id="fixCopy" class="pri" type="button" hidden>复制英文稿</button><button id="fixUndo" class="quiet" type="button" hidden>撤销修复</button></div>
+</div>
+<div id="aiBox" class="box" hidden>
+<strong>发给 AI 的修改说明</strong>
+<p class="note" id="aiNote"></p>
+<textarea id="aiText" readonly spellcheck="false"></textarea>
+<div class="bar"><button id="aiCopy" type="button">重新复制</button><button id="aiClose" type="button">收起</button></div>
+</div>
+<div id="chips"></div>
+<div id="groups"></div>
+<details id="terms" hidden><summary id="termsSum"></summary><div class="scroll"><table><thead><tr><th>中文</th><th>官方英文</th><th>原文次数</th><th>检查结果</th></tr></thead><tbody id="termsBody"></tbody></table></div></details>
+</section>
+</main>
+<script id="term-lib" type="application/json">{"ver":"2026-12-21-08290be","date":"2026-12-21","t":1797845455,"src":["terms.csv","https://cdn.jsdelivr.net/gh/MakerCommunity/dfrobot-glossary@main/terms.csv","https://raw.githubusercontent.com/MakerCommunity/dfrobot-glossary/main/terms.csv"],"ents":[{"zh":"DFRobot","en":"DFRobot","cat":"品牌/系列","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"行空板","en":"UNIHIKER","cat":"品牌/系列","sku":"","alias":[],"bad":["Xingkong Board","Xingkongban"],"lock":"hard"},{"zh":"行空板 K10","en":"UNIHIKER K10","cat":"产品/硬件","sku":"DFR0992","alias":["行空板K10","K10"],"bad":["Xingkong K10"],"lock":"hard"},{"zh":"行空板 M10","en":"UNIHIKER M10","cat":"产品/硬件","sku":"DFR0706","alias":["行空板M10"],"bad":["Xingkong M10"],"lock":"hard"},{"zh":"二哈识图","en":"HUSKYLENS","cat":"品牌/系列","sku":"SEN0305","alias":[],"bad":["Erha"],"lock":"hard"},{"zh":"二哈识图 2","en":"HUSKYLENS 2","cat":"产品/硬件","sku":"SEN0638","alias":["二哈识图2"],"bad":[],"lock":"hard"},{"zh":"萤火虫","en":"FireBeetle","cat":"品牌/系列","sku":"","alias":["FireBeetle"],"bad":[],"lock":"hard"},{"zh":"Beetle","en":"Beetle","cat":"品牌/系列","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"麦昆","en":"Maqueen","cat":"品牌/系列","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"拿铁熊猫","en":"LattePanda","cat":"品牌/系列","sku":"","alias":["LattePanda"],"bad":[],"lock":"hard"},{"zh":"Gravity","en":"Gravity","cat":"品牌/系列","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion","en":"Fermion","cat":"品牌/系列","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"造物粒子","en":"BOSON","cat":"品牌/系列","sku":"","alias":["Boson"],"bad":[],"lock":"hard"},{"zh":"Mind+","en":"Mind+","cat":"软件","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"PinPong","en":"PinPong","cat":"软件","sku":"","alias":["PinPong 库"],"bad":[],"lock":"hard"},{"zh":"DFRduino","en":"DFRduino","cat":"品牌/系列","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"Romeo","en":"Romeo","cat":"品牌/系列","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"Bluno","en":"Bluno","cat":"品牌/系列","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"DFPlayer","en":"DFPlayer","cat":"品牌/系列","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"micro:bit","en":"micro:bit","cat":"第三方","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"Arduino","en":"Arduino","cat":"第三方","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"树莓派","en":"Raspberry Pi","cat":"第三方","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"人脸识别","en":"face recognition","cat":"功能名/二哈识图","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"物体追踪","en":"object tracking","cat":"功能名/二哈识图","sku":"","alias":["物体跟踪","目标跟踪"],"bad":[],"lock":"soft"},{"zh":"物体识别","en":"object recognition","cat":"功能名/二哈识图","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"巡线","en":"line tracking","cat":"功能名/二哈识图","sku":"","alias":["巡线追踪","循迹"],"bad":[],"lock":"soft"},{"zh":"颜色识别","en":"color recognition","cat":"功能名/二哈识图","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"标签识别","en":"tag recognition","cat":"功能名/二哈识图","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"物体分类","en":"object classification","cat":"功能名/二哈识图","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"麦昆工程队","en":"Maqueen Mechanic","cat":"产品/硬件","sku":"ROB0156","alias":[],"bad":[],"lock":"hard"},{"zh":"切诺基","en":"Cherokey","cat":"产品/硬件","sku":"ROB0117","alias":[],"bad":[],"lock":"hard"},{"zh":"虫虫机器人","en":"Insectbot","cat":"产品/硬件","sku":"KIT0090","alias":[],"bad":[],"lock":"hard"},{"zh":"SCI采集模块","en":"SCI DAQ","cat":"产品/硬件","sku":"DFR0999","alias":["SCI 采集模块"],"bad":[],"lock":"hard"},{"zh":"英伟达","en":"NVIDIA","cat":"第三方","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"思岚","en":"SLAMTEC","cat":"第三方","sku":"","alias":[],"bad":[],"lock":"hard"},{"zh":"舵机","en":"servo","cat":"通用技术术语","sku":"","alias":[],"bad":["steering gear","steering engine"],"lock":"soft"},{"zh":"减速电机","en":"geared motor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"直流电机","en":"DC motor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"步进电机","en":"stepper motor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"电机驱动","en":"motor driver","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"继电器","en":"relay","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"蜂鸣器","en":"buzzer","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"电位器","en":"potentiometer","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"数码管","en":"segment display","cat":"通用技术术语","sku":"","alias":[],"bad":["digital tube"],"lock":"soft"},{"zh":"点阵屏","en":"LED matrix","cat":"通用技术术语","sku":"","alias":["点阵显示屏"],"bad":[],"lock":"soft"},{"zh":"灯带","en":"LED strip","cat":"通用技术术语","sku":"","alias":[],"bad":["light belt"],"lock":"soft"},{"zh":"灯环","en":"LED ring","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"杜邦线","en":"jumper wire","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"面包板","en":"breadboard","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"排针","en":"pin header","cat":"通用技术术语","sku":"","alias":[],"bad":["row needle"],"lock":"soft"},{"zh":"跳线帽","en":"jumper cap","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"超声波传感器","en":"ultrasonic sensor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"温湿度传感器","en":"temperature and humidity sensor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"环境光传感器","en":"ambient light sensor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"土壤湿度传感器","en":"soil moisture sensor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"霍尔传感器","en":"Hall sensor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"毫米波雷达","en":"mmWave radar","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"激光雷达","en":"LiDAR","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"激光测距","en":"laser ranging","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"摄像头","en":"camera","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"触摸屏","en":"touchscreen","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"锂电池","en":"lithium battery","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"串口","en":"serial port","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"串口监视器","en":"Serial Monitor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"固件","en":"firmware","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"例程","en":"example code","cat":"通用技术术语","sku":"","alias":["示例代码","示例程序"],"bad":[],"lock":"soft"},{"zh":"板载","en":"onboard","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"避障","en":"obstacle avoidance","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"底盘","en":"chassis","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"套件","en":"kit","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"入门套件","en":"starter kit","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"麦克纳姆轮","en":"Mecanum wheel","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"开发板","en":"development board","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"单板计算机","en":"single-board computer","cat":"通用技术术语","sku":"","alias":["单板电脑"],"bad":[],"lock":"soft"},{"zh":"微控制器","en":"microcontroller","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"传感器","en":"sensor","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"图形化编程","en":"graphical programming","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"积木式编程","en":"block-based programming","cat":"通用技术术语","sku":"","alias":["积木编程"],"bad":[],"lock":"soft"},{"zh":"扩展库","en":"extension","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"开源硬件","en":"open-source hardware","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"创客","en":"maker","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"创客教育","en":"maker education","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"编程教育","en":"coding education","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"人工智能","en":"AI","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"物联网","en":"IoT","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"边缘计算","en":"edge computing","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"机器视觉","en":"machine vision","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"目标检测","en":"object detection","cat":"通用技术术语","sku":"","alias":["物体检测"],"bad":[],"lock":"soft"},{"zh":"图像分类","en":"image classification","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"语音识别","en":"voice recognition","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"语音合成","en":"speech synthesis","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"模型训练","en":"model training","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"大模型","en":"LLM","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: LCD Keypad Shield 按键扩展板","en":"Gravity: 1602 LCD Keypad Shield","cat":"产品/硬件","sku":"DFR0009","alias":["LCD Keypad Shield 按键扩展板"],"bad":[],"lock":"soft"},{"zh":"Gravity: Nano I/O Shield For Arduino Nano","en":"Gravity: Nano I/O Shield for Arduino Nano","cat":"产品/硬件","sku":"DFR0012","alias":["Nano I/O Shield For Arduino Nano"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字白色LED发光模块(Arduino兼容)","en":"Gravity: Digital LED Light Module","cat":"产品/硬件","sku":"DFR0021-W","alias":["数字白色LED发光模块(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟灰度传感器(Arduino兼容)","en":"Gravity: Analog Grayscale Sensor","cat":"产品/硬件","sku":"DFR0022","alias":["模拟灰度传感器(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟LM35线性温度传感器","en":"Gravity: Analog LM35 Temperature Sensor","cat":"产品/硬件","sku":"DFR0023","alias":["模拟LM35线性温度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: DS18B20数字温度传感器","en":"Gravity: DS18B20 Temperature Sensor","cat":"产品/硬件","sku":"DFR0024","alias":["DS18B20数字温度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟环境光线传感器(Arduino兼容)","en":"Gravity: Analog Ambient Light Sensor","cat":"产品/硬件","sku":"DFR0026","alias":["模拟环境光线传感器(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字震动传感器(Arduino兼容)","en":"Gravity: Digital Vibration Sensor","cat":"产品/硬件","sku":"DFR0027","alias":["数字震动传感器(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字钢球倾角传感器(Arduino兼容)","en":"Gravity: Digital Tilt Sensor","cat":"产品/硬件","sku":"DFR0028","alias":["数字钢球倾角传感器(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字大按钮模块 蓝色","en":"Gravity: Digital Push Button","cat":"产品/硬件","sku":"DFR0029-B","alias":["数字大按钮模块 蓝色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字大按钮模块 绿色","en":"Gravity: Digital Push Button","cat":"产品/硬件","sku":"DFR0029-G","alias":["数字大按钮模块 绿色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字大按钮模块 红色","en":"Gravity: Digital Push Button","cat":"产品/硬件","sku":"DFR0029-R","alias":["数字大按钮模块 红色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字大按钮模块 白色","en":"Gravity: Digital Push Button","cat":"产品/硬件","sku":"DFR0029-W","alias":["数字大按钮模块 白色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字大按钮模块 黄色","en":"Gravity: Digital Push Button","cat":"产品/硬件","sku":"DFR0029-Y","alias":["数字大按钮模块 黄色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字触摸开关Touch","en":"Gravity: Digital Capacitive Touch Sensor","cat":"产品/硬件","sku":"DFR0030","alias":["数字触摸开关Touch"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字食人鱼蓝色LED发光模块(Arduino兼容)","en":"Gravity: Digital Piranha LED Module - Blue","cat":"产品/硬件","sku":"DFR0031-B","alias":["数字食人鱼蓝色LED发光模块(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字食人鱼绿色LED发光模块(Arduino兼容)","en":"Gravity: Digital Piranha LED Module - Green","cat":"产品/硬件","sku":"DFR0031-G","alias":["数字食人鱼绿色LED发光模块(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字食人鱼红色LED发光模块(Arduino兼容)","en":"Gravity: Digital Piranha LED Module - Red","cat":"产品/硬件","sku":"DFR0031-R","alias":["数字食人鱼红色LED发光模块(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字食人鱼白色LED发光模块(Arduino兼容)","en":"Gravity: Digital Piranha LED Module - White","cat":"产品/硬件","sku":"DFR0031-W","alias":["数字食人鱼白色LED发光模块(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字食人鱼黄色LED发光模块(Arduino兼容)","en":"Gravity: Digital Piranha LED Module - Yellow","cat":"产品/硬件","sku":"DFR0031-Y","alias":["数字食人鱼黄色LED发光模块(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字蜂鸣器模块(Arduino兼容)","en":"Gravity: Digital Buzzer Module","cat":"产品/硬件","sku":"DFR0032","alias":["数字蜂鸣器模块(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字贴片磁感应传感器(Arduino兼容)","en":"Gravity: Digital Magnetic Sensor","cat":"产品/硬件","sku":"DFR0033","alias":["数字贴片磁感应传感器(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟声音传感器(Arduino兼容)","en":"Gravity: Analog Sound Sensor","cat":"产品/硬件","sku":"DFR0034","alias":["模拟声音传感器(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟电压检测模块(Arduino兼容)","en":"Gravity: Analog Voltage Divider Module","cat":"产品/硬件","sku":"DFR0051","alias":["模拟电压检测模块(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟压电陶瓷振动传感器","en":"Gravity: Digital Piezo Disk Vibration Sensor","cat":"产品/硬件","sku":"DFR0052","alias":["模拟压电陶瓷振动传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟Slider60直滑传感器","en":"Gravity: Analog Slide Position Sensor","cat":"产品/硬件","sku":"DFR0053","alias":["模拟Slider60直滑传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟旋转角度传感器","en":"Gravity: Analog Rotation Potentiometer Sensor","cat":"产品/硬件","sku":"DFR0054","alias":["模拟旋转角度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 可插拔传感器转接器","en":"Gravity: Terminal Sensor Adapter Module","cat":"产品/硬件","sku":"DFR0055","alias":["可插拔传感器转接器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟角度传感器Rotation Sensor V2","en":"Gravity: Analog Rotation Potentiometer Sensor","cat":"产品/硬件","sku":"DFR0058","alias":["模拟角度传感器Rotation Sensor V2"],"bad":[],"lock":"soft"},{"zh":"Gravity: JoyStick摇杆(Arduino兼容)","en":"Gravity: Joystick Control Module","cat":"产品/硬件","sku":"DFR0061","alias":["JoyStick摇杆(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 386AMP Module音频放大模块","en":"Gravity: 386AMP Audio Amplifier Module","cat":"产品/硬件","sku":"DFR0064","alias":["386AMP Module音频放大模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: DHT11温湿度传感器","en":"Gravity: DHT11 Temperature & Humidity Sensor","cat":"产品/硬件","sku":"DFR0067","alias":["DHT11温湿度传感器"],"bad":[],"lock":"soft"},{"zh":"SD Module(Arduino兼容)","en":"Fermion: SD Card Module","cat":"产品/硬件","sku":"DFR0071","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: Shiftout Module","en":"Gravity: Shiftout Module","cat":"产品/硬件","sku":"DFR0072","alias":["Shiftout Module"],"bad":[],"lock":"soft"},{"zh":"Gravity: ADKeyboard模拟按键模块","en":"Gravity: Analog ADKeyboard Module","cat":"产品/硬件","sku":"DFR0075","alias":["ADKeyboard模拟按键模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: Flame sensor火焰传感器","en":"Gravity: Analog Flame Sensor","cat":"产品/硬件","sku":"DFR0076","alias":["Flame sensor火焰传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字红外接收模块 IR Receiver Module","en":"Gravity: Digital IR Receiver Module","cat":"产品/硬件","sku":"DFR0094","alias":["数字红外接收模块 IR Receiver Module"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字红外信号发射模块(Arduino兼容)","en":"Gravity: Digital IR Transmitter Module","cat":"产品/硬件","sku":"DFR0095","alias":["数字红外信号发射模块(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: IR kit红外遥控套件","en":"Gravity: IR Kit","cat":"产品/硬件","sku":"DFR0107","alias":["IR kit红外遥控套件"],"bad":[],"lock":"soft"},{"zh":"3W微型音频立体声功放板","en":"Fermion: 3W Mini Audio Stereo Amplifier (W2.54)","cat":"产品/硬件","sku":"DFR0119-O","alias":[],"bad":[],"lock":"soft"},{"zh":"Audio Analyzer 音频分析模块","en":"Gravity: MSGEQ7 Spectrum Analyzer Module V2","cat":"产品/硬件","sku":"DFR0126","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: Relay Shield","en":"DFRduino HJR4102 4-channel Relay Shield","cat":"产品/硬件","sku":"DFR0144","alias":["Relay Shield"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C DS1307 RTC实时时钟模块","en":"Gravity: DS1307 RTC Module","cat":"产品/硬件","sku":"DFR0151","alias":["I2C DS1307 RTC实时时钟模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: MEGA传感器扩展板 V2.4","en":"Gravity: Mega IO Expansion Board","cat":"产品/硬件","sku":"DFR0165","alias":["MEGA传感器扩展板 V2.4"],"bad":[],"lock":"soft"},{"zh":"DS18B20 防水数字温度传感器","en":"DS18B20 Waterproof Temperature Sensor","cat":"产品/硬件","sku":"DFR0198","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: IO传感器扩展板 V6","en":"Gravity: RS485 IO Expansion Shield for Arduino","cat":"产品/硬件","sku":"DFR0219","alias":["IO传感器扩展板 V6"],"bad":[],"lock":"soft"},{"zh":"MicroSD卡 读卡器模块","en":"Fermion: MicroSD Card Module","cat":"产品/硬件","sku":"DFR0229","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: UART & I2C NFC近场通讯模块","en":"Gravity: UART & I2C NFC Module","cat":"产品/硬件","sku":"DFR0231-H","alias":["UART & I2C NFC近场通讯模块"],"bad":[],"lock":"soft"},{"zh":"RGB LED模块 3528（送直插排针)","en":"3528 Full-color RGB LED Module","cat":"产品/硬件","sku":"DFR0239","alias":[],"bad":[],"lock":"soft"},{"zh":"LED直流电流表 10A 绿色","en":"LED Current Meter 10A","cat":"产品/硬件","sku":"DFR0244-G","alias":[],"bad":[],"lock":"soft"},{"zh":"LED直流电流表 10A 红色","en":"LED Current Meter 10A","cat":"产品/硬件","sku":"DFR0244-R","alias":[],"bad":[],"lock":"soft"},{"zh":"LED直流电流表 50A 绿色","en":"LED Current Meter 50A","cat":"产品/硬件","sku":"DFR0245-G","alias":[],"bad":[],"lock":"soft"},{"zh":"LED直流电流表 50A 红色","en":"LED Current Meter 50A","cat":"产品/硬件","sku":"DFR0245-R","alias":[],"bad":[],"lock":"soft"},{"zh":"TTL转RS232扩展板","en":"DFRduino RS232 Shield","cat":"产品/硬件","sku":"DFR0258","alias":[],"bad":[],"lock":"soft"},{"zh":"TTL转RS485扩展板","en":"DFRduino RS485 Shield","cat":"产品/硬件","sku":"DFR0259","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: IO 传感器扩展板 V7.1","en":"DFRduino IO Expansion Shield for Arduino V7.1","cat":"产品/硬件","sku":"DFR0265","alias":["IO 传感器扩展板 V7.1"],"bad":[],"lock":"soft"},{"zh":"Gravity: Beetle主控器扩展板","en":"Gravity: Beetle Shield","cat":"产品/硬件","sku":"DFR0285","alias":["Beetle主控器扩展板"],"bad":[],"lock":"soft"},{"zh":"Gravity: LCD12864 显示屏 扩展板","en":"Gravity: LCD12864 Shield for Arduino","cat":"产品/硬件","sku":"DFR0287","alias":["LCD12864 显示屏 扩展板"],"bad":[],"lock":"soft"},{"zh":"DFPlayer Mini MP3播放器模块","en":"DFPlayer - Mini MP3 Player","cat":"产品/硬件","sku":"DFR0299","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟电导率计(K=10)","en":"Gravity: Analog Electrical Conductivity Sensor(K=10)","cat":"产品/硬件","sku":"DFR0300-H","alias":["模拟电导率计(K=10)"],"bad":[],"lock":"soft"},{"zh":"MCP3424 18位AD转换模块","en":"Fermion: MCP3424 18-Bit ADC-4 Channel with Programmable Gain Amplifier","cat":"产品/硬件","sku":"DFR0316","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: Arduino 树莓派扩展板","en":"Gravity: Arduino Shield for Raspberry Pi B+/2B/3B/3B+/4B","cat":"产品/硬件","sku":"DFR0327","alias":["Arduino 树莓派扩展板"],"bad":[],"lock":"soft"},{"zh":"Gravity: 风扇模块","en":"Gravity: DC Fan Module","cat":"产品/硬件","sku":"DFR0332","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: Beetle BLE 扩展板","en":"Gravity: Bluno Beetle Shield","cat":"产品/硬件","sku":"DFR0356","alias":["Beetle BLE 扩展板"],"bad":[],"lock":"soft"},{"zh":"无线充电模块 5V/1A","en":"Wireless Charging Module 5V/1A","cat":"产品/硬件","sku":"DFR0362","alias":[],"bad":[],"lock":"soft"},{"zh":"造物粒子Cookie IO扩展板 传感器扩展板","en":"BOSON Cookie I/O Expansion Shield","cat":"产品/硬件","sku":"DFR0375","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 带驱动N20微型金属减速电机 75:1","en":"Gravity: Micro Metal DC Geared Motor Module","cat":"产品/硬件","sku":"DFR0399","alias":["带驱动N20微型金属减速电机 75:1"],"bad":[],"lock":"soft"},{"zh":"Gravity: 130 直流电机风扇","en":"Gravity: 130 DC Motor Module","cat":"产品/硬件","sku":"DFR0411","alias":["130 直流电机风扇"],"bad":[],"lock":"soft"},{"zh":"Gravity: 自锁按钮模块","en":"Gravity: Digital Self-Locking Switch Module","cat":"产品/硬件","sku":"DFR0423","alias":["自锁按钮模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: 带驱动N20微型金属减速电机","en":"Gravity: Micro Metal DC Geared Motor Module (30:1)","cat":"产品/硬件","sku":"DFR0430","alias":["带驱动N20微型金属减速电机"],"bad":[],"lock":"soft"},{"zh":"Gravity: 高亮LED模块","en":"Gravity: Bright LED Module","cat":"产品/硬件","sku":"DFR0438","alias":["高亮LED模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: LED灯带 (彩色)","en":"Gravity: Digital LED String Module","cat":"产品/硬件","sku":"DFR0439","alias":["LED灯带 (彩色)"],"bad":[],"lock":"soft"},{"zh":"Gravity: Vibration 微型振动模块","en":"Gravity: Vibration Motor Module","cat":"产品/硬件","sku":"DFR0440","alias":["Vibration 微型振动模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: LED灯带 (暖白)","en":"Gravity: Digital LED String Lights Module","cat":"产品/硬件","sku":"DFR0448","alias":["LED灯带 (暖白)"],"bad":[],"lock":"soft"},{"zh":"Gravity: MOSFET直流开关","en":"Gravity: MOSFET Power Control Module","cat":"产品/硬件","sku":"DFR0457","alias":["MOSFET直流开关"],"bad":[],"lock":"soft"},{"zh":"64x32 RGB LED Matrix","en":"64x32 RGB LED Matrix - 4mm pitch","cat":"产品/硬件","sku":"DFR0460","alias":[],"bad":[],"lock":"soft"},{"zh":"8x8 RGB全彩LED柔性点阵屏","en":"Gravity: Flexible 8x8 RGB LED Matrix Module","cat":"产品/硬件","sku":"DFR0461","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 8x32 RGB全彩LED柔性点阵屏","en":"Gravity: Flexible 8x32 RGB LED Matrix Module","cat":"产品/硬件","sku":"DFR0462","alias":["8x32 RGB全彩LED柔性点阵屏"],"bad":[],"lock":"soft"},{"zh":"Gravity: 16x16 RGB全彩LED柔性点阵屏","en":"Gravity: Flexible 16x16 RGB LED Matrix Module","cat":"产品/硬件","sku":"DFR0463","alias":["16x16 RGB全彩LED柔性点阵屏"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C LCD1602 RGB彩色背光液晶屏 V2.0","en":"Gravity: I2C 16x2 LCD with RGB Backlight Module","cat":"产品/硬件","sku":"DFR0464","alias":["I2C LCD1602 RGB彩色背光液晶屏 V2.0"],"bad":[],"lock":"soft"},{"zh":"32x16 RGB LED Matrix","en":"32x16 RGB LED Display Panel","cat":"产品/硬件","sku":"DFR0471","alias":[],"bad":[],"lock":"soft"},{"zh":"32x32 RGB LED Matrix","en":"32x32 RGB LED Matrix Module","cat":"产品/硬件","sku":"DFR0472","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字继电器模块","en":"Gravity: Digital 10A Relay Module","cat":"产品/硬件","sku":"DFR0473","alias":["数字继电器模块"],"bad":[],"lock":"soft"},{"zh":"FireBeetle 萤火虫 ESP32微控制器","en":"FireBeetle ESP32 IoT Microcontroller","cat":"产品/硬件","sku":"DFR0478","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: FireBeetle Gravity 传感器扩展板","en":"FireBeetle I/O Expansion Board","cat":"产品/硬件","sku":"DFR0483","alias":["FireBeetle Gravity 传感器扩展板"],"bad":[],"lock":"soft"},{"zh":"FireBeetle 24×8 LED点阵屏（白色）","en":"FireBeetle 24×8 LED Matrix Display Module (white)","cat":"产品/硬件","sku":"DFR0484","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 24×8 LED点阵屏（蓝色）","en":"FireBeetle 24×8 LED Matrix Display Module (blue)","cat":"产品/硬件","sku":"DFR0485","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 24×8 LED点阵屏（黄色）","en":"FireBeetle 24×8 LED Matrix Display Module (yellow)","cat":"产品/硬件","sku":"DFR0487","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 24×8 LED点阵屏（红色）","en":"FireBeetle 24×8 LED Matrix Display Module (red)","cat":"产品/硬件","sku":"DFR0488","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle ESP8266 WiFi 物联网开发板","en":"FireBeetle ESP8266 IoT Development Board","cat":"产品/硬件","sku":"DFR0489","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 摄像头及音频扩展板","en":"FireBeetle Camera & Audio Media Board","cat":"产品/硬件","sku":"DFR0498","alias":[],"bad":[],"lock":"soft"},{"zh":"64x64 RGB LED Matrix","en":"64x64 RGB LED Display Panel","cat":"产品/硬件","sku":"DFR0499","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: IO传感器扩展板（带双路电机驱动）","en":"Gravity: TB6612FNG IO Expansion with Motor Driver Board","cat":"产品/硬件","sku":"DFR0502","alias":["IO传感器扩展板（带双路电机驱动）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟量隔离模块","en":"Gravity: Analog Signal Isolation Module","cat":"产品/硬件","sku":"DFR0504","alias":["模拟量隔离模块"],"bad":[],"lock":"soft"},{"zh":"FireBeetle萤火虫OLED 12864显示屏","en":"FireBeetle OLED Display Module","cat":"产品/硬件","sku":"DFR0507","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle OSD字符叠加模块","en":"FireBeetle OSD Character Overlay Module","cat":"产品/硬件","sku":"DFR0515","alias":[],"bad":[],"lock":"soft"},{"zh":"双路数字电位器 (100K)","en":"Fermion: MCP42100 Dual Digital Potentiometer - 100K","cat":"产品/硬件","sku":"DFR0520","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C 8×16 RGB LED点阵表情板","en":"Gravity: I2C 8x16 RGB LED Matrix Panel","cat":"产品/硬件","sku":"DFR0522","alias":["I2C 8×16 RGB LED点阵表情板"],"bad":[],"lock":"soft"},{"zh":"Gravity: 蠕动泵","en":"Gravity: Digital Peristaltic Pump Module","cat":"产品/硬件","sku":"DFR0523","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: UART MP3语音模块","en":"Gravity: UART MP3 Voice Module","cat":"产品/硬件","sku":"DFR0534","alias":["UART MP3语音模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C 12位数模DA转换模块","en":"Gravity: MCP4725 12-Bit I2C DAC Module","cat":"产品/硬件","sku":"DFR0552","alias":["I2C 12位数模DA转换模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C LCD1602 RGB彩色字体液晶屏 V2.0","en":"Gravity: RGB Font Display Module","cat":"产品/硬件","sku":"DFR0554","alias":["I2C LCD1602 RGB彩色字体液晶屏 V2.0"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C LCD1602 液晶显示屏 (蓝底)","en":"Gravity: I2C LCD1602 Display Module","cat":"产品/硬件","sku":"DFR0555","alias":["I2C LCD1602 液晶显示屏 (蓝底)"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C LCD1602 液晶显示屏 (绿底)","en":"Gravity: I2C LCD1602 Display Module","cat":"产品/硬件","sku":"DFR0556","alias":["I2C LCD1602 液晶显示屏 (绿底)"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C LCD1602 液晶显示屏 (灰底)","en":"Gravity: I2C LCD1602 Display Module","cat":"产品/硬件","sku":"DFR0557","alias":["I2C LCD1602 液晶显示屏 (灰底)"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C 3.7V锂电池电量计","en":"Gravity: MAX17043 3.7V Lithium Battery Fuel Gauge Module","cat":"产品/硬件","sku":"DFR0563","alias":["I2C 3.7V锂电池电量计"],"bad":[],"lock":"soft"},{"zh":"7.4V锂电池USB充电模块","en":"SY6982C 7.4V LiPo Battery USB Charging Module","cat":"产品/硬件","sku":"DFR0564","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字量I2C隔离模块","en":"Gravity: I2C Digital Signal Isolator Module","cat":"产品/硬件","sku":"DFR0565","alias":["数字量I2C隔离模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C级联扩展器","en":"Gravity: TCA9548A I2C Multiplexer Module","cat":"产品/硬件","sku":"DFR0576","alias":["I2C级联扩展器"],"bad":[],"lock":"soft"},{"zh":"Gravity: pyboard I/O扩展板","en":"Gravity: I/O Expansion Board","cat":"产品/硬件","sku":"DFR0577","alias":["pyboard I/O扩展板"],"bad":[],"lock":"soft"},{"zh":"Gravity: OpenMV Cam M7 I/O扩展板","en":"Gravity: I/O Expansion Shield","cat":"产品/硬件","sku":"DFR0578","alias":["OpenMV Cam M7 I/O扩展板"],"bad":[],"lock":"soft"},{"zh":"太阳能电源管理模块（12V铅酸电池版）","en":"CN3767 12V Lead-Acid Battery Solar Power Manager Module","cat":"产品/硬件","sku":"DFR0580","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: SHT30模拟温湿度传感器","en":"Gravity: SHT30 Temperature & Humidity Sensor","cat":"产品/硬件","sku":"DFR0588","alias":["SHT30模拟温湿度传感器"],"bad":[],"lock":"soft"},{"zh":"64x32柔性RGB点阵屏-P4","en":"64x32 RGB LED Matrix - 4mm pitch","cat":"产品/硬件","sku":"DFR0595","alias":[],"bad":[],"lock":"soft"},{"zh":"双通道直流电机驱动板-12A","en":"Dual Channel 12A DC Motor Driver Board","cat":"产品/硬件","sku":"DFR0601","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字RGB全彩LED模块","en":"Gravity: WS2812 Digital RGB LED Module","cat":"产品/硬件","sku":"DFR0605","alias":["数字RGB全彩LED模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: MCP23017 I2C 16位数字IO扩展模块","en":"Gravity: MCP23017 I2C 16 Digital IO Expansion Module","cat":"产品/硬件","sku":"DFR0626","alias":["MCP23017 I2C 16位数字IO扩展模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C转串口模块","en":"Gravity: I2C to Dual UART Module","cat":"产品/硬件","sku":"DFR0627","alias":["I2C转串口模块"],"bad":[],"lock":"soft"},{"zh":"Fermion: DS3231M MEMS RTC实时时钟模块","en":"Fermion: DS3231M MEMS Precise RTC Module","cat":"产品/硬件","sku":"DFR0641","alias":["DS3231M MEMS RTC实时时钟模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: 简易继电器模块","en":"Gravity: Easy Relay Module","cat":"产品/硬件","sku":"DFR0643","alias":["简易继电器模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: 4位数码管显示模块（绿色）","en":"Gravity: 4-Digital LED Segment Display Module","cat":"产品/硬件","sku":"DFR0645-G","alias":["4位数码管显示模块（绿色）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 4位数码管显示模块(红色)","en":"Gravity: 4-Digital LED Segment Display Module","cat":"产品/硬件","sku":"DFR0645-R","alias":["4位数码管显示模块(红色)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 8位数码管显示模块（绿色）","en":"Gravity: 8-Digital LED Segment Display Module","cat":"产品/硬件","sku":"DFR0646-G","alias":["8位数码管显示模块（绿色）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 8位数码管显示模块（红色）","en":"Gravity: 8-Digital LED Segment Display Module","cat":"产品/硬件","sku":"DFR0646-R","alias":["8位数码管显示模块（红色）"],"bad":[],"lock":"soft"},{"zh":"0.91”128x32 I2C OLED单色显示屏","en":"Fermion: Monochrome 0.91\" 128x32 I2C OLED Display","cat":"产品/硬件","sku":"DFR0648","alias":[],"bad":[],"lock":"soft"},{"zh":"1.54\" 240x240 IPS广视角TFT显示屏","en":"Fermion: 1.54\" 240x240 IPS TFT LCD Display with MicroSD Card","cat":"产品/硬件","sku":"DFR0649","alias":[],"bad":[],"lock":"soft"},{"zh":"0.96”128x64 I2C/SPI OLED单色显示屏","en":"Fermion: Monochrome 0.96\" 128x64 I2C/SPI OLED Display","cat":"产品/硬件","sku":"DFR0650","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 M0 开发板","en":"FireBeetle 2 M0 Development Board","cat":"产品/硬件","sku":"DFR0652","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 ESP32-E IoT 开发板(预焊排母版)","en":"FireBeetle 2 ESP32-E IoT Microcontroller with Header","cat":"产品/硬件","sku":"DFR0654-F","alias":[],"bad":[],"lock":"soft"},{"zh":"2.0\" 320x240 IPS广视角TFT显示屏","en":"Fermion: 2.0\" 320x240 IPS TFT LCD Display Module","cat":"产品/硬件","sku":"DFR0664","alias":[],"bad":[],"lock":"soft"},{"zh":"2.8\" 320x240 TFT电阻触摸显示屏","en":"Fermion: 2.8\" 320x240 TFT LCD Resistive Touchscreen Display Module","cat":"产品/硬件","sku":"DFR0665","alias":[],"bad":[],"lock":"soft"},{"zh":"3.5\" 480x320 TFT电容触摸显示屏","en":"Fermion: 3.5\" 480x320 TFT LCD Capacitive Touchscreen","cat":"产品/硬件","sku":"DFR0669","alias":[],"bad":[],"lock":"soft"},{"zh":"LattePanda Alpha & Delta UPS 电源扩展板","en":"LattePanda UPS Board","cat":"产品/硬件","sku":"DFR0682","alias":[],"bad":[],"lock":"soft"},{"zh":"LattePanda V1 RS485接口扩展板","en":"RS485 Connector Expansion Shield for LattePanda V1","cat":"产品/硬件","sku":"DFR0684","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C 录放音模块 EDU","en":"Gravity: I2C Voice Recorder and Playback with Speech Synthesis Module","cat":"产品/硬件","sku":"DFR0699","alias":["I2C 录放音模块 EDU"],"bad":[],"lock":"soft"},{"zh":"HPS-3D160-U面阵激光雷达","en":"HPS-3D160-U ToF Solid-State LiDAR Sensor","cat":"产品/硬件","sku":"DFR0728","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: DF1101S语音录放模块","en":"Fermion: Voice Recorder Module","cat":"产品/硬件","sku":"DFR0745","alias":["DF1101S语音录放模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: 中英文语音合成模块V2.0","en":"Gravity: Text to Speech Voice Synthesizer Module V2.0","cat":"产品/硬件","sku":"DFR0760","alias":["中英文语音合成模块V2.0"],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2: Gravity IO扩展板","en":"FireBeetle 2 Gravity: IO Shield","cat":"产品/硬件","sku":"DFR0762","alias":[],"bad":[],"lock":"soft"},{"zh":"LattePanda Alpha&Delta RS232接口扩展板","en":"RS232 Connector Expansion Shield for LattePanda Alpha&Delta","cat":"产品/硬件","sku":"DFR0778","alias":[],"bad":[],"lock":"soft"},{"zh":"LattePanda Alpha&Delta RS485接口扩展板","en":"RS485 Connector Expansion Shield for LattePanda Alpha&Delta","cat":"产品/硬件","sku":"DFR0779","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 带LED灯的数字按钮 蓝色","en":"Gravity: LED Button Sensor","cat":"产品/硬件","sku":"DFR0785-B","alias":["带LED灯的数字按钮 蓝色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 带LED灯的数字按钮 红色","en":"Gravity: LED Button Sensor","cat":"产品/硬件","sku":"DFR0785-R","alias":["带LED灯的数字按钮 红色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 带LED灯的数字按键 蓝色","en":"Gravity: LED Switch Sensor","cat":"产品/硬件","sku":"DFR0789-B","alias":["带LED灯的数字按键 蓝色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 带LED灯的数字按键 绿色","en":"Gravity: LED Switch Sensor","cat":"产品/硬件","sku":"DFR0789-G","alias":["带LED灯的数字按键 绿色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 带LED灯的数字按键 红色","en":"Gravity: LED Switch Sensor","cat":"产品/硬件","sku":"DFR0789-R","alias":["带LED灯的数字按键 红色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 带LED灯的数字按键 白色","en":"Gravity: LED Switch Sensor","cat":"产品/硬件","sku":"DFR0789-W","alias":["带LED灯的数字按键 白色"],"bad":[],"lock":"soft"},{"zh":"Gravity: 带LED灯的数字按键 黄色","en":"Gravity: LED Switch Sensor","cat":"产品/硬件","sku":"DFR0789-Y","alias":["带LED灯的数字按键 黄色"],"bad":[],"lock":"soft"},{"zh":"Fermion: 10位AD按键板","en":"Fermion: ADKey Board","cat":"产品/硬件","sku":"DFR0792","alias":["10位AD按键板"],"bad":[],"lock":"soft"},{"zh":"Fermion: DS3231高精度时钟模块","en":"Fermion: DS3231 Precise RTC Module","cat":"产品/硬件","sku":"DFR0819","alias":["DS3231高精度时钟模块"],"bad":[],"lock":"soft"},{"zh":"Fermion: DS3232高精度时钟模块","en":"Fermion: DS3232 Precise RTC Module","cat":"产品/硬件","sku":"DFR0821","alias":["DS3232高精度时钟模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字钢球360°倾斜传感器","en":"Gravity: Digital 360° Tilt Sensor","cat":"产品/硬件","sku":"DFR0830","alias":["数字钢球360°倾斜传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: RS485转UART 有源隔离型 信号转换模块","en":"Gravity: Active Isolated RS485 to UART Module","cat":"产品/硬件","sku":"DFR0845","alias":["RS485转UART 有源隔离型 信号转换模块"],"bad":[],"lock":"soft"},{"zh":"0.96”160x80 TFT高清彩屏","en":"ST7735 0.96\" 160x80 Color Display Module","cat":"产品/硬件","sku":"DFR0847","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: Pico 扩展板","en":"Gravity: Expansion Board for Raspberry Pi Pico / Pico 2","cat":"产品/硬件","sku":"DFR0848","alias":["Pico 扩展板"],"bad":[],"lock":"soft"},{"zh":"Beetle ESP32-C3 (RISC-V芯片)","en":"Beetle ESP32-C3 IoT Development Board","cat":"产品/硬件","sku":"DFR0868","alias":[],"bad":[],"lock":"soft"},{"zh":"EDGE101工业级ESP32物联网可编程控制器","en":"Edge101 Industrial ESP32 IoT Programmable Controller","cat":"产品/硬件","sku":"DFR0886","alias":[],"bad":[],"lock":"soft"},{"zh":"WS2812-16 RGB LED Ring","en":"Gravity: WS2812-16 RGB LED Ring Lamp","cat":"产品/硬件","sku":"DFR0888-16","alias":[],"bad":[],"lock":"soft"},{"zh":"WS2812-24 RGB LED Ring","en":"Gravity: WS2812-24 RGB LED Ring Lamp","cat":"产品/硬件","sku":"DFR0888-24","alias":[],"bad":[],"lock":"soft"},{"zh":"2路电平转换模块 带隔离（12V转5V）","en":"12V to 5V 2/4-Channel Photoelectric Isolation Level Converter Module","cat":"产品/硬件","sku":"DFR0912","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 端子扩展板","en":"FireBeetle 2 Terminal Block Expansion Board","cat":"产品/硬件","sku":"DFR0923","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: 1.8”128x160 IPS TFT LCD 显示屏","en":"Fermion: 1.8\" 128x160 IPS TFT LCD Display Module","cat":"产品/硬件","sku":"DFR0928","alias":["1.8”128x160 IPS TFT LCD 显示屏"],"bad":[],"lock":"soft"},{"zh":"Fermion: 1.51”OLED 透明屏幕（带转接板）","en":"Fermion: SSD1309 1.51\" Transparent OLED Display Module","cat":"产品/硬件","sku":"DFR0934","alias":["1.51”OLED 透明屏幕（带转接板）"],"bad":[],"lock":"soft"},{"zh":"EDGE 201 ESP32-S3 DMX512可编程控制器","en":"ESP32-S3-Based DMX512 Smart Lighting Controller","cat":"产品/硬件","sku":"DFR0944","alias":[],"bad":[],"lock":"soft"},{"zh":"MAX98357 I2S功放模块","en":"MAX98357A I2S Digital Amplifier Module","cat":"产品/硬件","sku":"DFR0954","alias":[],"bad":[],"lock":"soft"},{"zh":"Beetle RP2040","en":"Beetle RP2040 Mini Development Board","cat":"产品/硬件","sku":"DFR0959","alias":[],"bad":[],"lock":"soft"},{"zh":"嵌入式串口转以太网模块","en":"ESP32 Embedded Serial to Ethernet Module","cat":"产品/硬件","sku":"DFR0963","alias":[],"bad":[],"lock":"soft"},{"zh":"I2C转2路0~10V电压模块","en":"Gravity: GP8403 2-Channel I2C 0-10V DAC Module","cat":"产品/硬件","sku":"DFR0971","alias":[],"bad":[],"lock":"soft"},{"zh":"I2C转4-20mA电流模块","en":"Gravity: GP8302 I2C to 0-25mA Analog Current Module","cat":"产品/硬件","sku":"DFR0972","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 Board ESP32-S3-U(N16R8)开发板","en":"FireBeetle 2 ESP32-S3-U AI Acceleration Board","cat":"产品/硬件","sku":"DFR0975-U","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: CH423 I2C 24位数字IO扩展模块","en":"Gravity: CH423 I2C 24 Digital IO Expansion Module","cat":"产品/硬件","sku":"DFR0979","alias":["CH423 I2C 24位数字IO扩展模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C RGB灯按钮模块","en":"Gravity: I2C RGB LED Button Module","cat":"产品/硬件","sku":"DFR0991","alias":["I2C RGB灯按钮模块"],"bad":[],"lock":"soft"},{"zh":"Romeo ESP32-S3 开发板","en":"Romeo ESP32-S3 Robot Development Board","cat":"产品/硬件","sku":"DFR0994","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 磁保持继电器","en":"Gravity: Magnetic Latching Relay Module","cat":"产品/硬件","sku":"DFR0996","alias":["磁保持继电器"],"bad":[],"lock":"soft"},{"zh":"Gravity 2.0英寸IPS彩色串口显示屏","en":"Gravity: I2C&UART 2.0 Inch IPS Color Serial Display","cat":"产品/硬件","sku":"DFR0997","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: SD3031 实时时钟模块","en":"Fermion: SD3031 RTC Module","cat":"产品/硬件","sku":"DFR0998","alias":["SD3031 实时时钟模块"],"bad":[],"lock":"soft"},{"zh":"GP8503: 2路I2C转0-2.5V/VCC (12bit)模拟电压模块","en":"Gravity: GP8503 2-Channel 12-bit I2C DAC Module","cat":"产品/硬件","sku":"DFR1034","alias":[],"bad":[],"lock":"soft"},{"zh":"GP8512: 1路I2C转0-2.5V/VCC (15bit)模拟电压模块","en":"Gravity: GP8512 1-Channel 15bit I2C DAC Module","cat":"产品/硬件","sku":"DFR1035","alias":[],"bad":[],"lock":"soft"},{"zh":"GP8101S: 1路PWM转0-5V/10V模拟电压模块","en":"Gravity: GP8101S PWM to 0-5V/10V DAC Module","cat":"产品/硬件","sku":"DFR1036","alias":[],"bad":[],"lock":"soft"},{"zh":"GP8501: 2路PWM转0-2.5V/VCC模拟电压模块","en":"Gravity: GP8501 2-Channel PWM to 0-2.5V/VCC DAC Module","cat":"产品/硬件","sku":"DFR1037","alias":[],"bad":[],"lock":"soft"},{"zh":"GP8211: 1路I2C转0-5V/10V (15bit)模拟电压模块","en":"Gravity: GP8211S I2C to 0-5V/10V DAC Module","cat":"产品/硬件","sku":"DFR1071","alias":[],"bad":[],"lock":"soft"},{"zh":"GP8413: 2路I2C转0-5V/10V (15bit)模拟电压模块","en":"Gravity: GP8413 2-Channel 15-bit I2C DAC Module","cat":"产品/硬件","sku":"DFR1073","alias":[],"bad":[],"lock":"soft"},{"zh":"3.5寸IPS电容触摸屏","en":"3.5\" 480×320 IPS Capacitive Touch Screen","cat":"产品/硬件","sku":"DFR1092","alias":[],"bad":[],"lock":"soft"},{"zh":"LoRaWAN室内网关（868MHz）","en":"Private LoRaWAN Gateway with Built-in Local Server & Node-RED (EU 868MHz)","cat":"产品/硬件","sku":"DFR1093-868","alias":[],"bad":[],"lock":"soft"},{"zh":"LoRaWAN室内网关（915MHz）","en":"Private LoRaWAN Gateway with Built-in Local Server & Node-RED (US 915MHz)","cat":"产品/硬件","sku":"DFR1093-915","alias":[],"bad":[],"lock":"soft"},{"zh":"LattePanda Sigma UPS 电源扩展版","en":"LattePanda Sigma UPS Board","cat":"产品/硬件","sku":"DFR1095","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: GNSS 北斗授时&定位模块","en":"Gravity: GNSS Positioning & Timing Module","cat":"产品/硬件","sku":"DFR1103","alias":["GNSS 北斗授时&定位模块"],"bad":[],"lock":"soft"},{"zh":"带驱动N20电机-转速133rpm（1:150）","en":"Gravity: Integrated Drive N20 Motor","cat":"产品/硬件","sku":"DFR1114","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: LoRaWAN双模无线通信模块（EU868MHz）","en":"Gravity: LoRaWAN Node Module (EU868)","cat":"产品/硬件","sku":"DFR1115-868","alias":["LoRaWAN双模无线通信模块（EU868MHz）"],"bad":[],"lock":"soft"},{"zh":"LoRaWAN控制终端868MHz","en":"LoRaWAN Control Terminal (868MHz)","cat":"产品/硬件","sku":"DFR1120-868","alias":[],"bad":[],"lock":"soft"},{"zh":"LoRaWAN控制终端915MHz","en":"LoRaWAN Control Terminal (915MHz)","cat":"产品/硬件","sku":"DFR1120-915","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 槽型光电开关","en":"Gravity: Infrared Light Photo Interrupter Module","cat":"产品/硬件","sku":"DFR1129","alias":["槽型光电开关"],"bad":[],"lock":"soft"},{"zh":"Gravity: 线性/模拟霍尔传感器","en":"Gravity: Linear / Analog Hall Effect Sensor","cat":"产品/硬件","sku":"DFR1132","alias":["线性/模拟霍尔传感器"],"bad":[],"lock":"soft"},{"zh":"行空板M10（UNIHIKER）立式双路电机I/O驱动扩展板","en":"UNIHIKER M10 Dual DC Motor Driver Expansion Board","cat":"产品/硬件","sku":"DFR1136","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 ESP32-E (N16R2）IoT 开发板","en":"FireBeetle 2 ESP32-E (N16R2) IoT Board","cat":"产品/硬件","sku":"DFR1139","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 ESP32-UE(N16R2) IoT 开发板","en":"FireBeetle 2 ESP32-UE (N16R2) IoT Board","cat":"产品/硬件","sku":"DFR1140","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 ESP32-S3(N4) IoT 开发板","en":"FireBeetle 2 ESP32-S3 AIoT Development Board","cat":"产品/硬件","sku":"DFR1145","alias":[],"bad":[],"lock":"soft"},{"zh":"ESP32-S3 AI智能摄像头模块","en":"ESP32-S3 AI Camera Module","cat":"产品/硬件","sku":"DFR1154","alias":[],"bad":[],"lock":"soft"},{"zh":"雷电4显卡扩展坞（兼容LattePanda Sigma）","en":"LattePanda ASM2464PD Thunderbolt 4 Graphics Card Expansion Dock Module","cat":"产品/硬件","sku":"DFR1168","alias":[],"bad":[],"lock":"soft"},{"zh":"MP3语音播放器模块","en":"MP3 Voice Prompt Module","cat":"产品/硬件","sku":"DFR1173","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 15位高精度ADC模块（0-10V量程，I2C/UART）","en":"Gravity: 2-Channel 15Bit 0-10V ADC Module","cat":"产品/硬件","sku":"DFR1184","alias":["15位高精度ADC模块（0-10V量程，I2C/UART）"],"bad":[],"lock":"soft"},{"zh":"Fermion: I2C地址转换器","en":"Fermion: LTC4316 I2C Address Shifter Module","cat":"产品/硬件","sku":"DFR1185","alias":[],"bad":[],"lock":"soft"},{"zh":"Beetle RP2350可穿戴嵌入式开发板","en":"Beetle RP2350 Development Board","cat":"产品/硬件","sku":"DFR1188","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C地址转换器","en":"Gravity: LTC4316 I2C Address Shifter Module","cat":"产品/硬件","sku":"DFR1193","alias":[],"bad":[],"lock":"soft"},{"zh":"LoRaWAN ESP32-S3 开发板","en":"LoRaWAN ESP32-S3 Dev Board","cat":"产品/硬件","sku":"DFR1195","alias":[],"bad":[],"lock":"soft"},{"zh":"行空板多功能扩展板","en":"Multi Function Expansion Board for UNIHIKER M10 / K10 & micro:bit","cat":"产品/硬件","sku":"DFR1216-1","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 ESP32-C5 IoT开发板","en":"FireBeetle 2 ESP32-C5 IoT Development Board","cat":"产品/硬件","sku":"DFR1222","alias":[],"bad":[],"lock":"soft"},{"zh":"GP8600: 1路I2C&PWM转0-5V/0-10V/4-20mA(16bit) DAC模块","en":"Gravity: GP8600 1-Channel I2C & PWM to 0-5V / 0-10V / 4-20mA DAC Module","cat":"产品/硬件","sku":"DFR1229","alias":[],"bad":[],"lock":"soft"},{"zh":"GP8630N: 1路I2C&PWM转±10V/0-5V/0-10V/4-20mA（16bit）DAC模块","en":"Gravity: GP8630N I2C/PWM to ±10V / 4-20mA DAC Module","cat":"产品/硬件","sku":"DFR1230","alias":[],"bad":[],"lock":"soft"},{"zh":"行空板K10 IO扩展板","en":"Robotics & Power IO Extender for UNIHIKER K10 / micro:bit","cat":"产品/硬件","sku":"DFR1231","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 ESP32-C5 IO扩展套装","en":"FireBeetle 2 ESP32-C5 Development Kit","cat":"产品/硬件","sku":"DFR1236","alias":[],"bad":[],"lock":"soft"},{"zh":"拿铁熊猫LattePanda 18650 UPS扩展板","en":"LattePanda UPS Expansion Board","cat":"产品/硬件","sku":"DFR1247","alias":[],"bad":[],"lock":"soft"},{"zh":"拿铁熊猫LattePanda IOTA M.2 4G LTE扩展板","en":"LattePanda 4G LTE Expansion Board","cat":"产品/硬件","sku":"DFR1249","alias":[],"bad":[],"lock":"soft"},{"zh":"拿铁熊猫LattePanda IOTA M.2 M-Key扩展板","en":"LattePanda M.2 M-Key NVMe SSD Expansion Board","cat":"产品/硬件","sku":"DFR1250","alias":[],"bad":[],"lock":"soft"},{"zh":"DX-M1 AI加速器 M.2模块","en":"DX-M1 AI Accelerator","cat":"产品/硬件","sku":"DFR1252","alias":[],"bad":[],"lock":"soft"},{"zh":"EDGE101工业级ESP32物联网可编程控制器（含4G CAT1）","en":"EDGE101 ESP32 Programmable Controller(4G CAT1)","cat":"产品/硬件","sku":"DFR1283","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 ESP32-C5-U(N4)IO扩展套装","en":"FireBeetle 2 ESP32-C5-U(N4) IO Development Kit","cat":"产品/硬件","sku":"DFR1284","alias":[],"bad":[],"lock":"soft"},{"zh":"FireBeetle 2 ESP32-C5-U(N4)物联网开发板","en":"FireBeetle 2 ESP32-C5-U(N4) IoT Development Board","cat":"产品/硬件","sku":"DFR1287","alias":[],"bad":[],"lock":"soft"},{"zh":"OCuLink 显卡扩展坞","en":"LattePanda OCuLink eGPU Dock","cat":"产品/硬件","sku":"DFR1298","alias":[],"bad":[],"lock":"soft"},{"zh":"双路32A直流电机驱动","en":"Sabertooth Dual 32A DC Motor Driver","cat":"产品/硬件","sku":"DRI0004","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 步进电机驱动扩展板","en":"Gravity: Dual Bipolar Stepper Motor Shield for Arduino (DRV8825)","cat":"产品/硬件","sku":"DRI0023","alias":["步进电机驱动扩展板"],"bad":[],"lock":"soft"},{"zh":"TMC260步进电机驱动扩展板","en":"TMC260 Stepper Motor Driver Shield","cat":"产品/硬件","sku":"DRI0035","alias":[],"bad":[],"lock":"soft"},{"zh":"TB6612FNG微型双路直流电机驱动模块","en":"Fermion: TB6612FNG 2x1.2A DC Motor Driver Module","cat":"产品/硬件","sku":"DRI0044","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 线性电机驱动","en":"Gravity: TM6605 Haptic Motor Driver Module","cat":"产品/硬件","sku":"DRI0056","alias":["线性电机驱动"],"bad":[],"lock":"soft"},{"zh":"金属无线遥控器 315MHz","en":"SC2260-R4 315MHz Remote Wireless Control Module","cat":"产品/硬件","sku":"FIT0355","alias":[],"bad":[],"lock":"soft"},{"zh":"12V直流减速电机 122rpm 带编码器","en":"12V Metal DC Geared Motor with Encoder (90:1, 122RPM, 38Kg.cm)","cat":"产品/硬件","sku":"FIT0403","alias":[],"bad":[],"lock":"soft"},{"zh":"12V 无刷带编码器电机 (159RPM)","en":"Brushless DC Motor with Encoder 12V 159RPM","cat":"产品/硬件","sku":"FIT0441","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 带功放喇叭模块","en":"Gravity: 8002 Digital Speaker Module","cat":"产品/硬件","sku":"FIT0449","alias":["带功放喇叭模块"],"bad":[],"lock":"soft"},{"zh":"树莓派CM4软路由Mini全金属散热外壳套件","en":"Raspberry Pi CM4 Shell and Cooling Kit","cat":"产品/硬件","sku":"FIT0788-V2","alias":[],"bad":[],"lock":"soft"},{"zh":"LattePanda VESA 挂架","en":"VESA Mounting Kit for LattePanda V1 / 2 Alpha / 2 Delta / 3 Delta Cases","cat":"产品/硬件","sku":"FIT0899","alias":[],"bad":[],"lock":"soft"},{"zh":"LattePanda Sigma 金属外壳","en":"Aluminum Alloy Case for LattePanda Sigma","cat":"产品/硬件","sku":"FIT0949","alias":[],"bad":[],"lock":"soft"},{"zh":"LattePanda Sigma 立式可拓展外壳","en":"Vertical M.2 Expansion Support Case in Aluminum Alloy for LattePanda Sigma","cat":"产品/硬件","sku":"FIT0968","alias":[],"bad":[],"lock":"soft"},{"zh":"M.2 M Key转SATA3.0扩展卡","en":"LattePanda JMB585 M.2 M Key to SATA3.0 Expansion Board","cat":"产品/硬件","sku":"FIT0970","alias":[],"bad":[],"lock":"soft"},{"zh":"M.2 M Key转PCIex4扩展卡","en":"LattePanda M.2 M Key to 4-port PCIe Expansion Board","cat":"产品/硬件","sku":"FIT0971","alias":[],"bad":[],"lock":"soft"},{"zh":"PCIex1转PCIex16转接卡","en":"LattePanda PCIex1 to PCIex16 Adapter Board","cat":"产品/硬件","sku":"FIT0972","alias":[],"bad":[],"lock":"soft"},{"zh":"M.2 M Key转PCIe3.0x16显卡延长线","en":"LattePanda M.2 M Key to PCIe3.0x16 Extension Module","cat":"产品/硬件","sku":"FIT0973","alias":[],"bad":[],"lock":"soft"},{"zh":"LattePanda IOTA被动散热金属外壳","en":"Aluminum Heatsink Case for LattePanda IOTA","cat":"产品/硬件","sku":"FIT1029","alias":[],"bad":[],"lock":"soft"},{"zh":"M.2 M Key转OCuLink转接板（适配拿铁熊猫开发板，PCIe 4.0x4，高达64Gbps）","en":"LattePanda M.2 M Key to OCuLink Adapter","cat":"产品/硬件","sku":"FIT1051","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 27件传感器套装","en":"Gravity: 27 PCS Sensor Set for Arduino","cat":"产品/硬件","sku":"KIT0011","alias":["27件传感器套装"],"bad":[],"lock":"soft"},{"zh":"Gravity: 新版Arduino中级套件","en":"Gravity: Intermediate Arduino Learning Kit","cat":"产品/硬件","sku":"KIT0018","alias":["新版Arduino中级套件"],"bad":[],"lock":"soft"},{"zh":"Gravity: 投入式液位变送器","en":"Gravity: Industrial Stainless Steel Submersible Pressure Level Sensor","cat":"产品/硬件","sku":"KIT0139","alias":["投入式液位变送器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 37件传感器套装","en":"Gravity: 37 PCS Sensor Set for Arduino / Raspberry Pi","cat":"产品/硬件","sku":"KIT0150","alias":["37件传感器套装"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C重量传感器套件-HX711","en":"Gravity: HX711 Weight Sensing Kit","cat":"产品/硬件","sku":"KIT0176","alias":["I2C重量传感器套件-HX711"],"bad":[],"lock":"soft"},{"zh":"A380 MXM GPU 显卡载板套件","en":"LattePanda Mu A380 MXM GPU Carrier Board Kit","cat":"产品/硬件","sku":"KIT0207","alias":[],"bad":[],"lock":"soft"},{"zh":"太阳能电源套件（10W）","en":"Outdoor Solar Power Kit - 10W","cat":"产品/硬件","sku":"KIT0210","alias":[],"bad":[],"lock":"soft"},{"zh":"行空板K10人工智能物联网项目式学习套件","en":"UNIHIKER K10 AIoT Starter Kit","cat":"产品/硬件","sku":"KIT0216-EN","alias":[],"bad":[],"lock":"soft"},{"zh":"二哈识图2 Plus AI视觉传感器套件","en":"HUSKYLENS 2 Plus Kit","cat":"产品/硬件","sku":"KIT0222","alias":[],"bad":[],"lock":"soft"},{"zh":"micro:Breadboard micro:bit面包板","en":"micro: Breadboard","cat":"产品/硬件","sku":"MBT0009","alias":[],"bad":[],"lock":"soft"},{"zh":"micro: bit 虾米扩展板","en":"Xia mi micro:bit V2 Multi-functional Expansion Board","cat":"产品/硬件","sku":"MBT0042","alias":[],"bad":[],"lock":"soft"},{"zh":"麦昆: micro:bit STEM教育机器人 V5","en":"Maqueen Lite V5 - STEM Educational micro:bit Robot","cat":"产品/硬件","sku":"MBT0046","alias":[],"bad":[],"lock":"soft"},{"zh":"MiniQ 4WD教育机器人（切诺基版）","en":"ATmega32u4 4WD Mobile Robot Kit","cat":"产品/硬件","sku":"ROB0111","alias":[],"bad":[],"lock":"soft"},{"zh":"micro:bit RGB 全彩LED灯环扩展板","en":"micro: Circular RGB LED Expansion Board","cat":"产品/硬件","sku":"ROB0150","alias":[],"bad":[],"lock":"soft"},{"zh":"GP2Y0A21 距离传感器","en":"GP2Y0A21 IR Distance Measurement Sensor","cat":"产品/硬件","sku":"SEN0014","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: Mini巡线传感器V5.0","en":"Gravity: Digital Line Tracking(Following) Sensor For Arduino","cat":"产品/硬件","sku":"SEN0017","alias":["Mini巡线传感器V5.0"],"bad":[],"lock":"soft"},{"zh":"Gravity: 人体热释电红外传感器","en":"Gravity: Digital Infrared Motion Sensor For Arduino","cat":"产品/硬件","sku":"SEN0018","alias":["人体热释电红外传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 10~80cm红外数字避障传感器","en":"Gravity: Digital Adjustable Infrared Proximity Sensor","cat":"产品/硬件","sku":"SEN0019","alias":["10~80cm红外数字避障传感器"],"bad":[],"lock":"soft"},{"zh":"ADXL345 倾角低功耗加速度计","en":"Fermion: ADXL345 Digital Triaxial Acceleration Sensor (Breakout) (±16g)","cat":"产品/硬件","sku":"SEN0032","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: A4WD/3PA小车专用编码器","en":"Wheel Encoder Sensor","cat":"产品/硬件","sku":"SEN0038","alias":["A4WD/3PA小车专用编码器"],"bad":[],"lock":"soft"},{"zh":"BH1750环境光传感器","en":"BH1750 Light Intensity Sensor","cat":"产品/硬件","sku":"SEN0097","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟电流检测模块 50A (AC/DC)","en":"Gravity: Analog Current Sensor 50A (AC/DC) V2","cat":"产品/硬件","sku":"SEN0098-V2","alias":["模拟电流检测模块 50A (AC/DC)"],"bad":[],"lock":"soft"},{"zh":"TCS3200 颜色传感器(Arduino兼容)","en":"Fermion: TCS3200 Color Sensor","cat":"产品/硬件","sku":"SEN0101","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 微型触摸套件Mini Touch Kit","en":"Gravity: Mini Touch Kit","cat":"产品/硬件","sku":"SEN0104","alias":["微型触摸套件Mini Touch Kit"],"bad":[],"lock":"soft"},{"zh":"Gravity: 电阻式土壤湿度传感器(Arduino兼容)","en":"Gravity: Analog Soil Moisture Sensor","cat":"产品/硬件","sku":"SEN0114","alias":["电阻式土壤湿度传感器(Arduino兼容)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 3PI/miniQ 小车底盘专用编码器","en":"Gravity: MiniQ Robot Chassis Encoder","cat":"产品/硬件","sku":"SEN0116","alias":["3PI/miniQ 小车底盘专用编码器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 水分传感器（Water Sensor）","en":"Gravity: Steam Sensor","cat":"产品/硬件","sku":"SEN0121","alias":["水分传感器（Water Sensor）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟烟雾传感器 (MQ2)","en":"Gravity: Analog Gas Sensor (MQ2)","cat":"产品/硬件","sku":"SEN0127","alias":["模拟烟雾传感器 (MQ2)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟酒精传感器 (MQ3)","en":"Gravity: Analog Alcohol Sensor (MQ3)","cat":"产品/硬件","sku":"SEN0128","alias":["模拟酒精传感器 (MQ3)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟甲烷气体传感器 (MQ4)","en":"Gravity: Analog CH4 Gas Sensor (MQ4)","cat":"产品/硬件","sku":"SEN0129","alias":["模拟甲烷气体传感器 (MQ4)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟煤气气体传感器 (MQ5)","en":"Gravity: MQ5 LPG Gas Sensor","cat":"产品/硬件","sku":"SEN0130","alias":["模拟煤气气体传感器 (MQ5)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟LPG气体传感器 (MQ6)","en":"MQ6 LPG Gas Detection Sensor","cat":"产品/硬件","sku":"SEN0131","alias":["模拟LPG气体传感器 (MQ6)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟一氧化碳气体传感器 (MQ7)","en":"MQ7 Carbon Monoxide Detection Sensor","cat":"产品/硬件","sku":"SEN0132","alias":["模拟一氧化碳气体传感器 (MQ7)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟氢气气体传感器 (MQ8)","en":"Hydrogen Gas Sensor","cat":"产品/硬件","sku":"SEN0133","alias":["模拟氢气气体传感器 (MQ8)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟气体传感器 (MQ9)","en":"Gravity: MQ9 Gas Sensor","cat":"产品/硬件","sku":"SEN0134","alias":["模拟气体传感器 (MQ9)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 高精度DHT22温湿度传感器","en":"Gravity: DHT22 Temperature and Humidity Sensor","cat":"产品/硬件","sku":"SEN0137","alias":["高精度DHT22温湿度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 碰撞传感器（左）","en":"Gravity: Digital Crash Sensor(Left)","cat":"产品/硬件","sku":"SEN0138-L","alias":["碰撞传感器（左）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 碰撞传感器（右）","en":"Gravity: Digital Crash Sensor(Right)","cat":"产品/硬件","sku":"SEN0138-R","alias":["碰撞传感器（右）"],"bad":[],"lock":"soft"},{"zh":"10自由度惯性导航模块","en":"Fermion: 10 DOF MEMS IMU Sensor V2","cat":"产品/硬件","sku":"SEN0140","alias":[],"bad":[],"lock":"soft"},{"zh":"Sharp GP2Y1010AU0F 空气质量粉尘传感器","en":"Sharp GP2Y1010AU0F Optical Dust Sensor - PM2.5/PM10 Detection","cat":"产品/硬件","sku":"SEN0144","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 智能灰度传感器 v1.0","en":"Gravity: Smart Grayscale Detection Sensor","cat":"产品/硬件","sku":"SEN0147","alias":["智能灰度传感器 v1.0"],"bad":[],"lock":"soft"},{"zh":"Gravity: 波段开关模块 V1","en":"Gravity: Analog Rotary Switch Module V1","cat":"产品/硬件","sku":"SEN0156","alias":["波段开关模块 V1"],"bad":[],"lock":"soft"},{"zh":"Gravity: CO2 二氧化碳传感器模块","en":"Gravity: Analog Electrochemical CO2 Sensor(0-10000 ppm)","cat":"产品/硬件","sku":"SEN0159","alias":["CO2 二氧化碳传感器模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: 重量传感器模块（电子称）","en":"Gravity: Digital Weight Sensor","cat":"产品/硬件","sku":"SEN0160","alias":["重量传感器模块（电子称）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟pH计V2","en":"Gravity: Analog pH Sensor V2","cat":"产品/硬件","sku":"SEN0161-V2","alias":["模拟pH计V2"],"bad":[],"lock":"soft"},{"zh":"Gravity: GUVA-S12SD UV紫外线传感器","en":"Gravity: GUVA-S12SD Analog UV Light Sensor","cat":"产品/硬件","sku":"SEN0162","alias":["GUVA-S12SD UV紫外线传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 3-40cm 红外数字避障传感器","en":"Gravity: Analog Adjustable Infrared Sensor Switch","cat":"产品/硬件","sku":"SEN0164","alias":["3-40cm 红外数字避障传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟ORP计 氧化还原电位计","en":"Gravity: Analog ORP Sensor","cat":"产品/硬件","sku":"SEN0165","alias":["模拟ORP计 氧化还原电位计"],"bad":[],"lock":"soft"},{"zh":"BMA220 三轴加速度计（13×22mm）","en":"Fermion: BMA220 Digital Triaxial Acceleration Sensor","cat":"产品/硬件","sku":"SEN0168","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 专业级pH计V2","en":"Gravity: Analog pH Sensor V2(PRO)","cat":"产品/硬件","sku":"SEN0169-V2","alias":["专业级pH计V2"],"bad":[],"lock":"soft"},{"zh":"Gravity: 人体红外热释电运动传感器","en":"Gravity: Digital Pyroelectric Infrared Motion Detection Sensor","cat":"产品/硬件","sku":"SEN0171","alias":["人体红外热释电运动传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 霍尔磁性传感器","en":"Gravity: Digital Hall Sensor","cat":"产品/硬件","sku":"SEN0185","alias":["霍尔磁性传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟水质浊度传感器","en":"Gravity: Analog Turbidity Sensor","cat":"产品/硬件","sku":"SEN0189","alias":["模拟水质浊度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 微波运动传感器","en":"Gravity: Digital 10.525GHz Microwave Motion Detection Sensor","cat":"产品/硬件","sku":"SEN0192","alias":["微波运动传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 电容式土壤湿度传感器","en":"Gravity: Analog Capacitive Corrosion Resistant Soil Moisture Sensor for Arduino / Raspberry Pi","cat":"产品/硬件","sku":"SEN0193","alias":["电容式土壤湿度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 音频录放模块 -WTR096 V2.0","en":"Gravity: Voice Recorder Module","cat":"产品/硬件","sku":"SEN0197","alias":["音频录放模块 -WTR096 V2.0"],"bad":[],"lock":"soft"},{"zh":"Gravity: 350度高温传感器","en":"Gravity: Analog High Temperature Sensor (30~350°C)","cat":"产品/硬件","sku":"SEN0198","alias":["350度高温传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 心率传感器","en":"Gravity: Heart Rate Monitor Sensor","cat":"产品/硬件","sku":"SEN0203","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 智能非接触式液位传感器","en":"Gravity: Non-contact Digital Liquid Level Sensor","cat":"产品/硬件","sku":"SEN0204","alias":["智能非接触式液位传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 接触式光电液位传感器","en":"Gravity: Photoelectric High Accuracy Liquid Level Sensor for Arduino","cat":"产品/硬件","sku":"SEN0205","alias":["接触式光电液位传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 非接触式红外温度传感器（MLX90614）","en":"Gravity: MLX90614 I2C Non-contact IR Temperature Sensor","cat":"产品/硬件","sku":"SEN0206","alias":["非接触式红外温度传感器（MLX90614）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 柔性压电振动传感器","en":"Gravity: Flexible Piezo Film Vibration Sensor","cat":"产品/硬件","sku":"SEN0209","alias":["柔性压电振动传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟交流电流传感器（20A）","en":"Gravity: Analog AC Current Sensor","cat":"产品/硬件","sku":"SEN0211","alias":["模拟交流电流传感器（20A）"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C颜色识别传感器","en":"Gravity: TCS34725 RGB Color Sensor","cat":"产品/硬件","sku":"SEN0212","alias":["I2C颜色识别传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 单导联心电检测传感器","en":"Gravity: Analog Heart Rate Monitor Sensor","cat":"产品/硬件","sku":"SEN0213","alias":["单导联心电检测传感器"],"bad":[],"lock":"soft"},{"zh":"20A电流传感器","en":"Gravity: Analog 20A Current Sensor","cat":"产品/硬件","sku":"SEN0214","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 液体流量传感器","en":"Gravity: Water Flow Sensor (1/2\")","cat":"产品/硬件","sku":"SEN0217","alias":["液体流量传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 红外CO2二氧化碳传感器 (400~5000 ppm)","en":"Gravity: PWM NDIR Infrared Carbon Dioxide / CO2 Sensor (400-5000 ppm)","cat":"产品/硬件","sku":"SEN0219","alias":["红外CO2二氧化碳传感器 (400~5000 ppm)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 红外CO2二氧化碳传感器 (0-50000ppm)","en":"Gravity: Infrared Carbon Dioxide / CO2 Sensor (0-50000 ppm)","cat":"产品/硬件","sku":"SEN0220","alias":["红外CO2二氧化碳传感器 (0-50000ppm)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 360度霍尔式角度传感器（工业级）","en":"Gravity: 360 Degree Hall Angle Sensor","cat":"产品/硬件","sku":"SEN0221","alias":["360度霍尔式角度传感器（工业级）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 电导开关模块","en":"Gravity: Conductivity Switch Sensor","cat":"产品/硬件","sku":"SEN0223","alias":["电导开关模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: LIS2DH 三轴加速度计","en":"Gravity: I2C Triple Axis Accelerometer - LIS2DH","cat":"产品/硬件","sku":"SEN0224","alias":["LIS2DH 三轴加速度计"],"bad":[],"lock":"soft"},{"zh":"SHT20 I2C防水型温湿传感器","en":"SHT20 Temperature & Humidity Sensor","cat":"产品/硬件","sku":"SEN0227","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C VEML7700 环境光传感器","en":"Gravity: VEML7700 Ambient Light Sensor","cat":"产品/硬件","sku":"SEN0228","alias":["I2C VEML7700 环境光传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: HCHO甲醛传感器","en":"Gravity: Formaldehyde Detection Sensor","cat":"产品/硬件","sku":"SEN0231","alias":["HCHO甲醛传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟声级计/分贝计/噪音计","en":"Gravity: Analog Sound Level Sensor","cat":"产品/硬件","sku":"SEN0232","alias":["模拟声级计/分贝计/噪音计"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C BME280环境传感器","en":"Gravity: BME280 Environmental Sensor","cat":"产品/硬件","sku":"SEN0236","alias":["I2C BME280环境传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 肌电传感器 (OYMotion)","en":"Gravity: Analog EMG Sensor","cat":"产品/硬件","sku":"SEN0240","alias":["肌电传感器 (OYMotion)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟TDS传感器","en":"Gravity: Analog TDS Sensor","cat":"产品/硬件","sku":"SEN0244","alias":["模拟TDS传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: VL53L0X ToF 激光测距传感器","en":"Gravity: VL53L0X ToF Distance Sensor","cat":"产品/硬件","sku":"SEN0245","alias":["VL53L0X ToF 激光测距传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C BME680环境传感器","en":"Gravity: BME680 Environmental Sensor","cat":"产品/硬件","sku":"SEN0248","alias":["I2C BME680环境传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 锥形模拟pH计（测量土壤与食物的pH值）","en":"Gravity: Analog Spear Tip pH Sensor","cat":"产品/硬件","sku":"SEN0249","alias":["锥形模拟pH计（测量土壤与食物的pH值）"],"bad":[],"lock":"soft"},{"zh":"Gravity: BMI160 6轴惯性运动传感器","en":"Gravity: BMI160 6-Axis Inertial Motion Sensor","cat":"产品/硬件","sku":"SEN0250","alias":["BMI160 6轴惯性运动传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: BMP388气压温度传感器","en":"Gravity: BMP388 Barometric Pressure Sensors","cat":"产品/硬件","sku":"SEN0251","alias":["BMP388气压温度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: BNO055+BMP280智能10DOF","en":"Gravity: 10 DOF IMU AHRS BNO055 + BMP280","cat":"产品/硬件","sku":"SEN0253","alias":["BNO055+BMP280智能10DOF"],"bad":[],"lock":"soft"},{"zh":"TC01非接触式16x4阵列红外温度传感器","en":"TC01 Non-contact 16x4 Pixel Infrared Temperature Sensor","cat":"产品/硬件","sku":"SEN0254","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟量水压传感器","en":"Gravity: Analog Water Pressure Sensor","cat":"产品/硬件","sku":"SEN0257","alias":["模拟量水压传感器"],"bad":[],"lock":"soft"},{"zh":"TFmini-S LiDAR (ToF) 激光测距 (12m)","en":"TFmini-S LiDAR (ToF) Laser Range Sensor (12m)","cat":"产品/硬件","sku":"SEN0259","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 电流转电压模块(4~20mA)","en":"Gravity: Analog Current to Voltage Converter Module(4~20mA)","cat":"产品/硬件","sku":"SEN0262","alias":["电流转电压模块(4~20mA)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟交流电流传感器 （5A）","en":"Gravity: Analog AC Current Sensor (5A)","cat":"产品/硬件","sku":"SEN0287","alias":["模拟交流电流传感器 （5A）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟交流电流传感器 （10A）","en":"Gravity: Analog AC Current Sensor (10A)","cat":"产品/硬件","sku":"SEN0288","alias":["模拟交流电流传感器 （10A）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 数字晃动传感器","en":"Gravity: Digital Shake Sensor","cat":"产品/硬件","sku":"SEN0289","alias":["数字晃动传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 闪电传感器","en":"Gravity: AS3935 Lightning Detection Sensor","cat":"产品/硬件","sku":"SEN0290","alias":[],"bad":[],"lock":"soft"},{"zh":"24GHz FMCW 微波测距雷达","en":"mmWave - 24GHz Microwave Radar Distance Sensor (20 Meters)","cat":"产品/硬件","sku":"SEN0306","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 电容式模拟防水土壤湿度传感器 不易腐蚀","en":"Gravity: Waterproof Capacitive Soil Moisture Sensor","cat":"产品/硬件","sku":"SEN0308","alias":["电容式模拟防水土壤湿度传感器 不易腐蚀"],"bad":[],"lock":"soft"},{"zh":"TFmini Plus (ToF) 激光测距12m","en":"TFmini Plus ToF LiDAR Sensor","cat":"产品/硬件","sku":"SEN0309","alias":[],"bad":[],"lock":"soft"},{"zh":"A02YYUW防水超声波传感器","en":"A02YYUW Waterproof Ultrasonic Distance Sensor","cat":"产品/硬件","sku":"SEN0311","alias":[],"bad":[],"lock":"soft"},{"zh":"ME007YS防水超声波传感器","en":"ME007YS Waterproof Ultrasonic Distance Sensor","cat":"产品/硬件","sku":"SEN0312","alias":[],"bad":[],"lock":"soft"},{"zh":"A01NYUB防水超声波传感器","en":"A01NYUB Ultrasonic Distance Sensor","cat":"产品/硬件","sku":"SEN0313","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: PAJ7620U2 手势识别传感器","en":"Gravity: PAJ7620U2 3D Gesture Recognition Sensor (3~20cm)","cat":"产品/硬件","sku":"SEN0315","alias":["PAJ7620U2 手势识别传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C 臭氧传感器（0-10ppm）","en":"Gravity: IIC Ozone Sensor","cat":"产品/硬件","sku":"SEN0321","alias":["I2C 臭氧传感器（0-10ppm）"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C 氧气传感器（0-25%Vol）","en":"Gravity: Electrochemical Oxygen / O2 Sensor (0-25%Vol)","cat":"产品/硬件","sku":"SEN0322","alias":["I2C 氧气传感器（0-25%Vol）"],"bad":[],"lock":"soft"},{"zh":"TF03 (ToF) 激光测距(100m)","en":"TF03 Laser Range Sensor","cat":"产品/硬件","sku":"SEN0328","alias":[],"bad":[],"lock":"soft"},{"zh":"TF03 (ToF) 激光测距(180m)","en":"TF03 Laser Range Sensor","cat":"产品/硬件","sku":"SEN0329","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: SHT30数字温湿度传感器","en":"Fermion: SHT30 Digital Temperature & Humidity Sensor","cat":"产品/硬件","sku":"SEN0330","alias":["SHT30数字温湿度传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: SHT31数字温湿度传感器","en":"Fermion: SHT31 Digital Temperature & Humidity Sensor","cat":"产品/硬件","sku":"SEN0331","alias":["SHT31数字温湿度传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: SHT31-F数字温湿度传感器","en":"Fermion: SHT31-F Temperature and Humidity Sensor","cat":"产品/硬件","sku":"SEN0332","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: SHT35数字温湿度传感器","en":"Fermion: SHT35 Temperature and Humidity Sensor","cat":"产品/硬件","sku":"SEN0333","alias":["SHT35数字温湿度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: SHT31-F数字温湿度传感器","en":"Gravity: SHT31-F Temperature and Humidity Sensor","cat":"产品/硬件","sku":"SEN0334","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: 多功能环境传感器 V2","en":"Fermion: ENS160+BME280 Environmental Sensor","cat":"产品/硬件","sku":"SEN0335","alias":["多功能环境传感器 V2"],"bad":[],"lock":"soft"},{"zh":"TOF Sense激光测距(5m)","en":"TOF Sense Laser Range Sensor (5m)","cat":"产品/硬件","sku":"SEN0337","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: LWLP5000差压传感器（±500pa）","en":"Fermion: LWLP5000 Differential Pressure Sensor","cat":"产品/硬件","sku":"SEN0343","alias":["LWLP5000差压传感器（±500pa）"],"bad":[],"lock":"soft"},{"zh":"Fermion: MAX30102 心率血氧传感器 V2.0","en":"Fermion: MAX30102 Heart Rate and Oximeter Sensor","cat":"产品/硬件","sku":"SEN0344","alias":["MAX30102 心率血氧传感器 V2.0"],"bad":[],"lock":"soft"},{"zh":"Gravity: 电容式指纹识别传感器","en":"Gravity: ID809 Capacitive Fingerprint Recognition Sensor","cat":"产品/硬件","sku":"SEN0359","alias":["电容式指纹识别传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: AS7341可见光谱传感器","en":"Gravity: AS7341 Visible Light Sensor","cat":"产品/硬件","sku":"SEN0364","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: AS7341可见光谱传感器","en":"Fermion: AS7341 11-Channel Visible Light Sensor","cat":"产品/硬件","sku":"SEN0365","alias":[],"bad":[],"lock":"soft"},{"zh":"BMP388气压温度传感器模块","en":"Fermion: BMP388 Digital Pressure Sensor","cat":"产品/硬件","sku":"SEN0371","alias":[],"bad":[],"lock":"soft"},{"zh":"BMP280气压温度传感器模块","en":"Fermion: BMP280 Digital Pressure Sensor","cat":"产品/硬件","sku":"SEN0372","alias":[],"bad":[],"lock":"soft"},{"zh":"BNO055智能九轴加速度传感器模块","en":"Fermion: BNO055 Intelligent 9-axis Sensor","cat":"产品/硬件","sku":"SEN0374","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: BME680 环境传感器模块","en":"BME680 4-in-1 Environmental Sensor","cat":"产品/硬件","sku":"SEN0375","alias":["BME680 环境传感器模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: 电化学酒精传感器（0-5ppm）","en":"Gravity: Alcohol Sensor","cat":"产品/硬件","sku":"SEN0376","alias":["电化学酒精传感器（0-5ppm）"],"bad":[],"lock":"soft"},{"zh":"Gravity: MEMS 气体传感器（CO, Alcohol, NO2 & NH3）","en":"Gravity: MiCS-4514 MEMS Gas Concentration Detection Sensor","cat":"产品/硬件","sku":"SEN0377","alias":["MEMS 气体传感器（CO, Alcohol, NO2 & NH3）"],"bad":[],"lock":"soft"},{"zh":"Fermion: VL53L3CX ToF激光测距传感器","en":"Fermion: VL53L3CX ToF Distance Ranging Sensor","cat":"产品/硬件","sku":"SEN0378","alias":["VL53L3CX ToF激光测距传感器"],"bad":[],"lock":"soft"},{"zh":"数字红外接近传感器(0-200cm)","en":"Button-Adjustable IR Proximity Sensor with Real-Time Feedback (0-200cm)","cat":"产品/硬件","sku":"SEN0381","alias":[],"bad":[],"lock":"soft"},{"zh":"SHT31温湿度传感器(防风雨)","en":"SHT31 Temperature & Humidity Sensor","cat":"产品/硬件","sku":"SEN0385","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: SGP40空气质量传感器","en":"Fermion: SGP40 VOC Air Quality Sensor","cat":"产品/硬件","sku":"SEN0392","alias":["SGP40空气质量传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C SGP40空气质量传感器","en":"Gravity: SGP40 Air Quality Sensor","cat":"产品/硬件","sku":"SEN0394","alias":["I2C SGP40空气质量传感器"],"bad":[],"lock":"soft"},{"zh":"24GHz毫米波雷达传感器（人体存在检测）","en":"24GHz mmWave Human Presence Detection Sensor","cat":"产品/硬件","sku":"SEN0395","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: TCS3430 XYZ三刺激真彩传感器","en":"Fermion: TCS3430 Tristimulus Color Sensor","cat":"产品/硬件","sku":"SEN0403","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: TCS3430 XYZ三刺激真彩传感器","en":"Gravity: TCS3430 Tristimulus Color Sensor","cat":"产品/硬件","sku":"SEN0404","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: LIS2DW12三轴加速度传感器","en":"Fermion: LIS2DW12 Triple Axis Accelerometer","cat":"产品/硬件","sku":"SEN0405","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: LIS331HH 三轴线性加速度传感器","en":"Fermion: I2C LIS331HH Triple Axis Accelerometer Sensor","cat":"产品/硬件","sku":"SEN0407","alias":["LIS331HH 三轴线性加速度传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: H3LIS200DL 三轴加速度传感器","en":"Fermion: I2C H3LIS200DL Triple Axis Accelerometer","cat":"产品/硬件","sku":"SEN0408","alias":["H3LIS200DL 三轴加速度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: LIS2DW12 三轴加速度传感器","en":"Gravity: I2C LIS2DW12 Triple Axis Accelerometer Sensor","cat":"产品/硬件","sku":"SEN0409","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C LIS331HH 三轴线性加速度传感器","en":"Gravity: LIS331HH 3-axis Linear Accelerometer Sensor","cat":"产品/硬件","sku":"SEN0411","alias":["I2C LIS331HH 三轴线性加速度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C H3LIS200DL三轴加速度传感器","en":"Gravity: I2C H3LIS200DL Triple Axis Accelerometer (±100g/±200g)","cat":"产品/硬件","sku":"SEN0412","alias":["I2C H3LIS200DL三轴加速度传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: BMM150三轴地磁传感器","en":"Fermion: BMM150 3-Axis Digital Geomagnetic Sensor","cat":"产品/硬件","sku":"SEN0419","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: BMP390L数字大气压传感器","en":"Fermion: BMP390L Digital Barometric Pressure Sensor","cat":"产品/硬件","sku":"SEN0423","alias":["BMP390L数字大气压传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: VL6180X ToF激光测距传感器","en":"Fermion: VL6180X ToF Distance Ranging Sensor (5-100mm)","cat":"产品/硬件","sku":"SEN0427","alias":["VL6180X ToF激光测距传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: SHT40数字温湿度传感器","en":"Fermion: SHT40 Temperature & Humidity Sensor","cat":"产品/硬件","sku":"SEN0428","alias":["SHT40数字温湿度传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: TMF8701 Tof 激光测距传感器","en":"Fermion: TMF8701 ToF Distance Ranging Sensor (10cm-60cm)","cat":"产品/硬件","sku":"SEN0429","alias":["TMF8701 Tof 激光测距传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: TMF8801 Tof 激光测距传感器","en":"Fermion: TMF8801 ToF Distance Ranging Sensor (20-2500mm)","cat":"产品/硬件","sku":"SEN0430","alias":["TMF8801 Tof 激光测距传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: STS35 高精度数字温度传感器","en":"Fermion: STS35 High Accuracy Digital Temperature Sensor","cat":"产品/硬件","sku":"SEN0434","alias":["STS35 高精度数字温度传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MCP9808高精度数字温度传感器","en":"Fermion: MCP9808 High Accuracy Digital Temperature Sensor","cat":"产品/硬件","sku":"SEN0435","alias":["MCP9808高精度数字温度传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS气体传感器","en":"Fermion: MiCS-5524 Gas Concentration Sensor","cat":"产品/硬件","sku":"SEN0440","alias":["MEMS气体传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 模拟电导率计 工业版 K=1","en":"Gravity: Industrial Analog EC / Electrical Conductivity Meter Kit for Water Quality Monitoring","cat":"产品/硬件","sku":"SEN0451","alias":["模拟电导率计 工业版 K=1"],"bad":[],"lock":"soft"},{"zh":"Gravity: 气压传感器(15-700kPa)","en":"Gravity: MPX5700AP Air Pressure Sensor(15-700kPa)","cat":"产品/硬件","sku":"SEN0456","alias":["气压传感器(15-700kPa)"],"bad":[],"lock":"soft"},{"zh":"Gravity: PM2.5空气质量传感器","en":"Gravity: PM2.5 Air Quality Sensor","cat":"产品/硬件","sku":"SEN0460","alias":["PM2.5空气质量传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 盖革计数器模块","en":"Gravity: Geiger Counter Module Ionizing Radiation Detector","cat":"产品/硬件","sku":"SEN0463","alias":["盖革计数器模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: 一氧化碳传感器(出厂校准)","en":"Gravity: Factory Calibrated Electrochemical CO Sensor","cat":"产品/硬件","sku":"SEN0466","alias":["一氧化碳传感器(出厂校准)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 臭氧传感器(出厂校准)","en":"Gravity: Factory Calibrated Electrochemical Ozone Sensor","cat":"产品/硬件","sku":"SEN0472","alias":["臭氧传感器(出厂校准)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 氢气传感器(出厂校准)","en":"Gravity: Factory Calibrated Electrochemical Hydrogen Sensor","cat":"产品/硬件","sku":"SEN0473","alias":["氢气传感器(出厂校准)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 氯化氢传感器(出厂校准)","en":"Gravity: Factory Calibrated Electrochemical HCL Sensor","cat":"产品/硬件","sku":"SEN0474","alias":["氯化氢传感器(出厂校准)"],"bad":[],"lock":"soft"},{"zh":"Gravity: 氟化氢传感器(出厂校准)","en":"Gravity: Factory Calibrated Electrochemical HF Sensor","cat":"产品/硬件","sku":"SEN0475","alias":["氟化氢传感器(出厂校准)"],"bad":[],"lock":"soft"},{"zh":"RS485风向变送器","en":"RS485 Wind Vane Direction Sensor","cat":"产品/硬件","sku":"SEN0482","alias":[],"bad":[],"lock":"soft"},{"zh":"RS485风速变送器","en":"RS485 Wind Speed Transmitter (0~32.4m/s)","cat":"产品/硬件","sku":"SEN0483","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 5V非接触式液位传感器","en":"Gravity: Non-contact Liquid Level Detection Sensor","cat":"产品/硬件","sku":"SEN0485","alias":["5V非接触式液位传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 环形二维码扫描识别传感器","en":"Gravity: Ring 2D QR Code Scanner Module","cat":"产品/硬件","sku":"SEN0486","alias":["环形二维码扫描识别传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: 全向MEMS麦克风模块","en":"Fermion: MEMS Microphone Module","cat":"产品/硬件","sku":"SEN0487","alias":["全向MEMS麦克风模块"],"bad":[],"lock":"soft"},{"zh":"激光测距传感器RS485（4m）","en":"RS485 Laser Ranging Sensor","cat":"产品/硬件","sku":"SEN0492","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C温湿度传感器-DHT20","en":"Gravity: DHT20 Temperature & Humidity Sensor","cat":"产品/硬件","sku":"SEN0497","alias":["I2C温湿度传感器-DHT20"],"bad":[],"lock":"soft"},{"zh":"Fermion: 环境传感器","en":"Fermion: Temperature & Humidity(SHTC3), Pressure(BMP280), Ambient Light(VEML7700) and UV(ML8511) Sensor","cat":"产品/硬件","sku":"SEN0500","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 五合一环境传感器","en":"Gravity: High Accuracy Temperature, Humidity, Pressure, Ambient Light and UV Sensor","cat":"产品/硬件","sku":"SEN0501","alias":["五合一环境传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 360度旋转编码器开关","en":"Gravity: 360 Degree Rotary Encoder Module","cat":"产品/硬件","sku":"SEN0502","alias":["360度旋转编码器开关"],"bad":[],"lock":"soft"},{"zh":"TF02-i LiDAR 激光测距 (40m)","en":"TF02-i ToF Single-Point Ranging Solid State LiDAR Sensor (40m)","cat":"产品/硬件","sku":"SEN0504","alias":[],"bad":[],"lock":"soft"},{"zh":"柔性非接触式液位传感器","en":"Gravity: Non-contact Capacitive Flexible Liquid Level Sensor","cat":"产品/硬件","sku":"SEN0508","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: ENS160 空气质量传感器","en":"Gravity: ENS160 Air Quality Sensor","cat":"产品/硬件","sku":"SEN0514","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: ENS160 空气质量传感器","en":"Fermion: ENS160 Smart Air Quality Sensor","cat":"产品/硬件","sku":"SEN0515","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: ICP-10111气压温度传感器","en":"Fermion: ICP-10111 Pressure Sensor","cat":"产品/硬件","sku":"SEN0516","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: ICP-10111气压温度传感器","en":"Gravity: ICP-10111 Pressure Sensor","cat":"产品/硬件","sku":"SEN0517","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: MAX30102 心率血氧传感器","en":"Gravity: MAX30102 PPG Heart Rate and Oximeter Sensor","cat":"产品/硬件","sku":"SEN0518","alias":["MAX30102 心率血氧传感器"],"bad":[],"lock":"soft"},{"zh":"URM15 超声波测距传感器(75KHz)","en":"URM15 - 75KHZ Ultrasonic Sensor (30~500cm)","cat":"产品/硬件","sku":"SEN0519","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: AHT20温湿度传感器","en":"Fermion: AHT20 Temperature and Humidity Sensor","cat":"产品/硬件","sku":"SEN0527","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: AHT20温湿度传感器","en":"Gravity: AHT20 Temperature and Humidity Sensor","cat":"产品/硬件","sku":"SEN0528","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: BMM150三轴地磁传感器","en":"Gravity: BMM150 Triple Axis Magnetometer Sensor","cat":"产品/硬件","sku":"SEN0529","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 红外光声二氧化碳","en":"Gravity: SCD41 Infrared Carbon Dioxide / CO2 Sensor","cat":"产品/硬件","sku":"SEN0536","alias":["红外光声二氧化碳"],"bad":[],"lock":"soft"},{"zh":"ENS160空气质量传感器(I2C)","en":"Fermion: ENS160 Air Quality Sensor","cat":"产品/硬件","sku":"SEN0537","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: GR10-30 手势识别传感器","en":"Fermion: GR10-30 Gesture Recognition Sensor","cat":"产品/硬件","sku":"SEN0543","alias":["GR10-30 手势识别传感器"],"bad":[],"lock":"soft"},{"zh":"I2C温湿度传感器","en":"I2C Digital Temperature & Humidity Sensor","cat":"产品/硬件","sku":"SEN0546","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 液体流量传感器（G1/4）","en":"Gravity: Liquid Flow Sensor","cat":"产品/硬件","sku":"SEN0549","alias":["液体流量传感器（G1/4）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 液体流量传感器（G1/2）","en":"Gravity: Water Flow Sensor","cat":"产品/硬件","sku":"SEN0550","alias":["液体流量传感器（G1/2）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 液体流量传感器（G3/4）","en":"Gravity: Liquid Flow Sensor","cat":"产品/硬件","sku":"SEN0551","alias":["液体流量传感器（G3/4）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 浊度传感器","en":"Gravity: Non-contact Turbidity Sensor","cat":"产品/硬件","sku":"SEN0554","alias":[],"bad":[],"lock":"soft"},{"zh":"24GHz微波感应雷达模组","en":"LD2410 24GHz Human Presence Sensing Module","cat":"产品/硬件","sku":"SEN0557","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: GR10-30 手势传感器","en":"Gravity: GR10-30 Gesture Recognition Sensor","cat":"产品/硬件","sku":"SEN0561","alias":["GR10-30 手势传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS 甲醛传感器","en":"Fermion: MEMS HCHO Sensor","cat":"产品/硬件","sku":"SEN0563","alias":["MEMS 甲醛传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS 一氧化碳传感器","en":"Fermion: MEMS CO Sensor","cat":"产品/硬件","sku":"SEN0564","alias":["MEMS 一氧化碳传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS 甲烷传感器","en":"Fermion: CH4 Detection Sensor","cat":"产品/硬件","sku":"SEN0565","alias":["MEMS 甲烷传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS VOC传感器","en":"Fermion: VOC Gas Sensor – Volatile Organic Compounds Detector","cat":"产品/硬件","sku":"SEN0566","alias":["MEMS VOC传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS 氨气传感器","en":"Fermion: MEMS NH3 Sensor","cat":"产品/硬件","sku":"SEN0567","alias":["MEMS 氨气传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS 硫化氢传感器","en":"Fermion: MEMS H2S Sensor","cat":"产品/硬件","sku":"SEN0568","alias":["MEMS 硫化氢传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS 乙醇传感器","en":"Fermion: MEMS EtOH Sensor","cat":"产品/硬件","sku":"SEN0569","alias":["MEMS 乙醇传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS 烟雾传感器","en":"Fermion: MEMS Smoke Detection Sensor","cat":"产品/硬件","sku":"SEN0570","alias":["MEMS 烟雾传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS臭味传感器","en":"Fermion: MEMS Odor Smell Gas Detection Sensor","cat":"产品/硬件","sku":"SEN0571","alias":["MEMS臭味传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS 氢气传感器","en":"Fermion: MEMS H2 Sensor","cat":"产品/硬件","sku":"SEN0572","alias":["MEMS 氢气传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: MEMS 二氧化氮传感器","en":"Fermion: MEMS Nitrogen Dioxide NO2 Gas Detection Sensor","cat":"产品/硬件","sku":"SEN0574","alias":["MEMS 二氧化氮传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 雨量传感器/翻斗式雨量计","en":"Gravity: Tipping Bucket Rainfall Sensor","cat":"产品/硬件","sku":"SEN0575","alias":["雨量传感器/翻斗式雨量计"],"bad":[],"lock":"soft"},{"zh":"双频3D TOF深度相机传感器（5m）","en":"CS20 3D ToF Depth Sensor","cat":"产品/硬件","sku":"SEN0579","alias":[],"bad":[],"lock":"soft"},{"zh":"3D TOF深度相机","en":"3D ToF Depth Sensor Camera with 1.14 Inch LCD Screen (0.15~1.5m)","cat":"产品/硬件","sku":"SEN0581","alias":[],"bad":[],"lock":"soft"},{"zh":"RGB-D相机","en":"MS-A075V RGB-D TOF Camera Module","cat":"产品/硬件","sku":"SEN0583","alias":[],"bad":[],"lock":"soft"},{"zh":"RS485土壤传感器(温度&湿度)","en":"RS485 MODBUS-RTU IP68 Soil Temperature & Moisture Sensor","cat":"产品/硬件","sku":"SEN0600","alias":[],"bad":[],"lock":"soft"},{"zh":"RS485土壤传感器(温度&湿度&电导率)","en":"RS485 Soil Temperature, Humidity and EC Sensor","cat":"产品/硬件","sku":"SEN0601","alias":[],"bad":[],"lock":"soft"},{"zh":"RS485土壤传感器(温度&湿度&PH)","en":"RS485 Soil pH, Moisture, Temperature Monitoring Sensor","cat":"产品/硬件","sku":"SEN0602","alias":[],"bad":[],"lock":"soft"},{"zh":"RS485土壤传感器(EC&PH)","en":"MODBUS-RTU RS485 Soil EC and pH Monitoring Sensor","cat":"产品/硬件","sku":"SEN0603","alias":[],"bad":[],"lock":"soft"},{"zh":"RS485土壤传感器(氮&磷&钾)","en":"RS485 MODBUS-RTU Soil NPK Measure Sensor","cat":"产品/硬件","sku":"SEN0605","alias":[],"bad":[],"lock":"soft"},{"zh":"C4001 24GHz毫米波存在传感器（25m，UART）","en":"C4001 24GHz mmWave Human Presence Detection Sensor(25 Meters)","cat":"产品/硬件","sku":"SEN0609","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: C4001 24GHz毫米波存在传感器","en":"Gravity: C4001 mmWave Human Presence Detection Sensor(12 Meters)","cat":"产品/硬件","sku":"SEN0610","alias":["C4001 24GHz毫米波存在传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 色温照度传感器","en":"Gravity: Color Temperature Illuminance Sensor","cat":"产品/硬件","sku":"SEN0611","alias":["色温照度传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 柔性薄膜电阻式压力传感器","en":"Gravity: Thin-film Pressure Sensor","cat":"产品/硬件","sku":"SEN0616","alias":["柔性薄膜电阻式压力传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C BME688环境传感器","en":"Gravity: BME688 Environmental Sensor","cat":"产品/硬件","sku":"SEN0617","alias":["I2C BME688环境传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: BMM350三轴地磁传感器","en":"Gravity: BMM350 3-axis Geomagnetic Sensor","cat":"产品/硬件","sku":"SEN0619","alias":["BMM350三轴地磁传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: BMM350 三轴数字地磁传感器","en":"Fermion: BMM350 3-axis Magnetometer Sensor","cat":"产品/硬件","sku":"SEN0622","alias":["BMM350 三轴数字地磁传感器"],"bad":[],"lock":"soft"},{"zh":"AI视觉手势/人脸跟踪传感器","en":"Gravity: Offline Edge AI Gesture & Face Detection Sensor – 5 Gestures, 10 Faces, 3m","cat":"产品/硬件","sku":"SEN0626","alias":[],"bad":[],"lock":"soft"},{"zh":"8x8矩阵激光测距传感器","en":"Gravity: 8×8 Matrix 3D ToF Distance Sensor","cat":"产品/硬件","sku":"SEN0628","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: BME688 AI环境传感器","en":"Fermion: BME688 AI Environmental Sensor","cat":"产品/硬件","sku":"SEN0629","alias":["BME688 AI环境传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: PAV3015空气流速传感器","en":"Gravity: PAV3015 Air Velocity Sensor (0-15 m/s)","cat":"产品/硬件","sku":"SEN0639","alias":["PAV3015空气流速传感器"],"bad":[],"lock":"soft"},{"zh":"RS485光电式太阳总辐射传感器","en":"RS485 Photoelectric Solar Radiation Sensor (400-1100nm)","cat":"产品/硬件","sku":"SEN0640","alias":[],"bad":[],"lock":"soft"},{"zh":"RS485光合有效辐射传感器","en":"RS485 Photosynthetically Active Radiation (PAR) Sensor (400-700nm)","cat":"产品/硬件","sku":"SEN0641","alias":[],"bad":[],"lock":"soft"},{"zh":"RS485 UV紫外线传感器","en":"RS485 Ultraviolet (UV) Intensity Measure Sensor (290-390nm)","cat":"产品/硬件","sku":"SEN0642","alias":[],"bad":[],"lock":"soft"},{"zh":"RS485防水型环境光传感器","en":"RS485 Waterproof Ambient Light Sensor (0-200,000 Lux)","cat":"产品/硬件","sku":"SEN0644","alias":[],"bad":[],"lock":"soft"},{"zh":"TOF激光测距传感器-50米","en":"50m TOF Laser Ranging Sensor","cat":"产品/硬件","sku":"SEN0648","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 激光甲烷定量传感器","en":"Gravity: MHZ9041A Methane Detection Sensor","cat":"产品/硬件","sku":"SEN0654","alias":["激光甲烷定量传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: CT1780单总线K形热电偶传感器","en":"Gravity: CT1780 1-Wire K-Type Thermocouple Amplifier (-270℃ to +1372℃ Temp Range)","cat":"产品/硬件","sku":"SEN0656","alias":["CT1780单总线K形热电偶传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: SFA40甲醛传感器","en":"Gravity: SFA40 HCHO Sensor","cat":"产品/硬件","sku":"SEN0661","alias":["SFA40甲醛传感器"],"bad":[],"lock":"soft"},{"zh":"Fermion: BMV080 PM2.5空气质量传感器","en":"Fermion: BMV080 PM2.5 Air Quality Sensor","cat":"产品/硬件","sku":"SEN0663","alias":["BMV080 PM2.5空气质量传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: BMP585高精度气压温度传感器","en":"Gravity: BMP585 High-Precision Barometric Pressure Sensor","cat":"产品/硬件","sku":"SEN0664","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: BMP581高精度气压温度传感器","en":"Gravity: BMP581 Barometric Pressure Sensor","cat":"产品/硬件","sku":"SEN0665","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: BMP585高精度气压温度传感器","en":"Fermion: BMP585 High-Precision Barometric Pressure Sensor","cat":"产品/硬件","sku":"SEN0666","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: BMP581高精度气压温度传感器","en":"Fermion: BMP581 High-Precision Barometric Pressure Sensor","cat":"产品/硬件","sku":"SEN0667","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: AI视觉姿势&手势传感器（I2C/UART）","en":"Gravity: AI Vision Posture and Gesture Sensor","cat":"产品/硬件","sku":"SEN0670","alias":["AI视觉手势与姿势传感器","AI视觉姿势&手势传感器"],"bad":[],"lock":"soft"},{"zh":"TFS20-L ToF 单点测距激光雷达传感器（20m）","en":"TFS20-L ToF LiDAR Sensor (20m)","cat":"产品/硬件","sku":"SEN0672","alias":[],"bad":[],"lock":"soft"},{"zh":"CS30双频RGB-D ToF深度相机","en":"CS30 RGB-D ToF Depth Sensor","cat":"产品/硬件","sku":"SEN0673","alias":[],"bad":[],"lock":"soft"},{"zh":"80GHz毫米波雷达液位传感器（40m，UART）","en":"mmWave - 80GHz Liquid Level Detection Sensor (40 Meters)","cat":"产品/硬件","sku":"SEN0676","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: STCC4 二氧化碳（CO₂）传感器","en":"Gravity: STCC4 CO2 Sensor","cat":"产品/硬件","sku":"SEN0678","alias":["STCC4 二氧化碳（CO₂）传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 64×8矩阵式DTOF激光测距传感器","en":"Gravity: 64×8 Matrix DTOF 3D Distance Sensor","cat":"产品/硬件","sku":"SEN0682","alias":["64×8矩阵式DTOF激光测距传感器"],"bad":[],"lock":"soft"},{"zh":"二哈识图2 显微摄像头模组","en":"HUSKYLENS 2 GC2093 Microscope Imaging Module","cat":"产品/硬件","sku":"SEN0683","alias":[],"bad":[],"lock":"soft"},{"zh":"Fermion: C4002 毫米波人体存在传感器（10米）","en":"C4002 mmWave Human Presence Detection Module","cat":"产品/硬件","sku":"SEN0691","alias":["C4002 毫米波人体存在传感器（10米）"],"bad":[],"lock":"soft"},{"zh":"Gravity: 高精度6轴IMU惯性运动传感器","en":"Gravity: 6 DOF IMU Sensor","cat":"产品/硬件","sku":"SEN0692","alias":["高精度6轴IMU惯性运动传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 高精度9轴IMU惯性运动传感器","en":"Gravity: 9 DOF IMU Sensor","cat":"产品/硬件","sku":"SEN0694","alias":["高精度9轴IMU惯性运动传感器"],"bad":[],"lock":"soft"},{"zh":"Gravity: 高精度10轴IMU惯性运动传感器","en":"Gravity: 10 DOF IMU Sensor","cat":"产品/硬件","sku":"SEN0696","alias":["高精度10轴IMU惯性运动传感器"],"bad":[],"lock":"soft"},{"zh":"二哈识图2可调焦摄像头模组","en":"HUSKYLENS 2 GC2093 Adjustable Focus Camera Module","cat":"产品/硬件","sku":"SEN0728","alias":[],"bad":[],"lock":"soft"},{"zh":"二哈识图2红外夜视摄像头模组（IR 850nm）","en":"HUSKYLENS 2 GC2093 Night Vision Camera Module (IR 850nm)","cat":"产品/硬件","sku":"SEN0729","alias":[],"bad":[],"lock":"soft"},{"zh":"TF-UW500 水下单点激光雷达（5m，dToF测距）","en":"TF-UW500 Underwater Single-Point LiDAR","cat":"产品/硬件","sku":"SEN0755","alias":[],"bad":[],"lock":"soft"},{"zh":"VLS-H5 水下360°单线扫描激光雷达","en":"VLS-H5 Underwater 360° Single-Line Scanning LiDAR","cat":"产品/硬件","sku":"SEN0756","alias":[],"bad":[],"lock":"soft"},{"zh":"BLE LINK 蓝牙4.0通讯模块","en":"Bluno Bee - Turn Arduino to a Bluetooth 4.0 (BLE) Ready Board","cat":"产品/硬件","sku":"TEL0073","alias":[],"bad":[],"lock":"soft"},{"zh":"ESP8266 WiFi Bee模块","en":"ESP8266 Serial-to-WIFI Module","cat":"产品/硬件","sku":"TEL0092","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: 315MHz无线射频接收模块","en":"Gravity: 315MHz RF Receiver Module","cat":"产品/硬件","sku":"TEL0112","alias":["315MHz无线射频接收模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: I2C/UART OBLOQ 2 WIFI IoT物联网模块","en":"Gravity: WiFi IoT Module","cat":"产品/硬件","sku":"TEL0126","alias":["I2C/UART OBLOQ 2 WIFI IoT物联网模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: 串口数据记录器","en":"Gravity: Serial Data Logger Module","cat":"产品/硬件","sku":"TEL0147","alias":["串口数据记录器"],"bad":[],"lock":"soft"},{"zh":"Fermion: 串口数据记录器 V2.0","en":"Fermion: Serial Data Logger V2.0 Module","cat":"产品/硬件","sku":"TEL0148","alias":["串口数据记录器 V2.0"],"bad":[],"lock":"soft"},{"zh":"CAN 转UART/USB 模块","en":"Gravity: CAN to UART and USB Module","cat":"产品/硬件","sku":"TEL0150","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: UART光纤通信模块","en":"Gravity: UART Fiber Optic Transceiver Module","cat":"产品/硬件","sku":"TEL0153","alias":["UART光纤通信模块"],"bad":[],"lock":"soft"},{"zh":"Gravity: GNSS北斗定位模块","en":"Gravity: GNSS GPS BeiDou Receiver Module","cat":"产品/硬件","sku":"TEL0157","alias":["GNSS北斗定位模块"],"bad":[],"lock":"soft"},{"zh":"SIM7600G-H-M2 4G通讯模组","en":"SIM7600G-H-M2 4G Communication Module","cat":"产品/硬件","sku":"TEL0158","alias":[],"bad":[],"lock":"soft"},{"zh":"CAT1: SIM7600G 4G通信模块","en":"Gravity: CAT1 SIM7600G Global 4G Communication Module","cat":"产品/硬件","sku":"TEL0161","alias":[],"bad":[],"lock":"soft"},{"zh":"CAT4: SIM7600G-H 4G 通信模块","en":"Gravity: CAT4 SIM7600G-H Global 4G Communication Module","cat":"产品/硬件","sku":"TEL0162","alias":[],"bad":[],"lock":"soft"},{"zh":"CAT1: A7670G 4G通信模块","en":"Gravity: CAT1 A7670G Global 4G IoT Communication Module","cat":"产品/硬件","sku":"TEL0163","alias":[],"bad":[],"lock":"soft"},{"zh":"Gravity: Air780EU 4G CAT1通讯模组","en":"Gravity: Air780EU 4G CAT1 Communication Module","cat":"产品/硬件","sku":"TEL0177","alias":["Air780EU 4G CAT1通讯模组"],"bad":[],"lock":"soft"},{"zh":"Gravity: Air780E 4G CAT1通讯模组","en":"Gravity: Air780E 4G CAT1 Communication Module","cat":"产品/硬件","sku":"TEL0179","alias":["Air780E 4G CAT1通讯模组"],"bad":[],"lock":"soft"},{"zh":"Gravity: SCI WiFi扩展模块","en":"Gravity: WiFi IoT Module For SCI","cat":"产品/硬件","sku":"TEL0180","alias":["SCI WiFi扩展模块"],"bad":[],"lock":"soft"},{"zh":"SIM7070G NB-IoT 模块","en":"Gravity: SIM7070G NBIoT Communication and GNSS Positioning Module","cat":"产品/硬件","sku":"TEL0182","alias":[],"bad":[],"lock":"soft"},{"zh":"二哈识图2 WiFi模块","en":"HUSKYLENS 2 Wi-Fi 6 Module","cat":"产品/硬件","sku":"TEL0191","alias":[],"bad":[],"lock":"soft"},{"zh":"micro:bit造物粒子入门套件","en":"BOSON Starter Kit for micro:bit","cat":"产品/硬件","sku":"TOY0086","alias":[],"bad":[],"lock":"soft"},{"zh":"上传到设备","en":"Upload","cat":"软件/Mind+ 界面","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"代码区","en":"Code","cat":"软件/Mind+ 界面","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"用户库","en":"User-Ext","cat":"软件/Mind+ 界面","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"连接设备","en":"Connect Device","cat":"软件/Mind+ 界面","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"上传模式","en":"Upload Mode","cat":"软件/Mind+ 界面","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"实时模式","en":"Real-time Mode","cat":"软件/Mind+ 界面","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"Python模式","en":"Python Mode","cat":"软件/Mind+ 界面","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"文本转语音","en":"text-to-speech","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"自然语言处理","en":"natural language processing","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"机器学习","en":"machine learning","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"深度学习","en":"deep learning","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"神经网络","en":"neural network","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"计算机视觉","en":"computer vision","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"手势识别","en":"gesture recognition","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"语义分割","en":"semantic segmentation","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"二维码识别","en":"QR code recognition","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"语音唤醒","en":"wake word detection","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"生成式人工智能","en":"generative AI","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"本地推理","en":"on-device inference","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"模型部署","en":"model deployment","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"智能家居","en":"smart home","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"数据采集","en":"data acquisition","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"实时推理","en":"real-time inference","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"传感器融合","en":"sensor fusion","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"远程控制","en":"remote control","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"无线通信","en":"wireless communication","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"蓝牙低功耗","en":"Bluetooth Low Energy","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"姿态识别","en":"pose recognition","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"小智","en":"Xiaozhi","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"},{"zh":"串口通讯","en":"serial communication","cat":"通用技术术语","sku":"","alias":[],"bad":[],"lock":"soft"}]}</script>
+<script id="term-core">
+"use strict";
+const HAN=/\p{Script=Han}/u;
+const HANG=/\p{Script=Han}+/gu;
+const FWP=/[　-〿！-～]/g;
+const MASK='\u0001';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+const enRe=(t,f)=>new RegExp('(?<![A-Za-z0-9_])'+reEsc(t.trim()).replace(/\s+/g,'\\s+')+'(?![A-Za-z0-9_])',f);
+const sp=s=>s.replace(/\s+/g,' ');
+const used=(tk,s,f)=>tk.subarray(s,f).some(Boolean);
+const split=(s,re)=>(Array.isArray(s)?s:String(s||'').split(re)).map(x=>String(x).trim()).filter(Boolean);
+const mk=s=>MASK.repeat(s.length);
+const has=t=>/[^\s\u0001]/.test(t);
+const firstWord=t=>{const m=/^[A-Za-z0-9]+/.exec(t.trim());return m?m[0].toLowerCase():null};
+const words=t=>new Set(t.toLowerCase().match(/[a-z0-9]+/g)||[]);
+const key2=t=>t.toLowerCase().replace(/\s+/g,'').slice(0,2);
+const bigrams=t=>{const s=t.toLowerCase().replace(/\s+/g,''),S=new Set();for(let i=0;i<s.length-1;i++)S.add(s.substr(i,2));return S};
+const hanRuns=t=>{const r=[];let x;HANG.lastIndex=0;while((x=HANG.exec(t)))r.push([x.index,x.index+x[0].length]);return r};
+const fwRuns=t=>{const r=[];let x;FWP.lastIndex=0;while((x=FWP.exec(t)))r.push([x.index,x.index+1]);return r};
+const F='```';
+
+const SAMPLE=[
+  {zh:'行空板 K10',en:'UNIHIKER K10',cat:'产品/硬件',sku:'DFR0992-EN',alias:'行空板K10',bad:'Xingkong K10'},
+  {zh:'行空板',en:'UNIHIKER',cat:'产品/硬件',bad:'Xingkong Board|Xingkong'},
+  {zh:'二哈识图',en:'HUSKYLENS',cat:'产品/硬件',bad:'Erha|Erha Shitu'},
+  {zh:'Mind+',en:'Mind+',cat:'软件/Mind+',bad:'MindPlus|Mind Plus'},
+  {zh:'人脸识别',en:'face recognition',cat:'通用技术术语'},
+  {zh:'毫米波雷达',en:'mmWave radar',cat:'通用技术术语'},
+  {zh:'串口',en:'serial port',cat:'通用技术术语'},
+  {zh:'舵机',en:'servo',cat:'通用技术术语'}
+];
+const SZH=['# 用行空板 K10 做一个人脸识别门禁','','本项目使用行空板 K10 和二哈识图，用 Mind+ 编程，做一个简单的人脸识别门禁。识别到已学习的人脸后，通过串口（UART）把结果发送给电脑。','','接线：把二哈识图接到 I2C 接口（见下图）。','',F+'python','# 初始化二哈识图','cam = init_camera()','# 切换到人脸识别模式','cam.set_mode(FACE_MODE)','while True:','    if cam.found_learned_face():','        print("识别成功")  # 识别到已学习的人脸',F].join('\n');
+const SEN=['# Build a Face Recognition Door Lock with Xingkong K10','','This project uses the Unihiker K10 and HuskyLens, programmed in Mind+, to build a simple face recognition door lock. When a learned face is recognized, the result is sent to the computer over the 串口 (UART).','','Wiring: connect HUSKYLENS to the I2C port（see the figure below）.','',F+'python','# 初始化二哈识图','cam = init_camera()','# Switch to face recognition mode','cam.set_mode(FACE_MODE)','while True:','    if cam.found_learned_face():','        print("识别成功")  # 识别到已学习的人脸',F].join('\n');
+const TPL=[['中文','英文','类别','SKU','别名','禁用写法','锁定级别','备注'],['行空板 K10','UNIHIKER K10','产品/硬件','DFR0992-EN','行空板K10','Xingkong K10','硬锁定',''],['串口','serial port','通用技术术语','','','','参考','']].map(r=>r.join('\t')).join('\n')+'\n';
+
+/* ---------- 词库 ---------- */
+const LOCK_HARD=/^(硬锁定|硬|锁定|必须|是|hard|locked|lock|yes|y)$/i;
+const LOCK_SOFT=/^(参考|软|软锁定|建议|不锁定|否|soft|reference|ref|no|n)$/i;
+function normEntry(r){
+  const cat=String(r.cat||'').trim(),l=String(r.lock||'').trim();
+  const lk=LOCK_HARD.test(l)?'hard':LOCK_SOFT.test(l)?'soft':null;
+  const e={zh:String(r.zh||'').trim(),en:String(r.en||'').trim(),cat,sku:String(r.sku||'').trim(),alias:split(r.alias,/[|;；、]/),bad:split(r.bad,/[|;；,，]/),lock:lk||(/通用/.test(cat)?'soft':'hard'),note:String(r.note||'').trim()};
+  if(l&&!lk)e.lockRaw=l;
+  return e;
+}
+
+function parseTable(text){
+  text=String(text).replace(/^﻿/,'').replace(/\r\n?/g,'\n');
+  const first=text.split('\n').find(l=>l.trim())||'',d=first.includes('\t')?'\t':',';
+  const rows=[];let row=[],f='',q=false,qRow=0;
+  const end=()=>{row.push(f);row.no=rows.length+1;rows.push(row);row=[];f=''};
+  for(let i=0;i<text.length;i++){
+    const c=text[i];
+    if(q){if(c==='"'){if(text[i+1]==='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c==='"'&&f===''){q=true;qRow=rows.length+1}
+    else if(c===d){row.push(f);f=''}
+    else if(c==='\n')end();
+    else f+=c;
+  }
+  if(q)throw new Error('第 '+qRow+' 行有一个引号没有闭合，请检查这一行');
+  if(f!==''||row.length)end();
+  return rows.filter(r=>r.some(x=>x.trim()));
+}
+
+const KEYS=[['alias',/别名|alias/i],['bad',/禁用|错误|forbidden|avoid|wrong/i],['lock',/锁定|级别|lock|level/i],['note',/备注|说明|note|remark/i],['sku',/sku|型号/i],['cat',/类别|分类|类型|category|type/i],['zh',/中文|chinese|^zh|^cn$|source/i],['en',/英文|english|^en$|^en[_ ]|target|译名/i]];
+const LBL={zh:'中文',en:'英文',cat:'类别',sku:'SKU',alias:'别名',bad:'禁用写法',lock:'锁定级别',note:'备注'};
+const rowList=a=>a.slice(0,8).join('、')+(a.length>8?' 等 '+a.length+' 处':'');
+function importText(text){
+  const rows=parseTable(text);
+  if(!rows.length)throw new Error('内容为空，请重新选择文件或粘贴表格');
+  const m={};
+  rows[0].forEach((h,i)=>{const k=KEYS.find(([,re])=>re.test(h.trim()));if(k&&!(k[0] in m))m[k[0]]=i});
+  const head='zh' in m&&'en' in m,mm=head?m:{zh:0,en:1,cat:2,sku:3,alias:4,bad:5,lock:6,note:7};
+  const lack=[],badLock=[],ents=[];
+  (head?rows.slice(1):rows).forEach(r=>{
+    const e=normEntry(Object.fromEntries(Object.entries(mm).map(([k,i])=>[k,r[i]])));
+    if(!e.zh&&!e.en)return;
+    if(!e.zh||!e.en){lack.push(r.no);return}
+    if(e.lockRaw){badLock.push('第 '+r.no+' 行「'+e.lockRaw+'」');delete e.lockRaw}
+    e.row=r.no;ents.push(e);
+  });
+  if(!ents.length)throw new Error('没读到有效词条，请确认表格里有「中文」「英文」两列且有内容');
+  const own=new Map(),out=[],conf=[];let merged=0;
+  const clash=(t,a,b)=>conf.push(t+'（第 '+a.row+'、'+b.row+' 行：'+a.en+' / '+b.en+'）');
+  ents.forEach(e=>{
+    const p=own.get(e.zh);
+    if(p&&p.zh===e.zh){if(p.en===e.en){p.alias=[...new Set([...p.alias,...e.alias])];p.bad=[...new Set([...p.bad,...e.bad])];merged++}else clash(e.zh,p,e);return}
+    own.set(e.zh,e);out.push(e);
+  });
+  out.forEach(e=>e.alias.forEach(a=>{const p=own.get(a);if(!p)own.set(a,e);else if(p!==e&&p.en!==e.en)clash(a,p,e)}));
+  if(conf.length)throw new Error('同一个中文对应了不同的英文，请在表格里只保留一种译法后再导入：'+conf.slice(0,5).join('；')+(conf.length>5?' 等 '+conf.length+' 处':''));
+  const warn=[];
+  if(lack.length)warn.push('第 '+rowList(lack)+(lack.length>8?'':' 行')+'缺少中文或英文，已跳过');
+  if(badLock.length)warn.push('锁定级别无法识别，已按类别处理：'+rowList(badLock));
+  if(merged)warn.push('合并了 '+merged+' 条重复词条');
+  out.forEach(e=>delete e.row);
+  const vals=Object.values(m);
+  return{ents:out,head,cols:Object.keys(m).map(k=>LBL[k]),un:head?rows[0].filter((h,i)=>h.trim()&&!vals.includes(i)):[],warn};
+}
+
+/* ---------- 在线词库 ---------- */
+// cur：正在用的团队词库；got：从网上取回的。格式不对或不比 cur 新时返回 null
+// cur 里标了 priv 的词条（未公开的产品）不在网上那份里，要接着保留
+function newerLib(cur,got){
+  if(!got||!Array.isArray(got.ents)||!got.ents.length||typeof got.t!=='number'||!(got.t>(cur.t||0)))return null;
+  if(!got.ents.every(e=>e&&typeof e.zh==='string'&&typeof e.en==='string'&&e.zh.trim()&&e.en.trim()))return null;
+  const own=new Set(got.ents.map(e=>e.zh.trim()));
+  return{ver:String(got.ver||''),date:String(got.date||''),t:got.t,ents:got.ents.concat(cur.ents.filter(e=>e.priv&&!own.has(e.zh)))};
+}
+
+// 把网上的 terms.csv 读成词库。CSV 里没有版本，用取回的时间 now（秒）排先后
+// 表头不对或有问题行时返回 null，免得把登录页之类的内容当成词库；same：和 cur 内容一样
+function csvLib(cur,text,now,date){
+  let r;try{r=importText(text)}catch(e){return null}
+  if(!r.head||r.warn.length)return null;
+  const key=G=>JSON.stringify(G.map(e=>[e.zh,e.en,e.cat,e.sku,e.alias,e.bad,e.lock]));
+  return{ver:'',date,t:Math.max(now,(cur.t||0)+1),ents:r.ents,same:key(r.ents)===key(cur.ents.filter(e=>!e.priv).map(normEntry))};
+}
+
+/* ---------- 词库编译与缓存 ---------- */
+function zhRe(t){
+  const s=[...t.trim()],L=c=>/[A-Za-z0-9]/.test(c);let o=L(s[0])?'(?<![A-Za-z0-9])':'';
+  for(let i=0;i<s.length;i++){
+    const c=s[i];
+    if(/\s/.test(c)){while(i+1<s.length&&/\s/.test(s[i+1]))i++;o+='\\s*';continue}
+    o+=reEsc(c);
+    const n=s[i+1];
+    if(n&&!/\s/.test(n)&&HAN.test(c)!==HAN.test(n))o+='\\s*';
+  }
+  if(L(s[s.length-1]))o+='(?![A-Za-z0-9])';
+  return new RegExp(o,'g');
+}
+const CACHE=new WeakMap();
+function compile(G){
+  let C=CACHE.get(G);if(C)return C;
+  const zp=[];
+  G.forEach(e=>[e.zh,...e.alias].forEach(t=>{if(t)zp.push({e,t,re:zhRe(t),k:key2(t),han:HAN.test(t)})}));
+  zp.sort((a,b)=>b.t.length-a.t.length);
+  const bp=[];
+  G.forEach(e=>e.bad.forEach(b=>{if(b!==e.en)bp.push({e,b,re:enRe(b,b.toLowerCase()===e.en.toLowerCase()?'g':'gi'),w:firstWord(b)})}));
+  bp.sort((a,b)=>b.b.length-a.b.length);
+  const cp=G.filter(e=>e.lock==='hard'&&e.en).sort((a,b)=>b.en.length-a.en.length).map(e=>({e,re:enRe(e.en,'gi'),w:firstWord(e.en)}));
+  C={zp,bp,cp,ex:new Map()};CACHE.set(G,C);return C;
+}
+const exRe=(C,e)=>{let x=C.ex.get(e);if(!x){x={ex:enRe(e.en,''),ci:enRe(e.en,'i')};C.ex.set(e,x)}return x};
+function scan(P,txt,hit){
+  const tk=new Uint8Array(txt.length),K=bigrams(txt);
+  P.forEach(p=>{if(p.k.length>1&&!K.has(p.k))return;p.re.lastIndex=0;let x;while((x=p.re.exec(txt))){if(!x[0]){p.re.lastIndex++;continue}const s=x.index,f=s+x[0].length;if(used(tk,s,f))continue;tk.fill(1,s,f);hit(p,s)}});
+  return tk;
+}
+
+/* ---------- 代码识别 ---------- */
+const FENCE=/^ {0,3}(`{3,}|~{3,})(.*)$/;
+const CSTART=/^\s*(\/\/|\/\*|\*\/|#include\b|#define\b)/;
+const CODEY=/;\s*\/\/|^\s*[\w.$[\]]+\s*\(.*\)\s*;\s*(\/\/.*)?$|^\s*[\w.$[\]]+\s*[-+*/|&]?=[^=].*;\s*(\/\/.*)?$|^\s*(def|class|void|int|float|bool|char|long|while|for|if|elif|else|return|print|Serial\.\w+)\b.*[:;({]|^\s*(from\s+[\w.]+\s+import\b|import\s+[\w.]+(\s+as\s+\w+)?\s*$)|^\s*[\w.]+\s*=\s*[\w.]+\(|^\s*[{}]\s*$|\)\s*\{\s*$|^\s*\}?\s*(else|do|try)\b.*\{\s*$/;
+const WORDY=/[A-Za-z]{2,}(?: +[A-Za-z]{2,}){4,}/;
+const looksCode=l=>CSTART.test(l)||(CODEY.test(l)&&!WORDY.test(l.replace(/(["'`])(?:\\.|(?!\1).)*\1/g,'""')));
+const LANGS={py:'python py python3 micropython ipython',c:'c cpp c++ cc cxx h hpp arduino ino java cs csharp c# rust rs swift kotlin kt scala dart php objc',js:'js javascript ts typescript jsx tsx mjs cjs go golang',sh:'sh bash shell zsh yaml yml toml r ruby rb perl pl makefile make dockerfile cmake powershell ps1 conf ini',lua:'lua',txt:'text txt plain plaintext output log console terminal serial md markdown'};
+const LANG_OF={};Object.entries(LANGS).forEach(([p,v])=>v.split(' ').forEach(t=>LANG_OF[t]=p));
+const PROF={
+  py:{hash:'any',tq:1,q:'"\''},
+  c:{slash:1,blk:1,q:'"\'',raw:1,dsep:1},
+  js:{slash:1,blk:1,q:'"\'',bt:1},
+  sh:{hash:'ws',q:'"\''},
+  lua:{dash:1,q:'"\''},
+  txt:{txt:1},
+  unk:{hash:'ws',slash:1,blk:1,tq:1,q:'"\'`',dsep:1}
+};
+function detect(ls){
+  const n=re=>ls.filter(l=>re.test(l)).length;
+  const s={py:n(/^\s*(def |class \w+.*:\s*$|import \w|from [\w.]+ import|elif |print\()|:\s*(#.*)?$/),c:n(/;\s*(\/\/.*)?$|^\s*#include|\)\s*\{\s*$|^\s*\}\s*$|^\s*(void|int|float|bool|char)\s+\w+/),js:n(/\b(const|let|var|function)\b|=>|console\.log/)};
+  if(s.js&&s.c)s.c=0;
+  const best=Object.entries(s).sort((a,b)=>b[1]-a[1]);
+  return best[0][1]&&best[0][1]>best[1][1]?best[0][0]:'unk';
+}
+const PRE=/^#\s*(include|define|if|ifdef|ifndef|endif|else|elif|pragma|undef|error)\b/;
+function tok(line,st,P){
+  if(P.txt)return line?[{ty:'str',tx:line}]:[];
+  if(st.m==='str'&&!st.multi)st.m='code';
+  const S=[],n=line.length;let ty=st.m,cur='',i=0;
+  const put=t=>{if(cur)S.push({ty,tx:cur});cur='';ty=t};
+  const open=(m,end,e,multi,tx)=>{put(m);Object.assign(st,{m,end,esc:e,multi});cur=tx;i+=tx.length};
+  while(i<n){
+    if(st.m!=='code'){
+      if(st.esc&&line[i]==='\\'&&i+1<n){cur+=line.substr(i,2);i+=2;continue}
+      if(line.startsWith(st.end,i)){cur+=st.end;i+=st.end.length;st.m='code';put('code');continue}
+      cur+=line[i++];continue;
+    }
+    const c=line[i],c2=line.substr(i,2),c3=line.substr(i,3);
+    if(P.tq&&(c3==='"""'||c3==="'''")){const doc=/^\s*[rRuUbB]{0,2}$/.test(line.slice(0,i));open(doc?'cmt':'str',c3,!doc,true,c3);continue}
+    if(P.slash&&c2==='//'){put('cmt');cur=line.slice(i);i=n;break}
+    if(P.blk&&c2==='/*'){open('cmt','*/',false,true,c2);continue}
+    if(P.dash&&line.startsWith('--[[',i)){open('cmt',']]',false,true,'--[[');continue}
+    if(P.dash&&c2==='--'){put('cmt');cur=line.slice(i);i=n;break}
+    if(P.hash&&c==='#'&&(P.hash==='any'||i===0||/\s/.test(line[i-1]))&&!PRE.test(line.slice(i))){put('cmt');cur=line.slice(i);i=n;break}
+    if(P.raw&&/[RuUL]/.test(c)&&!/\w/.test(line[i-1]||'')){const r=/^(?:u8|[uUL])?R"([^()\\\s]{0,16})\(/.exec(line.slice(i));if(r){open('str',')'+r[1]+'"',false,true,r[0]);continue}}
+    if(P.dsep&&c==="'"&&/[0-9a-fA-F]/.test(line[i+1]||'')&&/(^|[^\w])\d[\w']*$/.test(line.slice(0,i))){cur+=c;i++;continue}
+    if(P.bt&&c==='`'){open('str','`',true,true,c);continue}
+    if(P.q.includes(c)){open('str',c,true,false,c);continue}
+    cur+=c;i++;
+  }
+  if(cur)S.push({ty,tx:cur});
+  return S;
+}
+function icRanges(l){
+  const R=[],runs=[],re=/`+/g;let m;
+  while((m=re.exec(l)))runs.push([m.index,m[0].length]);
+  for(let a=0;a<runs.length;a++){
+    let b=a+1;while(b<runs.length&&runs[b][1]!==runs[a][1])b++;
+    if(b<runs.length){R.push([runs[a][0],runs[b][0]+runs[b][1],runs[a][0]+runs[a][1],runs[b][0]]);a=b}
+  }
+  return R;
+}
+const URL_RE=/(?:https?:\/\/|www\.)[^\s<>"'`)\]]+/g;
+const FILE_RE=/[\w\-./]*\w\.(?:png|jpe?g|gif|webp|svg|bmp|py|ino|zip|md|csv|bin|hex)\b/gi;
+function lines(text){
+  const L=String(text).split('\n'),out=[];let fc=null,bid=0;
+  L.forEach((l,i)=>{
+    const o={n:i+1,l},fm=FENCE.exec(l);
+    if(fc){
+      if(fm&&fm[1][0]===fc.ch&&fm[1].length>=fc.len&&!fm[2].trim()){o.k='fence';fc=null}
+      else{o.k='code';o.b=fc.id;o.lang=fc.lang}
+    }else if(fm&&!(fm[1][0]==='`'&&fm[2].includes('`'))){o.k='fence';fc={ch:fm[1][0],len:fm[1].length,lang:(fm[2].trim().split(/\s+/)[0]||'').replace(/^\{?\.?/,'').replace(/\}$/,'').toLowerCase(),id:++bid}}
+    else if(looksCode(l)){o.k='code';o.g=true}
+    else o.k='prose';
+    out.push(o);
+  });
+  const hc=o=>o.k==='prose'&&/^\s*#\s/.test(o.l);
+  for(let i=1;i<out.length;i++)if(hc(out[i])&&out[i-1].g){out[i].k='code';out[i].g=true}
+  for(let i=out.length-2;i>=0;i--)if(hc(out[i])&&out[i+1].g){out[i].k='code';out[i].g=true}
+  for(let i=0;i<out.length;){
+    if(out[i].k!=='code'){i++;continue}
+    const b=out[i].b;let j=i;
+    while(j<out.length&&out[j].k==='code'&&out[j].b===b)j++;
+    const blk=out.slice(i,j),p=LANG_OF[b?blk[0].lang:'']||detect(blk.map(o=>o.l)),P=PROF[p],st={m:'code'};
+    blk.forEach(o=>{o.p=p;o.s=tok(o.l,st,P)});
+    i=j;
+  }
+  out.forEach(o=>{
+    if(o.k==='prose'){
+      o.ic=icRanges(o.l);
+      let t=o.l;
+      o.ic.forEach(([s,f])=>{t=t.slice(0,s)+mk(t.slice(s,f))+t.slice(f)});
+      o.t=t.replace(URL_RE,mk).replace(FILE_RE,mk);
+      o.icx=o.ic.map(([,,a,b])=>o.l.slice(a,b));
+    }else if(o.k==='code'){
+      o.t=o.s.map(s=>s.ty==='cmt'?s.tx:mk(s.tx)).join('');
+      o.tb=o.g?o.s.map(s=>s.ty==='str'?mk(s.tx):s.tx).join(''):o.t;
+    }else o.t=mk(o.l);
+  });
+  return out;
+}
+const PARA=/^\s*(#{1,6}\s|>|\||[-*+]\s|\d+[.)]\s)/;
+function segments(L){
+  const S=[];let cur=null;
+  L.forEach(o=>{
+    if(o.k==='prose'&&has(o.t)){
+      if(!cur||cur.head||PARA.test(o.l)){cur={parts:[],t:''};S.push(cur)}
+      if(cur.parts.length)cur.t+='\n';
+      cur.parts.push({o,off:cur.t.length});cur.t+=o.t;cur.head=/^\s*#{1,6}\s/.test(o.l);
+    }else{
+      cur=null;
+      if(o.k==='code'&&(has(o.t)||has(o.tb)))S.push({parts:[{o,off:0}],t:o.t,tb:o.tb});
+    }
+  });
+  S.forEach(s=>{if(s.tb==null)s.tb=s.t});
+  return S;
+}
+
+/* ---------- 检查 ---------- */
+let HC=null;
+function hits(G,zh){
+  zh=String(zh).replace(/\r\n?/g,'\n');
+  if(!(HC&&HC.G===G&&HC.zh===zh)){
+    const C=compile(G),txt=lines(zh).map(o=>o.t).join('\n'),m=new Map();
+    scan(C.zp,txt,(p,s)=>{const h=m.get(p.e)||{e:p.e,n:0,at:s};h.n++;h.at=Math.min(h.at,s);m.set(p.e,h)});
+    HC={G,zh,H:[...m.values()].sort((a,b)=>a.at-b.at)};
+  }
+  return HC.H.map(h=>({e:h.e,n:h.n,at:h.at}));
+}
+const okCase=(e,x,start)=>{const a=sp(x),o=sp(e.en);return a===o||(start&&o===o.toLowerCase()&&a===o[0].toUpperCase()+o.slice(1))};
+const atStart=(t,s)=>{const line=t.slice(t.lastIndexOf('\n',s-1)+1,s);return/^[\s#>*+\-\d.)|]*$/.test(line)||/[.!?:;]\s+$/.test(line)};
+
+function run(G,zh,en){
+  en=String(en).replace(/\r\n?/g,'\n');
+  const C=compile(G),L=lines(en),S=segments(L),I=[],add=(c,o)=>I.push(Object.assign({c},o));
+  const starts=[0];for(let i=0;i<en.length;i++)if(en[i]==='\n')starts.push(i+1);
+  const part=(sg,x)=>{let p=sg.parts[0];for(const q of sg.parts){if(q.off<=x)p=q;else break}return p};
+  const abs=(sg,x)=>{const p=part(sg,x);return starts[p.o.n-1]+(x-p.off)};
+  const keepWs=(src,to)=>{const a=src.split(/(\s+)/),w=to.split(' ');return a.length===2*w.length-1?w.map((x,i)=>x+(a[2*i+1]||'')).join(''):to};
+  const span=(sg,s,f,to)=>[{a:abs(sg,s),b:abs(sg,f-1)+1,to:keepWs(sg.t.slice(s,f),to),k:'t'}];
+  const at=(sg,s,f)=>{let p=sg.parts[0];for(const q of sg.parts){if(q.off<=s)p=q;else break}return{n:p.o.n,l:p.o.l,r:[[s-p.off,Math.min(f-p.off,p.o.l.length)]],g:p.o.g}};
+  const badHit=new Set(),accepted=new Set();
+  S.forEach(sg=>{
+    const tk=new Uint8Array(sg.t.length),wb=words(sg.tb),wt=sg.tb===sg.t?wb:words(sg.t);
+    C.bp.forEach(p=>{if(p.w&&!wb.has(p.w))return;p.re.lastIndex=0;let x;while((x=p.re.exec(sg.tb))){const s=x.index,f=s+x[0].length;if(used(tk,s,f))continue;tk.fill(1,s,f);badHit.add(p.e);add('bad',Object.assign(at(sg,s,f),{sug:sp(x[0])+' → '+p.e.en,fx:sg.t.slice(s,f).includes(MASK)?null:span(sg,s,f,p.e.en)}))}});
+    C.cp.forEach(({e,re,w})=>{if(w&&!wt.has(w))return;re.lastIndex=0;let x;while((x=re.exec(sg.t))){const s=x.index,f=s+x[0].length;if(used(tk,s,f))continue;tk.fill(1,s,f);if(okCase(e,x[0],atStart(sg.t,s))){if(sp(x[0])!==sp(e.en))accepted.add(e)}else add('case',Object.assign(at(sg,s,f),{sug:sp(x[0])+' → '+e.en,fx:span(sg,s,f,e.en)}))}});
+  });
+  const H=zh.trim()?hits(G,zh):null;
+  if(H){
+    const pres=S.map(s=>s.t).concat(...L.filter(o=>o.icx).map(o=>o.icx));
+    H.forEach(h=>{
+      const e=h.e,X=exRe(C,e);
+      if(pres.some(t=>X.ex.test(t))||accepted.has(e))h.s='ok';
+      else if(S.some(s=>X.ci.test(s.t)))h.s=e.lock==='hard'?'case':'ok';
+      else if(badHit.has(e))h.s='bad';
+      else{h.s=e.lock==='hard'?'miss':'soft';add(h.s,{sug:e.zh+' → '+e.en,cnt:h.n})}
+    });
+  }
+  const zp=C.zp.filter(p=>p.han);
+  const sugg=txt=>{const M=new Map(),sp2=[],tk=scan(zp,txt,(p,s)=>{M.set(p.e,p.t+' → '+p.e.en);sp2.push({s,f:s+p.re.lastIndex-s,e:p.e})});return{s:[...M.values()].join('；'),unk:hanRuns(txt).some(([a,b])=>!tk.subarray(a,b).every(Boolean)),spans:sp2}};
+  const pfx=(o,r)=>r.map(([a])=>{const to=pmap(o.l[a]);return to==null?null:{a:starts[o.n-1]+a,b:starts[o.n-1]+a+1,to,k:'p'}}).filter(Boolean);
+  L.forEach(o=>{
+    if(o.k==='prose'){
+      const rr=hanRuns(o.l);
+      if(rr.length){
+        const inIC=([a,b])=>o.ic.some(([s,f])=>a>=s&&b<=f),rz=rr.filter(r=>!inIC(r)),rs=rr.filter(inIC);
+        if(rz.length){const g=sugg(o.l),fw=fwRuns(o.t),ts=g.spans.filter(x=>!o.ic.some(([s,f])=>x.s<f&&x.f>s)),cov=new Uint8Array(o.l.length);
+          ts.forEach(x=>cov.fill(1,x.s,x.f));const full=rz.every(([a,b])=>cov.subarray(a,b).every(Boolean));
+          add('zh',{n:o.n,l:o.l,r:rz.concat(fw),sug:g.s,unk:g.unk,fx:full?ts.map(x=>({a:starts[o.n-1]+x.s,b:starts[o.n-1]+x.f,to:x.e.en,k:'t'})).concat(pfx(o,fw)):null})}
+        if(rs.length)add('str',{n:o.n,l:o.l,r:rs});
+      }else{const r=fwRuns(o.t);if(r.length){const fx=pfx(o,r);add('punct',{n:o.n,l:o.l,r,fx:fx.length?fx:null})}}
+    }else if(o.k==='code'){
+      let pos=0,ct='';const rc=[],rz=[],rs=[];
+      o.s.forEach(s=>{const rr=hanRuns(s.tx).map(([a,b])=>[a+pos,b+pos]);if(rr.length){if(s.ty==='cmt'){rc.push(...rr);ct+=s.tx}else if(s.ty==='code'&&o.g)rz.push(...rr);else rs.push(...rr)}pos+=s.tx.length});
+      if(rc.length){const g=sugg(ct);add('cmt',{n:o.n,l:o.l,r:rc,sug:g.s,g:o.g})}
+      if(rz.length){const g=sugg(o.l);add('zh',{n:o.n,l:o.l,r:rz,sug:g.s,unk:g.unk,g:o.g})}
+      if(rs.length)add('str',{n:o.n,l:o.l,r:rs,g:o.g});
+    }
+  });
+  return{I,H};
+}
+
+/* ---------- 修复 ---------- */
+const PMAP={'\u3000':' ','、':',','。':'.','〈':'"','〉':'"','《':'"','》':'"','「':'"','」':'"','『':'"','』':'"','【':'[','】':']','〔':'(','〕':')','〖':'[','〗':']','〜':'~','〝':'"','〞':'"'};
+const pmap=c=>c in PMAP?PMAP[c]:(c>='\uff01'&&c<='\uff5e'?String.fromCharCode(c.charCodeAt(0)-0xfee0):null);
+const fixable=I=>I.filter(i=>i.fx&&i.fx.length);
+const fixAll=(en,I)=>applyFixes(String(en).replace(/\r\n?/g,'\n'),fixable(I).flatMap(i=>i.fx));
+function applyFixes(text,edits){
+  const E=[...edits].sort((x,y)=>y.a-x.a||y.b-x.b);let t=text,last=Infinity,n=0;
+  for(const e of E){
+    if(e.b>last)continue;
+    let to=e.to;const L=t[e.a-1]||'',R=t[e.b]||'',W=/[A-Za-z0-9]/;
+    if(e.k==='p'){
+      if(/\d/.test(L)&&/\d/.test(R)&&':,.'.includes(to)){}
+      else{
+        if('([{'.includes(to)&&L&&!/[\s([{"'\/-]/.test(L))to=' '+to;
+        if(')]},.;:!?'.includes(to)&&/[A-Za-z0-9([{]/.test(R))to+=' ';
+        if(to===' '&&(L===' '||R===' '||!L||!R))to='';
+      }
+    }else{
+      if(W.test(to[0])&&/[A-Za-z0-9)\]]/.test(L))to=' '+to;
+      if(W.test(to[to.length-1])&&/[A-Za-z0-9([]/.test(R))to+=' ';
+    }
+    t=t.slice(0,e.a)+to+t.slice(e.b);last=e.a;n++;
+  }
+  return{text:t,n};
+}
+function fixPrompt(H,zh,en,I){
+  const q=s=>{s=s.trim();return s.length>140?s.slice(0,137)+'…':s},ln=i=>i.n?'第 '+i.n+' 行':'';
+  const T={
+    cmt:i=>ln(i)+'代码注释里有中文，翻译成英文，只改注释、不动代码：'+q(i.l)+(i.sug?'（术语：'+i.sug+'）':''),
+    zh:i=>ln(i)+'正文里还有中文，翻译成英文：'+q(i.l)+(i.sug?'（术语：'+i.sug+'）':''),
+    miss:i=>'漏用官方译名 '+i.sug+'：中文原文里有这个词，英文稿里找不到，检查是否漏译或写成了别的样子',
+    bad:i=>ln(i)+'把 '+i.sug.replace(' → ',' 改成 '),
+    case:i=>ln(i)+'把 '+i.sug.replace(' → ',' 改成 ')+'（注意大小写）',
+    punct:i=>ln(i)+'把中文标点换成英文标点：'+q(i.l),
+    soft:i=>'建议使用推荐译法 '+i.sug+'（可按语境决定）'
+  };
+  const items=I.filter(i=>T[i.c]).sort((x,y)=>(x.n||1e9)-(y.n||1e9)).map(i=>T[i.c](i));
+  let t='请按下面的清单修改这篇英文稿。只改清单里列出的问题，其他内容保持原样：代码本身、代码引号里的中文、链接都不要改。改完直接输出完整的英文稿，不要解释。\n\n需要修改的地方：\n'+items.map((s,k)=>(k+1)+'. '+s).join('\n')+'\n';
+  if(H&&H.length)t+='\n术语写法（必须照用）：\n'+H.map(h=>'   '+h.e.zh+' → '+h.e.en+(h.e.lock==='hard'?'':'（推荐）')).join('\n')+'\n';
+  if(zh&&zh.trim())t+='\n中文原文（供对照）：\n\n'+zh.trim()+'\n';
+  return t+'\n英文稿：\n\n'+en.trim();
+}
+
+function prompt(H,zh){
+  const hard=H.filter(h=>h.e.lock==='hard'),soft=H.filter(h=>h.e.lock!=='hard');
+  let k=1,t='把下面的中文翻译成英文，遵守这些规则：\n\n';
+  if(hard.length)t+=(k++)+'. 以下专有名词必须使用给定的英文写法，严格保留大小写：\n'+hard.map(h=>'   '+h.e.zh+' → '+h.e.en+(h.e.bad.length?'（不要写成 '+h.e.bad.join('、')+'）':'')).join('\n')+'\n';
+  if(soft.length)t+=(k++)+'. 以下术语优先使用这些译法：\n'+soft.map(h=>'   '+h.e.zh+' → '+h.e.en).join('\n')+'\n';
+  t+=(k++)+'. 代码块：把所有中文注释翻译成英文；变量名、函数名、库名、引脚号保持不变；代码里的中文字符串保持原样，不要翻译。\n'+(k++)+'. 正文不要残留中文，也不要使用中文标点（如中文括号、逗号、冒号）。\n\n中文原文：\n\n'+zh.trim();
+  return t;
+}
+
+const CATS=[
+  ['miss','err','漏用官方译名','中文原文里有这些词，英文稿里找不到官方写法，检查是漏译还是写成了别的样子。'],
+  ['bad','err','用了禁用写法','换成下面给出的官方写法。'],
+  ['case','err','大小写不对','按官方写法改大小写。'],
+  ['zh','err','正文残留中文','翻译成英文。全是词库里的词时可以直接点「修复」；标「含词库外中文」的要人工或交给 AI 翻译，如果是产品名或专有名词，可以告诉词库负责人补进词库。'],
+  ['punct','err','用了中文标点','把中文括号、逗号、冒号等换成英文标点。'],
+  ['cmt','err','代码注释未翻译','翻译代码里的中文注释，代码本身不要改。'],
+  ['soft','warn','未用推荐译法','通用术语，词库里有推荐译法，可按需调整。'],
+  ['str','warn','代码里的中文（非注释）','可能是程序显示或输出的文字，直接翻译可能影响程序运行，请和作者确认后再决定改不改。']
+];
+</script>
+<script>
+if(typeof document!=='undefined'){
+  const $=id=>document.getElementById(id);
+  const K={lib:'tc.v1.lib',zh:'tc.v1.zh',en:'tc.v1.en',look:'tc.v1.look',net:'tc.v1.net'};
+  const load=k=>{try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}};
+  const save=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+  const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+  const sampleLib=()=>({name:'示例词库',date:'',sample:true,ents:SAMPLE.map(normEntry)});
+  const BUILT=(()=>{try{const j=JSON.parse($('term-lib').textContent);return j&&Array.isArray(j.ents)&&j.ents.length?j:null}catch(e){return null}})();
+  let team=BUILT&&(newerLib(BUILT,load(K.net))||BUILT),net='';
+  const defLib=()=>team?{name:'团队词库',ver:team.ver||'',date:team.date||'',builtin:true,ents:team.ents.map(normEntry)}:sampleLib();
+  const DEF=BUILT?'团队词库':'示例词库';
+  const lvOf=Object.fromEntries(CATS.map(c=>[c[0],c[1]]));
+  const norm=t=>t.replace(/\r\n?/g,'\n');
+  const zhEl=$('zh'),enEl=$('en');
+  let lib=load(K.lib);
+  if(!lib||!Array.isArray(lib.ents)||!lib.ents.length||lib.sample||lib.builtin)lib=defLib();
+  lib.ents=lib.ents.map(normEntry);
+  const sz=load(K.zh),se=load(K.en);
+  zhEl.value=typeof sz==='string'?sz:SZH;
+  enEl.value=typeof se==='string'?se:SEN;
+  let res=null,cur=[],timer=0,undo=null,fu=null,fixedN=0,armed=0;
+
+  const setLook=v=>{
+    const r=document.documentElement;if(v==='light'||v==='dark')r.dataset.look=v;else{delete r.dataset.look;v='auto'}
+    document.querySelectorAll('#look button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===v)));
+    save(K.look,v);
+  };
+  $('look').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLook(b.dataset.v)});
+  setLook(load(K.look));
+
+  const info=()=>{
+    $('libInfo').textContent=lib.builtin?'团队词库（'+lib.ents.length+' 条，'+(lib.ver||lib.date)+' 版'+net+'）':lib.sample?'示例词库（'+lib.ents.length+' 条，仅供试用，正式使用请导入团队词库）':'词库：'+lib.name+'（'+lib.ents.length+' 条'+(lib.date?'，'+lib.date+' 导入':'')+'）';
+    $('resetLib').hidden=!!(lib.sample||lib.builtin);$('resetLib').textContent='恢复'+DEF;
+  };
+  const copyText=async t=>{
+    try{await navigator.clipboard.writeText(t);return}catch(e){}
+    const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;top:0;left:0;opacity:0';document.body.appendChild(ta);ta.select();
+    const ok=document.execCommand('copy');ta.remove();if(!ok)throw new Error('copy');
+  };
+  const copyBtn=async(b,ta,label)=>{
+    try{await copyText(ta.value);b.textContent='已复制'}
+    catch(e){ta.focus();ta.select();b.textContent='已全选，按 Cmd/Ctrl+C 复制'}
+    setTimeout(()=>{b.textContent=label},2500);
+  };
+  const msg=(t,bad)=>{const m=$('libMsg');m.textContent=t;m.className='msg'+(bad?' bad':'')};
+  const hl=(l,r)=>{
+    r=[...r].sort((a,b)=>a[0]-b[0]);
+    let a=0,b=l.length;
+    if(l.length>160){a=Math.max(0,r[0][0]-50);b=Math.min(l.length,r[r.length-1][1]+70)}
+    let o=a>0?'…':'',p=a;
+    r.forEach(([s,f])=>{if(f<=p||s>=b)return;s=Math.max(s,p);o+=esc(l.slice(p,s))+'<mark>'+esc(l.slice(s,Math.min(f,b)))+'</mark>';p=Math.min(f,b)});
+    return o+esc(l.slice(p,b))+(b<l.length?'…':'');
+  };
+  const item=i=>{
+    const k=cur.indexOf(i),fx=i.fx&&i.fx.length?`<button type="button" class="fix" data-k="${k}">修复</button>`:'';
+    if(i.n==null)return`<div class="it"><div class="tx"><span class="meta">原文出现 ${i.cnt} 次</span><code>${esc(i.sug)}</code></div>${fx}</div>`;
+    const meta=['第 '+i.n+' 行',i.g?'自动识别为代码':'',i.unk?'含词库外中文':''].filter(Boolean).join(' · ');
+    return`<div class="it"><button type="button" class="tx" data-n="${i.n}" title="在英文稿里选中这一行"><span class="meta">${meta}</span><code>${hl(i.l,i.r)}</code>${i.sug?`<span class="sug">${esc(i.sug)}</span>`:''}</button>${fx}</div>`;
+  };
+  const SL={ok:['已使用','s-ok'],case:['大小写不对','s-err'],bad:['用了禁用写法','s-err'],miss:['漏用','s-err'],soft:['未用推荐译法','s-warn']};
+  const isSample=()=>zhEl.value===SZH&&enEl.value===SEN;
+  const tone=lv=>`--c:var(--${lv});--h:var(--hl-${lv})`;
+
+  function fixbar(I){
+    const F=fixable(I),rest=I.filter(i=>i.c!=='str'&&!(i.fx&&i.fx.length)),bar=$('fixbar');
+    bar.hidden=!F.length&&!rest.length&&!fu;
+    bar.classList.toggle('done',!F.length);
+    $('fixAllBtn').hidden=!F.length;
+    $('aiBtn').hidden=!rest.length;
+    $('aiBtn').className=F.length?'':'pri';
+    $('fixCopy').hidden=!!(F.length||rest.length);
+    $('fixUndo').hidden=!fu;
+    $('fixUndo').textContent=fixedN>1?'撤销全部修复':'撤销修复';
+    const done=fu?'已修复 '+fixedN+' 处。':'';
+    if(F.length){
+      $('fixHead').textContent=done+'可以一键修复 '+F.length+' 处';
+      $('fixAllBtn').textContent='一键修复 '+F.length+' 处';
+      $('fixSub').textContent='直接替换成正确写法，不满意可以撤销。'+(rest.length?'修完后，剩下 '+rest.length+' 处再交给 AI 改。':'');
+    }else if(rest.length){
+      $('fixHead').textContent=done+'还剩 '+rest.length+' 处要翻译或判断';
+      $('fixSub').textContent='代码注释、词库外的中文这类不能直接替换。点「复制给 AI 改」发给任意 AI，把改好的英文稿整段粘回左边「英文稿」，会自动重新检查。';
+    }else{
+      $('fixHead').textContent=done+'全部修好了';
+      $('fixSub').textContent='复制英文稿去发布，发之前建议通读一遍。';
+    }
+    if(!$('aiBox').hidden)fillAi();
+  }
+
+  function check(){
+    res=run(lib.ents,zhEl.value,enEl.value);res.en=norm(enEl.value);
+    const empty=!enEl.value.trim(),I=empty?[]:res.I,H=res.H;cur=I;
+    const E=I.filter(i=>lvOf[i.c]==='err').length,W=I.length-E,v=$('verdict');
+    const skip=H?'':'没填中文原文，查不了漏用的官方译名。';
+    if(empty){v.textContent='粘贴英文稿，自动开始检查';v.className='';$('sub').textContent=''}
+    else if(E){v.textContent='有 '+E+' 处必改';v.className='err';$('sub').textContent=(W?'另有 '+W+' 项建议。':'')+'点带行号的条目，可以在英文稿里选中那一行。'+skip}
+    else{v.textContent=W?'未发现必改项':'检查通过';v.className='ok';$('sub').textContent=(W?'有 '+W+' 项建议，请人工核对。':'发布前建议再通读一遍。')+skip}
+    fixbar(I);
+    $('chips').innerHTML=CATS.map(([k,lv,t])=>{const n=I.filter(i=>i.c===k).length;return n?`<button type="button" data-g="${k}" style="${tone(lv)}"><span class="dot"></span>${t} ${n}</button>`:''}).join('');
+    $('groups').innerHTML=CATS.map(([k,lv,t,d])=>{const its=I.filter(i=>i.c===k);return its.length?`<section class="grp" id="g-${k}" style="${tone(lv)}"><h3>${t}<span class="lvl${lv==='err'?'':' w'}">${lv==='err'?'必改':'建议'} ${its.length}</span></h3><p>${d}</p>${its.map(item).join('')}</section>`:''}).join('');
+    $('terms').hidden=empty||!H||!H.length;
+    if(H&&H.length){
+      $('termsSum').textContent='本文涉及的词库术语（'+H.length+' 个）';
+      $('termsBody').innerHTML=H.map(h=>{const[a,c]=SL[h.s];return`<tr><td>${esc(h.e.zh)}</td><td>${esc(h.e.en)}</td><td>${h.n}</td><td class="${c}">${a}</td></tr>`}).join('');
+    }
+    $('sampleNote').hidden=!isSample();
+    $('sampleBtn').hidden=isSample();
+    $('copyEn').disabled=empty;
+    if(!$('promptBox').hidden)fillPrompt();
+  }
+  const persist=()=>{save(K.zh,zhEl.value);save(K.en,enEl.value)};
+  const sched=()=>{clearTimeout(timer);timer=setTimeout(()=>{persist();check()},250)};
+  const typed=()=>{$('undoBtn').hidden=true;$('fixUndo').hidden=true;fu=null;sched()};
+  zhEl.addEventListener('input',typed);
+  enEl.addEventListener('input',typed);
+  const fresh=()=>{if(res&&res.en===norm(enEl.value))return true;clearTimeout(timer);persist();check();return false};
+
+  const goLine=n=>{
+    const ls=enEl.value.split('\n');let s=0;
+    for(let i=0;i<n-1;i++)s+=ls[i].length+1;
+    enEl.focus();enEl.setSelectionRange(s,s+(ls[n-1]||'').length);
+    const lh=parseFloat(getComputedStyle(enEl).lineHeight)||24;
+    enEl.scrollTop=Math.max(0,(n-3)*lh);
+    enEl.scrollIntoView({block:'nearest'});
+  };
+  const applyEn=(t,n)=>{
+    if(!fu)fu=enEl.value;fixedN+=n;
+    enEl.value=t;persist();check();
+  };
+  $('groups').addEventListener('click',e=>{
+    const f=e.target.closest('button.fix');
+    if(f){if(!fresh())return;const i=cur[+f.dataset.k];if(!i)return;if(!fu)fixedN=0;applyEn(applyFixes(res.en,i.fx).text,1);return}
+    const b=e.target.closest('button.tx');if(b)goLine(+b.dataset.n);
+  });
+  $('fixAllBtn').onclick=()=>{if(!fresh())return;if(!fu)fixedN=0;applyEn(fixAll(res.en,cur).text,fixable(cur).length)};
+  $('fixUndo').onclick=()=>{if(fu!=null)enEl.value=fu;fu=null;fixedN=0;persist();check();enEl.focus()};
+  $('chips').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    const g=$('g-'+b.dataset.g);g.scrollIntoView({block:'start'});
+    g.classList.add('flash');setTimeout(()=>g.classList.remove('flash'),1200);
+  });
+
+  function fillAi(){
+    const I=cur.filter(i=>i.c!=='str');
+    $('aiText').value=fixPrompt(res.H,zhEl.value,enEl.value,I);
+    $('aiNote').textContent='已复制下面这段话，发给任意 AI，把它改好的英文稿整段粘回左边「英文稿」，会自动重新检查。'+(fixable(I).length?'建议先点「一键修复」，AI 要改的地方更少。':'');
+  }
+  $('aiBtn').onclick=async()=>{fresh();$('aiBox').hidden=false;fillAi();await copyBtn($('aiBtn'),$('aiText'),'复制给 AI 改');$('aiBox').scrollIntoView({block:'nearest'})};
+  $('aiCopy').onclick=()=>copyBtn($('aiCopy'),$('aiText'),'重新复制');
+  $('fixCopy').onclick=()=>copyBtn($('fixCopy'),enEl,'复制英文稿');
+  $('aiClose').onclick=()=>{$('aiBox').hidden=true};
+
+  const snap=t=>{undo={zh:zhEl.value,en:enEl.value};$('undoBtn').textContent=t;$('undoBtn').hidden=false;fu=null};
+  $('sampleBtn').onclick=()=>{snap('恢复刚才的稿件');zhEl.value=SZH;enEl.value=SEN;sched()};
+  $('clearBtn').onclick=()=>{snap('撤销清空');enEl.value='';sched();enEl.focus()};
+  $('sampleClear').onclick=()=>{snap('恢复示例稿');zhEl.value='';enEl.value='';sched();zhEl.focus()};
+  $('undoBtn').onclick=()=>{if(undo){zhEl.value=undo.zh;enEl.value=undo.en;undo=null}$('undoBtn').hidden=true;sched()};
+  $('copyEn').onclick=()=>copyBtn($('copyEn'),enEl,'复制英文稿');
+
+  const setLib=(r,name)=>{
+    lib={name,date:today(),sample:false,ents:r.ents};save(K.lib,lib);info();
+    msg('已导入 '+r.ents.length+' 条词条。'+(r.head?(r.un.length?'没用上的列：'+r.un.join('、')+'。':''):'没认出表头，已按默认列顺序（中文、英文、类别、SKU、别名、禁用写法、锁定级别、备注）读取，请核对一下。')+r.warn.map(w=>w+'。').join(''),!r.head||r.warn.length>0);
+    check();
+  };
+  const readFile=async f=>{
+    const buf=await f.arrayBuffer();
+    try{return new TextDecoder('utf-8',{fatal:true}).decode(buf)}catch(e){return new TextDecoder('gbk').decode(buf)}
+  };
+  $('fileBtn').onclick=()=>$('libFile').click();
+  $('libFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{setLib(importText(await readFile(f)),f.name)}catch(err){msg('导入失败：'+err.message,true)}e.target.value=''};
+  $('pasteBtn').onclick=()=>{$('pasteBox').hidden=false;$('libText').focus()};
+  $('pasteCancel').onclick=()=>{$('pasteBox').hidden=true};
+  $('pasteGo').onclick=()=>{try{setLib(importText($('libText').value),'粘贴的词库');$('pasteBox').hidden=true;$('libText').value=''}catch(err){msg('导入失败：'+err.message,true)}};
+  $('tplBtn').onclick=async()=>{
+    try{await copyText(TPL);msg('模板已复制。在 Excel 或飞书表格里点第一个格子粘贴，会自动分成 8 列。填好后选中整张表复制，回来点「粘贴表格」导入。')}
+    catch(e){$('pasteBox').hidden=false;$('libText').value=TPL;msg('自动复制失败，模板已填进上面的框里，可以直接改好再导入。')}
+  };
+  $('resetLib').onclick=()=>{
+    const b=$('resetLib');
+    if(Date.now()-armed>4000){
+      armed=Date.now();b.textContent='确认恢复';msg('再点一次「确认恢复」，当前导入的词库会被'+DEF+'替换。',true);
+      setTimeout(()=>{if(Date.now()-armed>=4000)b.textContent='恢复'+DEF},4100);return;
+    }
+    armed=0;lib=defLib();save(K.lib,null);info();msg('已恢复'+DEF+'。');check();
+  };
+
+  function fillPrompt(){
+    const has=!!zhEl.value.trim();
+    $('promptText').value=has?prompt(hits(lib.ents,zhEl.value),zhEl.value):'';
+    $('promptText').hidden=!has;
+    $('copyBtn').disabled=!has;
+    $('promptNote').textContent=has?'已附上本文涉及的术语和中文原文，整段复制发给 AI 翻译即可。'+(lib.sample?'当前用的是示例词库，只有几条试用词条。':''):'先在上面的「中文原文」里粘贴原文，再生成提示词。';
+  }
+  $('promptBtn').onclick=()=>{$('promptBox').hidden=false;fillPrompt();if(!zhEl.value.trim())zhEl.focus();else $('promptBox').scrollIntoView({block:'nearest'})};
+  $('promptClose').onclick=()=>{$('promptBox').hidden=true};
+  $('copyBtn').onclick=()=>copyBtn($('copyBtn'),$('promptText'),'复制提示词');
+
+  const ownMsg=()=>{if(team&&!lib.builtin)msg('当前用的是你自己导入的词库。页面自带团队词库（'+team.ents.length+' 条，'+(team.ver||team.date)+' 版），点「恢复团队词库」可以切换。')};
+  // 只下载词库，不发送稿件。no-cache：每次都向服务器核对新旧，否则浏览器会一直用几天前的缓存
+  const grab=async u=>{
+    const c=new AbortController(),tm=setTimeout(()=>c.abort(),8000);
+    try{const r=await fetch(u,{cache:'no-cache',credentials:'omit',referrerPolicy:'no-referrer',signal:c.signal});return r.ok?await r.text():null}
+    catch(e){return null}finally{clearTimeout(tm)}
+  };
+  const pull=async()=>{
+    net='，正在获取最新词库';info();
+    let got=null,up=null;
+    for(const u of BUILT.src){
+      const s=await grab(u);got=s&&csvLib(team,s,Math.floor(Date.now()/1000),today());
+      if(got)break;
+    }
+    if(got&&!got.same){up=newerLib(team,got);save(K.net,got)}
+    net=got?'，已是最新':'，暂时连不上更新';
+    if(up){team=up;if(lib.builtin){lib=defLib();check()}else ownMsg()}
+    info();
+  };
+
+  info();
+  ownMsg();
+  check();
+  if(BUILT&&Array.isArray(BUILT.src)&&BUILT.src.length)pull();
+}
+</script>
+</body>
+</html>
