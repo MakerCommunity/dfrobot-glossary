@@ -1,0 +1,625 @@
+﻿中文,英文,类别,SKU,别名,禁用写法,锁定级别
+DFRobot,DFRobot,品牌/系列,,,,硬锁定
+行空板,UNIHIKER,品牌/系列,,,Xingkong Board|Xingkongban,硬锁定
+行空板 K10,UNIHIKER K10,产品/硬件,DFR0992,行空板K10|K10,Xingkong K10,硬锁定
+行空板 M10,UNIHIKER M10,产品/硬件,DFR0706,行空板M10,Xingkong M10,硬锁定
+二哈识图,HUSKYLENS,品牌/系列,SEN0305,,Erha,硬锁定
+二哈识图 2,HUSKYLENS 2,产品/硬件,SEN0638,二哈识图2,,硬锁定
+萤火虫,FireBeetle,品牌/系列,,FireBeetle,,硬锁定
+Beetle,Beetle,品牌/系列,,,,硬锁定
+麦昆,Maqueen,品牌/系列,,,,硬锁定
+拿铁熊猫,LattePanda,品牌/系列,,LattePanda,,硬锁定
+Gravity,Gravity,品牌/系列,,,,参考
+Fermion,Fermion,品牌/系列,,,,硬锁定
+造物粒子,BOSON,品牌/系列,,Boson,,硬锁定
+Mind+,Mind+,软件,,,,硬锁定
+PinPong,PinPong,软件,,PinPong 库,,硬锁定
+DFRduino,DFRduino,品牌/系列,,,,硬锁定
+Romeo,Romeo,品牌/系列,,,,硬锁定
+Bluno,Bluno,品牌/系列,,,,硬锁定
+DFPlayer,DFPlayer,品牌/系列,,,,硬锁定
+micro:bit,micro:bit,第三方,,,,硬锁定
+Arduino,Arduino,第三方,,,,硬锁定
+树莓派,Raspberry Pi,第三方,,,,硬锁定
+人脸识别,face recognition,功能名/二哈识图,,,,参考
+物体追踪,object tracking,功能名/二哈识图,,物体跟踪|目标跟踪,,参考
+物体识别,object recognition,功能名/二哈识图,,,,参考
+巡线,line tracking,功能名/二哈识图,,巡线追踪|循迹,,参考
+颜色识别,color recognition,功能名/二哈识图,,,,参考
+标签识别,tag recognition,功能名/二哈识图,,,,参考
+物体分类,object classification,功能名/二哈识图,,,,参考
+麦昆工程队,Maqueen Mechanic,产品/硬件,ROB0156,,,硬锁定
+切诺基,Cherokey,产品/硬件,ROB0117,,,硬锁定
+虫虫机器人,Insectbot,产品/硬件,KIT0090,,,硬锁定
+SCI采集模块,SCI DAQ,产品/硬件,DFR0999,SCI 采集模块,,硬锁定
+英伟达,NVIDIA,第三方,,,,硬锁定
+思岚,SLAMTEC,第三方,,,,硬锁定
+舵机,servo,通用技术术语,,,steering gear|steering engine,参考
+减速电机,geared motor,通用技术术语,,,,参考
+直流电机,DC motor,通用技术术语,,,,参考
+步进电机,stepper motor,通用技术术语,,,,参考
+电机驱动,motor driver,通用技术术语,,,,参考
+继电器,relay,通用技术术语,,,,参考
+蜂鸣器,buzzer,通用技术术语,,,,参考
+电位器,potentiometer,通用技术术语,,,,参考
+数码管,segment display,通用技术术语,,,digital tube,参考
+点阵屏,LED matrix,通用技术术语,,点阵显示屏,,参考
+灯带,LED strip,通用技术术语,,,light belt,参考
+灯环,LED ring,通用技术术语,,,,参考
+杜邦线,jumper wire,通用技术术语,,,,参考
+面包板,breadboard,通用技术术语,,,,参考
+排针,pin header,通用技术术语,,,row needle,参考
+跳线帽,jumper cap,通用技术术语,,,,参考
+超声波传感器,ultrasonic sensor,通用技术术语,,,,参考
+温湿度传感器,temperature and humidity sensor,通用技术术语,,,,参考
+环境光传感器,ambient light sensor,通用技术术语,,,,参考
+土壤湿度传感器,soil moisture sensor,通用技术术语,,,,参考
+霍尔传感器,Hall sensor,通用技术术语,,,,参考
+毫米波雷达,mmWave radar,通用技术术语,,,,参考
+激光雷达,LiDAR,通用技术术语,,,,参考
+激光测距,laser ranging,通用技术术语,,,,参考
+摄像头,camera,通用技术术语,,,,参考
+触摸屏,touchscreen,通用技术术语,,,,参考
+锂电池,lithium battery,通用技术术语,,,,参考
+串口,serial port,通用技术术语,,,,参考
+串口监视器,Serial Monitor,通用技术术语,,,,参考
+固件,firmware,通用技术术语,,,,参考
+例程,example code,通用技术术语,,示例代码|示例程序,,参考
+板载,onboard,通用技术术语,,,,参考
+避障,obstacle avoidance,通用技术术语,,,,参考
+底盘,chassis,通用技术术语,,,,参考
+套件,kit,通用技术术语,,,,参考
+入门套件,starter kit,通用技术术语,,,,参考
+麦克纳姆轮,Mecanum wheel,通用技术术语,,,,参考
+开发板,development board,通用技术术语,,,,参考
+单板计算机,single-board computer,通用技术术语,,单板电脑,,参考
+微控制器,microcontroller,通用技术术语,,,,参考
+传感器,sensor,通用技术术语,,,,参考
+图形化编程,graphical programming,通用技术术语,,,,参考
+积木式编程,block-based programming,通用技术术语,,积木编程,,参考
+扩展库,extension,通用技术术语,,,,参考
+开源硬件,open-source hardware,通用技术术语,,,,参考
+创客,maker,通用技术术语,,,,参考
+创客教育,maker education,通用技术术语,,,,参考
+编程教育,coding education,通用技术术语,,,,参考
+人工智能,AI,通用技术术语,,,,参考
+物联网,IoT,通用技术术语,,,,参考
+边缘计算,edge computing,通用技术术语,,,,参考
+机器视觉,machine vision,通用技术术语,,,,参考
+目标检测,object detection,通用技术术语,,物体检测,,参考
+图像分类,image classification,通用技术术语,,,,参考
+语音识别,voice recognition,通用技术术语,,,,参考
+语音合成,speech synthesis,通用技术术语,,,,参考
+模型训练,model training,通用技术术语,,,,参考
+大模型,LLM,通用技术术语,,,,参考
+Gravity: LCD Keypad Shield 按键扩展板,Gravity: 1602 LCD Keypad Shield,产品/硬件,DFR0009,LCD Keypad Shield 按键扩展板,,参考
+Gravity: Nano I/O Shield For Arduino Nano,Gravity: Nano I/O Shield for Arduino Nano,产品/硬件,DFR0012,Nano I/O Shield For Arduino Nano,,参考
+Gravity: 数字白色LED发光模块(Arduino兼容),Gravity: Digital LED Light Module,产品/硬件,DFR0021-W,数字白色LED发光模块(Arduino兼容),,参考
+Gravity: 模拟灰度传感器(Arduino兼容),Gravity: Analog Grayscale Sensor,产品/硬件,DFR0022,模拟灰度传感器(Arduino兼容),,参考
+Gravity: 模拟LM35线性温度传感器,Gravity: Analog LM35 Temperature Sensor,产品/硬件,DFR0023,模拟LM35线性温度传感器,,参考
+Gravity: DS18B20数字温度传感器,Gravity: DS18B20 Temperature Sensor,产品/硬件,DFR0024,DS18B20数字温度传感器,,参考
+Gravity: 模拟环境光线传感器(Arduino兼容),Gravity: Analog Ambient Light Sensor,产品/硬件,DFR0026,模拟环境光线传感器(Arduino兼容),,参考
+Gravity: 数字震动传感器(Arduino兼容),Gravity: Digital Vibration Sensor,产品/硬件,DFR0027,数字震动传感器(Arduino兼容),,参考
+Gravity: 数字钢球倾角传感器(Arduino兼容),Gravity: Digital Tilt Sensor,产品/硬件,DFR0028,数字钢球倾角传感器(Arduino兼容),,参考
+Gravity: 数字大按钮模块 蓝色,Gravity: Digital Push Button,产品/硬件,DFR0029-B,数字大按钮模块 蓝色,,参考
+Gravity: 数字大按钮模块 绿色,Gravity: Digital Push Button,产品/硬件,DFR0029-G,数字大按钮模块 绿色,,参考
+Gravity: 数字大按钮模块 红色,Gravity: Digital Push Button,产品/硬件,DFR0029-R,数字大按钮模块 红色,,参考
+Gravity: 数字大按钮模块 白色,Gravity: Digital Push Button,产品/硬件,DFR0029-W,数字大按钮模块 白色,,参考
+Gravity: 数字大按钮模块 黄色,Gravity: Digital Push Button,产品/硬件,DFR0029-Y,数字大按钮模块 黄色,,参考
+Gravity: 数字触摸开关Touch,Gravity: Digital Capacitive Touch Sensor,产品/硬件,DFR0030,数字触摸开关Touch,,参考
+Gravity: 数字食人鱼蓝色LED发光模块(Arduino兼容),Gravity: Digital Piranha LED Module - Blue,产品/硬件,DFR0031-B,数字食人鱼蓝色LED发光模块(Arduino兼容),,参考
+Gravity: 数字食人鱼绿色LED发光模块(Arduino兼容),Gravity: Digital Piranha LED Module - Green,产品/硬件,DFR0031-G,数字食人鱼绿色LED发光模块(Arduino兼容),,参考
+Gravity: 数字食人鱼红色LED发光模块(Arduino兼容),Gravity: Digital Piranha LED Module - Red,产品/硬件,DFR0031-R,数字食人鱼红色LED发光模块(Arduino兼容),,参考
+Gravity: 数字食人鱼白色LED发光模块(Arduino兼容),Gravity: Digital Piranha LED Module - White,产品/硬件,DFR0031-W,数字食人鱼白色LED发光模块(Arduino兼容),,参考
+Gravity: 数字食人鱼黄色LED发光模块(Arduino兼容),Gravity: Digital Piranha LED Module - Yellow,产品/硬件,DFR0031-Y,数字食人鱼黄色LED发光模块(Arduino兼容),,参考
+Gravity: 数字蜂鸣器模块(Arduino兼容),Gravity: Digital Buzzer Module,产品/硬件,DFR0032,数字蜂鸣器模块(Arduino兼容),,参考
+Gravity: 数字贴片磁感应传感器(Arduino兼容),Gravity: Digital Magnetic Sensor,产品/硬件,DFR0033,数字贴片磁感应传感器(Arduino兼容),,参考
+Gravity: 模拟声音传感器(Arduino兼容),Gravity: Analog Sound Sensor,产品/硬件,DFR0034,模拟声音传感器(Arduino兼容),,参考
+Gravity: 模拟电压检测模块(Arduino兼容),Gravity: Analog Voltage Divider Module,产品/硬件,DFR0051,模拟电压检测模块(Arduino兼容),,参考
+Gravity: 模拟压电陶瓷振动传感器,Gravity: Digital Piezo Disk Vibration Sensor,产品/硬件,DFR0052,模拟压电陶瓷振动传感器,,参考
+Gravity: 模拟Slider60直滑传感器,Gravity: Analog Slide Position Sensor,产品/硬件,DFR0053,模拟Slider60直滑传感器,,参考
+Gravity: 模拟旋转角度传感器,Gravity: Analog Rotation Potentiometer Sensor,产品/硬件,DFR0054,模拟旋转角度传感器,,参考
+Gravity: 可插拔传感器转接器,Gravity: Terminal Sensor Adapter Module,产品/硬件,DFR0055,可插拔传感器转接器,,参考
+Gravity: 模拟角度传感器Rotation Sensor V2,Gravity: Analog Rotation Potentiometer Sensor,产品/硬件,DFR0058,模拟角度传感器Rotation Sensor V2,,参考
+Gravity: JoyStick摇杆(Arduino兼容),Gravity: Joystick Control Module,产品/硬件,DFR0061,JoyStick摇杆(Arduino兼容),,参考
+Gravity: 386AMP Module音频放大模块,Gravity: 386AMP Audio Amplifier Module,产品/硬件,DFR0064,386AMP Module音频放大模块,,参考
+Gravity: DHT11温湿度传感器,Gravity: DHT11 Temperature & Humidity Sensor,产品/硬件,DFR0067,DHT11温湿度传感器,,参考
+SD Module(Arduino兼容),Fermion: SD Card Module,产品/硬件,DFR0071,,,参考
+Gravity: Shiftout Module,Gravity: Shiftout Module,产品/硬件,DFR0072,Shiftout Module,,参考
+Gravity: ADKeyboard模拟按键模块,Gravity: Analog ADKeyboard Module,产品/硬件,DFR0075,ADKeyboard模拟按键模块,,参考
+Gravity: Flame sensor火焰传感器,Gravity: Analog Flame Sensor,产品/硬件,DFR0076,Flame sensor火焰传感器,,参考
+Gravity: 数字红外接收模块 IR Receiver Module,Gravity: Digital IR Receiver Module,产品/硬件,DFR0094,数字红外接收模块 IR Receiver Module,,参考
+Gravity: 数字红外信号发射模块(Arduino兼容),Gravity: Digital IR Transmitter Module,产品/硬件,DFR0095,数字红外信号发射模块(Arduino兼容),,参考
+Gravity: IR kit红外遥控套件,Gravity: IR Kit,产品/硬件,DFR0107,IR kit红外遥控套件,,参考
+3W微型音频立体声功放板,Fermion: 3W Mini Audio Stereo Amplifier (W2.54),产品/硬件,DFR0119-O,,,参考
+Audio Analyzer 音频分析模块,Gravity: MSGEQ7 Spectrum Analyzer Module V2,产品/硬件,DFR0126,,,参考
+Gravity: Relay Shield,DFRduino HJR4102 4-channel Relay Shield,产品/硬件,DFR0144,Relay Shield,,参考
+Gravity: I2C DS1307 RTC实时时钟模块,Gravity: DS1307 RTC Module,产品/硬件,DFR0151,I2C DS1307 RTC实时时钟模块,,参考
+Gravity: MEGA传感器扩展板 V2.4,Gravity: Mega IO Expansion Board,产品/硬件,DFR0165,MEGA传感器扩展板 V2.4,,参考
+DS18B20 防水数字温度传感器,DS18B20 Waterproof Temperature Sensor,产品/硬件,DFR0198,,,参考
+Gravity: IO传感器扩展板 V6,Gravity: RS485 IO Expansion Shield for Arduino,产品/硬件,DFR0219,IO传感器扩展板 V6,,参考
+MicroSD卡 读卡器模块,Fermion: MicroSD Card Module,产品/硬件,DFR0229,,,参考
+Gravity: UART & I2C NFC近场通讯模块,Gravity: UART & I2C NFC Module,产品/硬件,DFR0231-H,UART & I2C NFC近场通讯模块,,参考
+RGB LED模块 3528（送直插排针),3528 Full-color RGB LED Module,产品/硬件,DFR0239,,,参考
+LED直流电流表 10A 绿色,LED Current Meter 10A,产品/硬件,DFR0244-G,,,参考
+LED直流电流表 10A 红色,LED Current Meter 10A,产品/硬件,DFR0244-R,,,参考
+LED直流电流表 50A 绿色,LED Current Meter 50A,产品/硬件,DFR0245-G,,,参考
+LED直流电流表 50A 红色,LED Current Meter 50A,产品/硬件,DFR0245-R,,,参考
+TTL转RS232扩展板,DFRduino RS232 Shield,产品/硬件,DFR0258,,,参考
+TTL转RS485扩展板,DFRduino RS485 Shield,产品/硬件,DFR0259,,,参考
+Gravity: IO 传感器扩展板 V7.1,DFRduino IO Expansion Shield for Arduino V7.1,产品/硬件,DFR0265,IO 传感器扩展板 V7.1,,参考
+Gravity: Beetle主控器扩展板,Gravity: Beetle Shield,产品/硬件,DFR0285,Beetle主控器扩展板,,参考
+Gravity: LCD12864 显示屏 扩展板,Gravity: LCD12864 Shield for Arduino,产品/硬件,DFR0287,LCD12864 显示屏 扩展板,,参考
+DFPlayer Mini MP3播放器模块,DFPlayer - Mini MP3 Player,产品/硬件,DFR0299,,,参考
+Gravity: 模拟电导率计(K=10),Gravity: Analog Electrical Conductivity Sensor(K=10),产品/硬件,DFR0300-H,模拟电导率计(K=10),,参考
+MCP3424 18位AD转换模块,Fermion: MCP3424 18-Bit ADC-4 Channel with Programmable Gain Amplifier,产品/硬件,DFR0316,,,参考
+Gravity: Arduino 树莓派扩展板,Gravity: Arduino Shield for Raspberry Pi B+/2B/3B/3B+/4B,产品/硬件,DFR0327,Arduino 树莓派扩展板,,参考
+Gravity: 风扇模块,Gravity: DC Fan Module,产品/硬件,DFR0332,,,参考
+Gravity: Beetle BLE 扩展板,Gravity: Bluno Beetle Shield,产品/硬件,DFR0356,Beetle BLE 扩展板,,参考
+无线充电模块 5V/1A,Wireless Charging Module 5V/1A,产品/硬件,DFR0362,,,参考
+造物粒子Cookie IO扩展板 传感器扩展板,BOSON Cookie I/O Expansion Shield,产品/硬件,DFR0375,,,参考
+Gravity: 带驱动N20微型金属减速电机 75:1,Gravity: Micro Metal DC Geared Motor Module,产品/硬件,DFR0399,带驱动N20微型金属减速电机 75:1,,参考
+Gravity: 130 直流电机风扇,Gravity: 130 DC Motor Module,产品/硬件,DFR0411,130 直流电机风扇,,参考
+Gravity: 自锁按钮模块,Gravity: Digital Self-Locking Switch Module,产品/硬件,DFR0423,自锁按钮模块,,参考
+Gravity: 带驱动N20微型金属减速电机,Gravity: Micro Metal DC Geared Motor Module (30:1),产品/硬件,DFR0430,带驱动N20微型金属减速电机,,参考
+Gravity: 高亮LED模块,Gravity: Bright LED Module,产品/硬件,DFR0438,高亮LED模块,,参考
+Gravity: LED灯带 (彩色),Gravity: Digital LED String Module,产品/硬件,DFR0439,LED灯带 (彩色),,参考
+Gravity: Vibration 微型振动模块,Gravity: Vibration Motor Module,产品/硬件,DFR0440,Vibration 微型振动模块,,参考
+Gravity: LED灯带 (暖白),Gravity: Digital LED String Lights Module,产品/硬件,DFR0448,LED灯带 (暖白),,参考
+Gravity: MOSFET直流开关,Gravity: MOSFET Power Control Module,产品/硬件,DFR0457,MOSFET直流开关,,参考
+64x32 RGB LED Matrix,64x32 RGB LED Matrix - 4mm pitch,产品/硬件,DFR0460,,,参考
+8x8 RGB全彩LED柔性点阵屏,Gravity: Flexible 8x8 RGB LED Matrix Module,产品/硬件,DFR0461,,,参考
+Gravity: 8x32 RGB全彩LED柔性点阵屏,Gravity: Flexible 8x32 RGB LED Matrix Module,产品/硬件,DFR0462,8x32 RGB全彩LED柔性点阵屏,,参考
+Gravity: 16x16 RGB全彩LED柔性点阵屏,Gravity: Flexible 16x16 RGB LED Matrix Module,产品/硬件,DFR0463,16x16 RGB全彩LED柔性点阵屏,,参考
+Gravity: I2C LCD1602 RGB彩色背光液晶屏 V2.0,Gravity: I2C 16x2 LCD with RGB Backlight Module,产品/硬件,DFR0464,I2C LCD1602 RGB彩色背光液晶屏 V2.0,,参考
+32x16 RGB LED Matrix,32x16 RGB LED Display Panel,产品/硬件,DFR0471,,,参考
+32x32 RGB LED Matrix,32x32 RGB LED Matrix Module,产品/硬件,DFR0472,,,参考
+Gravity: 数字继电器模块,Gravity: Digital 10A Relay Module,产品/硬件,DFR0473,数字继电器模块,,参考
+FireBeetle 萤火虫 ESP32微控制器,FireBeetle ESP32 IoT Microcontroller,产品/硬件,DFR0478,,,参考
+Gravity: FireBeetle Gravity 传感器扩展板,FireBeetle I/O Expansion Board,产品/硬件,DFR0483,FireBeetle Gravity 传感器扩展板,,参考
+FireBeetle 24×8 LED点阵屏（白色）,FireBeetle 24×8 LED Matrix Display Module (white),产品/硬件,DFR0484,,,参考
+FireBeetle 24×8 LED点阵屏（蓝色）,FireBeetle 24×8 LED Matrix Display Module (blue),产品/硬件,DFR0485,,,参考
+FireBeetle 24×8 LED点阵屏（黄色）,FireBeetle 24×8 LED Matrix Display Module (yellow),产品/硬件,DFR0487,,,参考
+FireBeetle 24×8 LED点阵屏（红色）,FireBeetle 24×8 LED Matrix Display Module (red),产品/硬件,DFR0488,,,参考
+FireBeetle ESP8266 WiFi 物联网开发板,FireBeetle ESP8266 IoT Development Board,产品/硬件,DFR0489,,,参考
+FireBeetle 摄像头及音频扩展板,FireBeetle Camera & Audio Media Board,产品/硬件,DFR0498,,,参考
+64x64 RGB LED Matrix,64x64 RGB LED Display Panel,产品/硬件,DFR0499,,,参考
+Gravity: IO传感器扩展板（带双路电机驱动）,Gravity: TB6612FNG IO Expansion with Motor Driver Board,产品/硬件,DFR0502,IO传感器扩展板（带双路电机驱动）,,参考
+Gravity: 模拟量隔离模块,Gravity: Analog Signal Isolation Module,产品/硬件,DFR0504,模拟量隔离模块,,参考
+FireBeetle萤火虫OLED 12864显示屏,FireBeetle OLED Display Module,产品/硬件,DFR0507,,,参考
+FireBeetle OSD字符叠加模块,FireBeetle OSD Character Overlay Module,产品/硬件,DFR0515,,,参考
+双路数字电位器 (100K),Fermion: MCP42100 Dual Digital Potentiometer - 100K,产品/硬件,DFR0520,,,参考
+Gravity: I2C 8×16 RGB LED点阵表情板,Gravity: I2C 8x16 RGB LED Matrix Panel,产品/硬件,DFR0522,I2C 8×16 RGB LED点阵表情板,,参考
+Gravity: 蠕动泵,Gravity: Digital Peristaltic Pump Module,产品/硬件,DFR0523,,,参考
+Gravity: UART MP3语音模块,Gravity: UART MP3 Voice Module,产品/硬件,DFR0534,UART MP3语音模块,,参考
+Gravity: I2C 12位数模DA转换模块,Gravity: MCP4725 12-Bit I2C DAC Module,产品/硬件,DFR0552,I2C 12位数模DA转换模块,,参考
+Gravity: I2C LCD1602 RGB彩色字体液晶屏 V2.0,Gravity: RGB Font Display Module,产品/硬件,DFR0554,I2C LCD1602 RGB彩色字体液晶屏 V2.0,,参考
+Gravity: I2C LCD1602 液晶显示屏 (蓝底),Gravity: I2C LCD1602 Display Module,产品/硬件,DFR0555,I2C LCD1602 液晶显示屏 (蓝底),,参考
+Gravity: I2C LCD1602 液晶显示屏 (绿底),Gravity: I2C LCD1602 Display Module,产品/硬件,DFR0556,I2C LCD1602 液晶显示屏 (绿底),,参考
+Gravity: I2C LCD1602 液晶显示屏 (灰底),Gravity: I2C LCD1602 Display Module,产品/硬件,DFR0557,I2C LCD1602 液晶显示屏 (灰底),,参考
+Gravity: I2C 3.7V锂电池电量计,Gravity: MAX17043 3.7V Lithium Battery Fuel Gauge Module,产品/硬件,DFR0563,I2C 3.7V锂电池电量计,,参考
+7.4V锂电池USB充电模块,SY6982C 7.4V LiPo Battery USB Charging Module,产品/硬件,DFR0564,,,参考
+Gravity: 数字量I2C隔离模块,Gravity: I2C Digital Signal Isolator Module,产品/硬件,DFR0565,数字量I2C隔离模块,,参考
+Gravity: I2C级联扩展器,Gravity: TCA9548A I2C Multiplexer Module,产品/硬件,DFR0576,I2C级联扩展器,,参考
+Gravity: pyboard I/O扩展板,Gravity: I/O Expansion Board,产品/硬件,DFR0577,pyboard I/O扩展板,,参考
+Gravity: OpenMV Cam M7 I/O扩展板,Gravity: I/O Expansion Shield,产品/硬件,DFR0578,OpenMV Cam M7 I/O扩展板,,参考
+太阳能电源管理模块（12V铅酸电池版）,CN3767 12V Lead-Acid Battery Solar Power Manager Module,产品/硬件,DFR0580,,,参考
+Gravity: SHT30模拟温湿度传感器,Gravity: SHT30 Temperature & Humidity Sensor,产品/硬件,DFR0588,SHT30模拟温湿度传感器,,参考
+64x32柔性RGB点阵屏-P4,64x32 RGB LED Matrix - 4mm pitch,产品/硬件,DFR0595,,,参考
+双通道直流电机驱动板-12A,Dual Channel 12A DC Motor Driver Board,产品/硬件,DFR0601,,,参考
+Gravity: 数字RGB全彩LED模块,Gravity: WS2812 Digital RGB LED Module,产品/硬件,DFR0605,数字RGB全彩LED模块,,参考
+Gravity: MCP23017 I2C 16位数字IO扩展模块,Gravity: MCP23017 I2C 16 Digital IO Expansion Module,产品/硬件,DFR0626,MCP23017 I2C 16位数字IO扩展模块,,参考
+Gravity: I2C转串口模块,Gravity: I2C to Dual UART Module,产品/硬件,DFR0627,I2C转串口模块,,参考
+Fermion: DS3231M MEMS RTC实时时钟模块,Fermion: DS3231M MEMS Precise RTC Module,产品/硬件,DFR0641,DS3231M MEMS RTC实时时钟模块,,参考
+Gravity: 简易继电器模块,Gravity: Easy Relay Module,产品/硬件,DFR0643,简易继电器模块,,参考
+Gravity: 4位数码管显示模块（绿色）,Gravity: 4-Digital LED Segment Display Module,产品/硬件,DFR0645-G,4位数码管显示模块（绿色）,,参考
+Gravity: 4位数码管显示模块(红色),Gravity: 4-Digital LED Segment Display Module,产品/硬件,DFR0645-R,4位数码管显示模块(红色),,参考
+Gravity: 8位数码管显示模块（绿色）,Gravity: 8-Digital LED Segment Display Module,产品/硬件,DFR0646-G,8位数码管显示模块（绿色）,,参考
+Gravity: 8位数码管显示模块（红色）,Gravity: 8-Digital LED Segment Display Module,产品/硬件,DFR0646-R,8位数码管显示模块（红色）,,参考
+0.91”128x32 I2C OLED单色显示屏,"Fermion: Monochrome 0.91"" 128x32 I2C OLED Display",产品/硬件,DFR0648,,,参考
+"1.54"" 240x240 IPS广视角TFT显示屏","Fermion: 1.54"" 240x240 IPS TFT LCD Display with MicroSD Card",产品/硬件,DFR0649,,,参考
+0.96”128x64 I2C/SPI OLED单色显示屏,"Fermion: Monochrome 0.96"" 128x64 I2C/SPI OLED Display",产品/硬件,DFR0650,,,参考
+FireBeetle 2 M0 开发板,FireBeetle 2 M0 Development Board,产品/硬件,DFR0652,,,参考
+FireBeetle 2 ESP32-E IoT 开发板(预焊排母版),FireBeetle 2 ESP32-E IoT Microcontroller with Header,产品/硬件,DFR0654-F,,,参考
+"2.0"" 320x240 IPS广视角TFT显示屏","Fermion: 2.0"" 320x240 IPS TFT LCD Display Module",产品/硬件,DFR0664,,,参考
+"2.8"" 320x240 TFT电阻触摸显示屏","Fermion: 2.8"" 320x240 TFT LCD Resistive Touchscreen Display Module",产品/硬件,DFR0665,,,参考
+"3.5"" 480x320 TFT电容触摸显示屏","Fermion: 3.5"" 480x320 TFT LCD Capacitive Touchscreen",产品/硬件,DFR0669,,,参考
+LattePanda Alpha & Delta UPS 电源扩展板,LattePanda UPS Board,产品/硬件,DFR0682,,,参考
+LattePanda V1 RS485接口扩展板,RS485 Connector Expansion Shield for LattePanda V1,产品/硬件,DFR0684,,,参考
+Gravity: I2C 录放音模块 EDU,Gravity: I2C Voice Recorder and Playback with Speech Synthesis Module,产品/硬件,DFR0699,I2C 录放音模块 EDU,,参考
+HPS-3D160-U面阵激光雷达,HPS-3D160-U ToF Solid-State LiDAR Sensor,产品/硬件,DFR0728,,,参考
+Fermion: DF1101S语音录放模块,Fermion: Voice Recorder Module,产品/硬件,DFR0745,DF1101S语音录放模块,,参考
+Gravity: 中英文语音合成模块V2.0,Gravity: Text to Speech Voice Synthesizer Module V2.0,产品/硬件,DFR0760,中英文语音合成模块V2.0,,参考
+FireBeetle 2: Gravity IO扩展板,FireBeetle 2 Gravity: IO Shield,产品/硬件,DFR0762,,,参考
+LattePanda Alpha&Delta RS232接口扩展板,RS232 Connector Expansion Shield for LattePanda Alpha&Delta,产品/硬件,DFR0778,,,参考
+LattePanda Alpha&Delta RS485接口扩展板,RS485 Connector Expansion Shield for LattePanda Alpha&Delta,产品/硬件,DFR0779,,,参考
+Gravity: 带LED灯的数字按钮 蓝色,Gravity: LED Button Sensor,产品/硬件,DFR0785-B,带LED灯的数字按钮 蓝色,,参考
+Gravity: 带LED灯的数字按钮 红色,Gravity: LED Button Sensor,产品/硬件,DFR0785-R,带LED灯的数字按钮 红色,,参考
+Gravity: 带LED灯的数字按键 蓝色,Gravity: LED Switch Sensor,产品/硬件,DFR0789-B,带LED灯的数字按键 蓝色,,参考
+Gravity: 带LED灯的数字按键 绿色,Gravity: LED Switch Sensor,产品/硬件,DFR0789-G,带LED灯的数字按键 绿色,,参考
+Gravity: 带LED灯的数字按键 红色,Gravity: LED Switch Sensor,产品/硬件,DFR0789-R,带LED灯的数字按键 红色,,参考
+Gravity: 带LED灯的数字按键 白色,Gravity: LED Switch Sensor,产品/硬件,DFR0789-W,带LED灯的数字按键 白色,,参考
+Gravity: 带LED灯的数字按键 黄色,Gravity: LED Switch Sensor,产品/硬件,DFR0789-Y,带LED灯的数字按键 黄色,,参考
+Fermion: 10位AD按键板,Fermion: ADKey Board,产品/硬件,DFR0792,10位AD按键板,,参考
+Fermion: DS3231高精度时钟模块,Fermion: DS3231 Precise RTC Module,产品/硬件,DFR0819,DS3231高精度时钟模块,,参考
+Fermion: DS3232高精度时钟模块,Fermion: DS3232 Precise RTC Module,产品/硬件,DFR0821,DS3232高精度时钟模块,,参考
+Gravity: 数字钢球360°倾斜传感器,Gravity: Digital 360° Tilt Sensor,产品/硬件,DFR0830,数字钢球360°倾斜传感器,,参考
+Gravity: RS485转UART 有源隔离型 信号转换模块,Gravity: Active Isolated RS485 to UART Module,产品/硬件,DFR0845,RS485转UART 有源隔离型 信号转换模块,,参考
+0.96”160x80 TFT高清彩屏,"ST7735 0.96"" 160x80 Color Display Module",产品/硬件,DFR0847,,,参考
+Gravity: Pico 扩展板,Gravity: Expansion Board for Raspberry Pi Pico / Pico 2,产品/硬件,DFR0848,Pico 扩展板,,参考
+Beetle ESP32-C3 (RISC-V芯片),Beetle ESP32-C3 IoT Development Board,产品/硬件,DFR0868,,,参考
+EDGE101工业级ESP32物联网可编程控制器,Edge101 Industrial ESP32 IoT Programmable Controller,产品/硬件,DFR0886,,,参考
+WS2812-16 RGB LED Ring,Gravity: WS2812-16 RGB LED Ring Lamp,产品/硬件,DFR0888-16,,,参考
+WS2812-24 RGB LED Ring,Gravity: WS2812-24 RGB LED Ring Lamp,产品/硬件,DFR0888-24,,,参考
+2路电平转换模块 带隔离（12V转5V）,12V to 5V 2/4-Channel Photoelectric Isolation Level Converter Module,产品/硬件,DFR0912,,,参考
+FireBeetle 2 端子扩展板,FireBeetle 2 Terminal Block Expansion Board,产品/硬件,DFR0923,,,参考
+Fermion: 1.8”128x160 IPS TFT LCD 显示屏,"Fermion: 1.8"" 128x160 IPS TFT LCD Display Module",产品/硬件,DFR0928,1.8”128x160 IPS TFT LCD 显示屏,,参考
+Fermion: 1.51”OLED 透明屏幕（带转接板）,"Fermion: SSD1309 1.51"" Transparent OLED Display Module",产品/硬件,DFR0934,1.51”OLED 透明屏幕（带转接板）,,参考
+EDGE 201 ESP32-S3 DMX512可编程控制器,ESP32-S3-Based DMX512 Smart Lighting Controller,产品/硬件,DFR0944,,,参考
+MAX98357 I2S功放模块,MAX98357A I2S Digital Amplifier Module,产品/硬件,DFR0954,,,参考
+Beetle RP2040,Beetle RP2040 Mini Development Board,产品/硬件,DFR0959,,,参考
+嵌入式串口转以太网模块,ESP32 Embedded Serial to Ethernet Module,产品/硬件,DFR0963,,,参考
+I2C转2路0~10V电压模块,Gravity: GP8403 2-Channel I2C 0-10V DAC Module,产品/硬件,DFR0971,,,参考
+I2C转4-20mA电流模块,Gravity: GP8302 I2C to 0-25mA Analog Current Module,产品/硬件,DFR0972,,,参考
+FireBeetle 2 Board ESP32-S3-U(N16R8)开发板,FireBeetle 2 ESP32-S3-U AI Acceleration Board,产品/硬件,DFR0975-U,,,参考
+Gravity: CH423 I2C 24位数字IO扩展模块,Gravity: CH423 I2C 24 Digital IO Expansion Module,产品/硬件,DFR0979,CH423 I2C 24位数字IO扩展模块,,参考
+Gravity: I2C RGB灯按钮模块,Gravity: I2C RGB LED Button Module,产品/硬件,DFR0991,I2C RGB灯按钮模块,,参考
+Romeo ESP32-S3 开发板,Romeo ESP32-S3 Robot Development Board,产品/硬件,DFR0994,,,参考
+Gravity: 磁保持继电器,Gravity: Magnetic Latching Relay Module,产品/硬件,DFR0996,磁保持继电器,,参考
+Gravity 2.0英寸IPS彩色串口显示屏,Gravity: I2C&UART 2.0 Inch IPS Color Serial Display,产品/硬件,DFR0997,,,参考
+Fermion: SD3031 实时时钟模块,Fermion: SD3031 RTC Module,产品/硬件,DFR0998,SD3031 实时时钟模块,,参考
+GP8503: 2路I2C转0-2.5V/VCC (12bit)模拟电压模块,Gravity: GP8503 2-Channel 12-bit I2C DAC Module,产品/硬件,DFR1034,,,参考
+GP8512: 1路I2C转0-2.5V/VCC (15bit)模拟电压模块,Gravity: GP8512 1-Channel 15bit I2C DAC Module,产品/硬件,DFR1035,,,参考
+GP8101S: 1路PWM转0-5V/10V模拟电压模块,Gravity: GP8101S PWM to 0-5V/10V DAC Module,产品/硬件,DFR1036,,,参考
+GP8501: 2路PWM转0-2.5V/VCC模拟电压模块,Gravity: GP8501 2-Channel PWM to 0-2.5V/VCC DAC Module,产品/硬件,DFR1037,,,参考
+GP8211: 1路I2C转0-5V/10V (15bit)模拟电压模块,Gravity: GP8211S I2C to 0-5V/10V DAC Module,产品/硬件,DFR1071,,,参考
+GP8413: 2路I2C转0-5V/10V (15bit)模拟电压模块,Gravity: GP8413 2-Channel 15-bit I2C DAC Module,产品/硬件,DFR1073,,,参考
+3.5寸IPS电容触摸屏,"3.5"" 480×320 IPS Capacitive Touch Screen",产品/硬件,DFR1092,,,参考
+LoRaWAN室内网关（868MHz）,Private LoRaWAN Gateway with Built-in Local Server & Node-RED (EU 868MHz),产品/硬件,DFR1093-868,,,参考
+LoRaWAN室内网关（915MHz）,Private LoRaWAN Gateway with Built-in Local Server & Node-RED (US 915MHz),产品/硬件,DFR1093-915,,,参考
+LattePanda Sigma UPS 电源扩展版,LattePanda Sigma UPS Board,产品/硬件,DFR1095,,,参考
+Gravity: GNSS 北斗授时&定位模块,Gravity: GNSS Positioning & Timing Module,产品/硬件,DFR1103,GNSS 北斗授时&定位模块,,参考
+带驱动N20电机-转速133rpm（1:150）,Gravity: Integrated Drive N20 Motor,产品/硬件,DFR1114,,,参考
+Gravity: LoRaWAN双模无线通信模块（EU868MHz）,Gravity: LoRaWAN Node Module (EU868),产品/硬件,DFR1115-868,LoRaWAN双模无线通信模块（EU868MHz）,,参考
+LoRaWAN控制终端868MHz,LoRaWAN Control Terminal (868MHz),产品/硬件,DFR1120-868,,,参考
+LoRaWAN控制终端915MHz,LoRaWAN Control Terminal (915MHz),产品/硬件,DFR1120-915,,,参考
+Gravity: 槽型光电开关,Gravity: Infrared Light Photo Interrupter Module,产品/硬件,DFR1129,槽型光电开关,,参考
+Gravity: 线性/模拟霍尔传感器,Gravity: Linear / Analog Hall Effect Sensor,产品/硬件,DFR1132,线性/模拟霍尔传感器,,参考
+行空板M10（UNIHIKER）立式双路电机I/O驱动扩展板,UNIHIKER M10 Dual DC Motor Driver Expansion Board,产品/硬件,DFR1136,,,参考
+FireBeetle 2 ESP32-E (N16R2）IoT 开发板,FireBeetle 2 ESP32-E (N16R2) IoT Board,产品/硬件,DFR1139,,,参考
+FireBeetle 2 ESP32-UE(N16R2) IoT 开发板,FireBeetle 2 ESP32-UE (N16R2) IoT Board,产品/硬件,DFR1140,,,参考
+FireBeetle 2 ESP32-S3(N4) IoT 开发板,FireBeetle 2 ESP32-S3 AIoT Development Board,产品/硬件,DFR1145,,,参考
+ESP32-S3 AI智能摄像头模块,ESP32-S3 AI Camera Module,产品/硬件,DFR1154,,,参考
+雷电4显卡扩展坞（兼容LattePanda Sigma）,LattePanda ASM2464PD Thunderbolt 4 Graphics Card Expansion Dock Module,产品/硬件,DFR1168,,,参考
+MP3语音播放器模块,MP3 Voice Prompt Module,产品/硬件,DFR1173,,,参考
+Gravity: 15位高精度ADC模块（0-10V量程，I2C/UART）,Gravity: 2-Channel 15Bit 0-10V ADC Module,产品/硬件,DFR1184,15位高精度ADC模块（0-10V量程，I2C/UART）,,参考
+Fermion: I2C地址转换器,Fermion: LTC4316 I2C Address Shifter Module,产品/硬件,DFR1185,,,参考
+Beetle RP2350可穿戴嵌入式开发板,Beetle RP2350 Development Board,产品/硬件,DFR1188,,,参考
+Gravity: I2C地址转换器,Gravity: LTC4316 I2C Address Shifter Module,产品/硬件,DFR1193,,,参考
+LoRaWAN ESP32-S3 开发板,LoRaWAN ESP32-S3 Dev Board,产品/硬件,DFR1195,,,参考
+行空板多功能扩展板,Multi Function Expansion Board for UNIHIKER M10 / K10 & micro:bit,产品/硬件,DFR1216-1,,,参考
+FireBeetle 2 ESP32-C5 IoT开发板,FireBeetle 2 ESP32-C5 IoT Development Board,产品/硬件,DFR1222,,,参考
+GP8600: 1路I2C&PWM转0-5V/0-10V/4-20mA(16bit) DAC模块,Gravity: GP8600 1-Channel I2C & PWM to 0-5V / 0-10V / 4-20mA DAC Module,产品/硬件,DFR1229,,,参考
+GP8630N: 1路I2C&PWM转±10V/0-5V/0-10V/4-20mA（16bit）DAC模块,Gravity: GP8630N I2C/PWM to ±10V / 4-20mA DAC Module,产品/硬件,DFR1230,,,参考
+行空板K10 IO扩展板,Robotics & Power IO Extender for UNIHIKER K10 / micro:bit,产品/硬件,DFR1231,,,参考
+FireBeetle 2 ESP32-C5 IO扩展套装,FireBeetle 2 ESP32-C5 Development Kit,产品/硬件,DFR1236,,,参考
+拿铁熊猫LattePanda 18650 UPS扩展板,LattePanda UPS Expansion Board,产品/硬件,DFR1247,,,参考
+拿铁熊猫LattePanda IOTA M.2 4G LTE扩展板,LattePanda 4G LTE Expansion Board,产品/硬件,DFR1249,,,参考
+拿铁熊猫LattePanda IOTA M.2 M-Key扩展板,LattePanda M.2 M-Key NVMe SSD Expansion Board,产品/硬件,DFR1250,,,参考
+DX-M1 AI加速器 M.2模块,DX-M1 AI Accelerator,产品/硬件,DFR1252,,,参考
+EDGE101工业级ESP32物联网可编程控制器（含4G CAT1）,EDGE101 ESP32 Programmable Controller(4G CAT1),产品/硬件,DFR1283,,,参考
+FireBeetle 2 ESP32-C5-U(N4)IO扩展套装,FireBeetle 2 ESP32-C5-U(N4) IO Development Kit,产品/硬件,DFR1284,,,参考
+FireBeetle 2 ESP32-C5-U(N4)物联网开发板,FireBeetle 2 ESP32-C5-U(N4) IoT Development Board,产品/硬件,DFR1287,,,参考
+OCuLink 显卡扩展坞,LattePanda OCuLink eGPU Dock,产品/硬件,DFR1298,,,参考
+双路32A直流电机驱动,Sabertooth Dual 32A DC Motor Driver,产品/硬件,DRI0004,,,参考
+Gravity: 步进电机驱动扩展板,Gravity: Dual Bipolar Stepper Motor Shield for Arduino (DRV8825),产品/硬件,DRI0023,步进电机驱动扩展板,,参考
+TMC260步进电机驱动扩展板,TMC260 Stepper Motor Driver Shield,产品/硬件,DRI0035,,,参考
+TB6612FNG微型双路直流电机驱动模块,Fermion: TB6612FNG 2x1.2A DC Motor Driver Module,产品/硬件,DRI0044,,,参考
+Gravity: 线性电机驱动,Gravity: TM6605 Haptic Motor Driver Module,产品/硬件,DRI0056,线性电机驱动,,参考
+金属无线遥控器 315MHz,SC2260-R4 315MHz Remote Wireless Control Module,产品/硬件,FIT0355,,,参考
+12V直流减速电机 122rpm 带编码器,"12V Metal DC Geared Motor with Encoder (90:1, 122RPM, 38Kg.cm)",产品/硬件,FIT0403,,,参考
+12V 无刷带编码器电机 (159RPM),Brushless DC Motor with Encoder 12V 159RPM,产品/硬件,FIT0441,,,参考
+Gravity: 带功放喇叭模块,Gravity: 8002 Digital Speaker Module,产品/硬件,FIT0449,带功放喇叭模块,,参考
+树莓派CM4软路由Mini全金属散热外壳套件,Raspberry Pi CM4 Shell and Cooling Kit,产品/硬件,FIT0788-V2,,,参考
+LattePanda VESA 挂架,VESA Mounting Kit for LattePanda V1 / 2 Alpha / 2 Delta / 3 Delta Cases,产品/硬件,FIT0899,,,参考
+LattePanda Sigma 金属外壳,Aluminum Alloy Case for LattePanda Sigma,产品/硬件,FIT0949,,,参考
+LattePanda Sigma 立式可拓展外壳,Vertical M.2 Expansion Support Case in Aluminum Alloy for LattePanda Sigma,产品/硬件,FIT0968,,,参考
+M.2 M Key转SATA3.0扩展卡,LattePanda JMB585 M.2 M Key to SATA3.0 Expansion Board,产品/硬件,FIT0970,,,参考
+M.2 M Key转PCIex4扩展卡,LattePanda M.2 M Key to 4-port PCIe Expansion Board,产品/硬件,FIT0971,,,参考
+PCIex1转PCIex16转接卡,LattePanda PCIex1 to PCIex16 Adapter Board,产品/硬件,FIT0972,,,参考
+M.2 M Key转PCIe3.0x16显卡延长线,LattePanda M.2 M Key to PCIe3.0x16 Extension Module,产品/硬件,FIT0973,,,参考
+LattePanda IOTA被动散热金属外壳,Aluminum Heatsink Case for LattePanda IOTA,产品/硬件,FIT1029,,,参考
+M.2 M Key转OCuLink转接板（适配拿铁熊猫开发板，PCIe 4.0x4，高达64Gbps）,LattePanda M.2 M Key to OCuLink Adapter,产品/硬件,FIT1051,,,参考
+Gravity: 27件传感器套装,Gravity: 27 PCS Sensor Set for Arduino,产品/硬件,KIT0011,27件传感器套装,,参考
+Gravity: 新版Arduino中级套件,Gravity: Intermediate Arduino Learning Kit,产品/硬件,KIT0018,新版Arduino中级套件,,参考
+Gravity: 投入式液位变送器,Gravity: Industrial Stainless Steel Submersible Pressure Level Sensor,产品/硬件,KIT0139,投入式液位变送器,,参考
+Gravity: 37件传感器套装,Gravity: 37 PCS Sensor Set for Arduino / Raspberry Pi,产品/硬件,KIT0150,37件传感器套装,,参考
+Gravity: I2C重量传感器套件-HX711,Gravity: HX711 Weight Sensing Kit,产品/硬件,KIT0176,I2C重量传感器套件-HX711,,参考
+A380 MXM GPU 显卡载板套件,LattePanda Mu A380 MXM GPU Carrier Board Kit,产品/硬件,KIT0207,,,参考
+太阳能电源套件（10W）,Outdoor Solar Power Kit - 10W,产品/硬件,KIT0210,,,参考
+行空板K10人工智能物联网项目式学习套件,UNIHIKER K10 AIoT Starter Kit,产品/硬件,KIT0216-EN,,,参考
+二哈识图2 Plus AI视觉传感器套件,HUSKYLENS 2 Plus Kit,产品/硬件,KIT0222,,,参考
+micro:Breadboard micro:bit面包板,micro: Breadboard,产品/硬件,MBT0009,,,参考
+micro: bit 虾米扩展板,Xia mi micro:bit V2 Multi-functional Expansion Board,产品/硬件,MBT0042,,,参考
+麦昆: micro:bit STEM教育机器人 V5,Maqueen Lite V5 - STEM Educational micro:bit Robot,产品/硬件,MBT0046,,,参考
+MiniQ 4WD教育机器人（切诺基版）,ATmega32u4 4WD Mobile Robot Kit,产品/硬件,ROB0111,,,参考
+micro:bit RGB 全彩LED灯环扩展板,micro: Circular RGB LED Expansion Board,产品/硬件,ROB0150,,,参考
+GP2Y0A21 距离传感器,GP2Y0A21 IR Distance Measurement Sensor,产品/硬件,SEN0014,,,参考
+Gravity: Mini巡线传感器V5.0,Gravity: Digital Line Tracking(Following) Sensor For Arduino,产品/硬件,SEN0017,Mini巡线传感器V5.0,,参考
+Gravity: 人体热释电红外传感器,Gravity: Digital Infrared Motion Sensor For Arduino,产品/硬件,SEN0018,人体热释电红外传感器,,参考
+Gravity: 10~80cm红外数字避障传感器,Gravity: Digital Adjustable Infrared Proximity Sensor,产品/硬件,SEN0019,10~80cm红外数字避障传感器,,参考
+ADXL345 倾角低功耗加速度计,Fermion: ADXL345 Digital Triaxial Acceleration Sensor (Breakout) (±16g),产品/硬件,SEN0032,,,参考
+Gravity: A4WD/3PA小车专用编码器,Wheel Encoder Sensor,产品/硬件,SEN0038,A4WD/3PA小车专用编码器,,参考
+BH1750环境光传感器,BH1750 Light Intensity Sensor,产品/硬件,SEN0097,,,参考
+Gravity: 模拟电流检测模块 50A (AC/DC),Gravity: Analog Current Sensor 50A (AC/DC) V2,产品/硬件,SEN0098-V2,模拟电流检测模块 50A (AC/DC),,参考
+TCS3200 颜色传感器(Arduino兼容),Fermion: TCS3200 Color Sensor,产品/硬件,SEN0101,,,参考
+Gravity: 微型触摸套件Mini Touch Kit,Gravity: Mini Touch Kit,产品/硬件,SEN0104,微型触摸套件Mini Touch Kit,,参考
+Gravity: 电阻式土壤湿度传感器(Arduino兼容),Gravity: Analog Soil Moisture Sensor,产品/硬件,SEN0114,电阻式土壤湿度传感器(Arduino兼容),,参考
+Gravity: 3PI/miniQ 小车底盘专用编码器,Gravity: MiniQ Robot Chassis Encoder,产品/硬件,SEN0116,3PI/miniQ 小车底盘专用编码器,,参考
+Gravity: 水分传感器（Water Sensor）,Gravity: Steam Sensor,产品/硬件,SEN0121,水分传感器（Water Sensor）,,参考
+Gravity: 模拟烟雾传感器 (MQ2),Gravity: Analog Gas Sensor (MQ2),产品/硬件,SEN0127,模拟烟雾传感器 (MQ2),,参考
+Gravity: 模拟酒精传感器 (MQ3),Gravity: Analog Alcohol Sensor (MQ3),产品/硬件,SEN0128,模拟酒精传感器 (MQ3),,参考
+Gravity: 模拟甲烷气体传感器 (MQ4),Gravity: Analog CH4 Gas Sensor (MQ4),产品/硬件,SEN0129,模拟甲烷气体传感器 (MQ4),,参考
+Gravity: 模拟煤气气体传感器 (MQ5),Gravity: MQ5 LPG Gas Sensor,产品/硬件,SEN0130,模拟煤气气体传感器 (MQ5),,参考
+Gravity: 模拟LPG气体传感器 (MQ6),MQ6 LPG Gas Detection Sensor,产品/硬件,SEN0131,模拟LPG气体传感器 (MQ6),,参考
+Gravity: 模拟一氧化碳气体传感器 (MQ7),MQ7 Carbon Monoxide Detection Sensor,产品/硬件,SEN0132,模拟一氧化碳气体传感器 (MQ7),,参考
+Gravity: 模拟氢气气体传感器 (MQ8),Hydrogen Gas Sensor,产品/硬件,SEN0133,模拟氢气气体传感器 (MQ8),,参考
+Gravity: 模拟气体传感器 (MQ9),Gravity: MQ9 Gas Sensor,产品/硬件,SEN0134,模拟气体传感器 (MQ9),,参考
+Gravity: 高精度DHT22温湿度传感器,Gravity: DHT22 Temperature and Humidity Sensor,产品/硬件,SEN0137,高精度DHT22温湿度传感器,,参考
+Gravity: 碰撞传感器（左）,Gravity: Digital Crash Sensor(Left),产品/硬件,SEN0138-L,碰撞传感器（左）,,参考
+Gravity: 碰撞传感器（右）,Gravity: Digital Crash Sensor(Right),产品/硬件,SEN0138-R,碰撞传感器（右）,,参考
+10自由度惯性导航模块,Fermion: 10 DOF MEMS IMU Sensor V2,产品/硬件,SEN0140,,,参考
+Sharp GP2Y1010AU0F 空气质量粉尘传感器,Sharp GP2Y1010AU0F Optical Dust Sensor - PM2.5/PM10 Detection,产品/硬件,SEN0144,,,参考
+Gravity: 智能灰度传感器 v1.0,Gravity: Smart Grayscale Detection Sensor,产品/硬件,SEN0147,智能灰度传感器 v1.0,,参考
+Gravity: 波段开关模块 V1,Gravity: Analog Rotary Switch Module V1,产品/硬件,SEN0156,波段开关模块 V1,,参考
+Gravity: CO2 二氧化碳传感器模块,Gravity: Analog Electrochemical CO2 Sensor(0-10000 ppm),产品/硬件,SEN0159,CO2 二氧化碳传感器模块,,参考
+Gravity: 重量传感器模块（电子称）,Gravity: Digital Weight Sensor,产品/硬件,SEN0160,重量传感器模块（电子称）,,参考
+Gravity: 模拟pH计V2,Gravity: Analog pH Sensor V2,产品/硬件,SEN0161-V2,模拟pH计V2,,参考
+Gravity: GUVA-S12SD UV紫外线传感器,Gravity: GUVA-S12SD Analog UV Light Sensor,产品/硬件,SEN0162,GUVA-S12SD UV紫外线传感器,,参考
+Gravity: 3-40cm 红外数字避障传感器,Gravity: Analog Adjustable Infrared Sensor Switch,产品/硬件,SEN0164,3-40cm 红外数字避障传感器,,参考
+Gravity: 模拟ORP计 氧化还原电位计,Gravity: Analog ORP Sensor,产品/硬件,SEN0165,模拟ORP计 氧化还原电位计,,参考
+BMA220 三轴加速度计（13×22mm）,Fermion: BMA220 Digital Triaxial Acceleration Sensor,产品/硬件,SEN0168,,,参考
+Gravity: 专业级pH计V2,Gravity: Analog pH Sensor V2(PRO),产品/硬件,SEN0169-V2,专业级pH计V2,,参考
+Gravity: 人体红外热释电运动传感器,Gravity: Digital Pyroelectric Infrared Motion Detection Sensor,产品/硬件,SEN0171,人体红外热释电运动传感器,,参考
+Gravity: 霍尔磁性传感器,Gravity: Digital Hall Sensor,产品/硬件,SEN0185,霍尔磁性传感器,,参考
+Gravity: 模拟水质浊度传感器,Gravity: Analog Turbidity Sensor,产品/硬件,SEN0189,模拟水质浊度传感器,,参考
+Gravity: 微波运动传感器,Gravity: Digital 10.525GHz Microwave Motion Detection Sensor,产品/硬件,SEN0192,微波运动传感器,,参考
+Gravity: 电容式土壤湿度传感器,Gravity: Analog Capacitive Corrosion Resistant Soil Moisture Sensor for Arduino / Raspberry Pi,产品/硬件,SEN0193,电容式土壤湿度传感器,,参考
+Gravity: 音频录放模块 -WTR096 V2.0,Gravity: Voice Recorder Module,产品/硬件,SEN0197,音频录放模块 -WTR096 V2.0,,参考
+Gravity: 350度高温传感器,Gravity: Analog High Temperature Sensor (30~350°C),产品/硬件,SEN0198,350度高温传感器,,参考
+Gravity: 心率传感器,Gravity: Heart Rate Monitor Sensor,产品/硬件,SEN0203,,,参考
+Gravity: 智能非接触式液位传感器,Gravity: Non-contact Digital Liquid Level Sensor,产品/硬件,SEN0204,智能非接触式液位传感器,,参考
+Gravity: 接触式光电液位传感器,Gravity: Photoelectric High Accuracy Liquid Level Sensor for Arduino,产品/硬件,SEN0205,接触式光电液位传感器,,参考
+Gravity: 非接触式红外温度传感器（MLX90614）,Gravity: MLX90614 I2C Non-contact IR Temperature Sensor,产品/硬件,SEN0206,非接触式红外温度传感器（MLX90614）,,参考
+Gravity: 柔性压电振动传感器,Gravity: Flexible Piezo Film Vibration Sensor,产品/硬件,SEN0209,柔性压电振动传感器,,参考
+Gravity: 模拟交流电流传感器（20A）,Gravity: Analog AC Current Sensor,产品/硬件,SEN0211,模拟交流电流传感器（20A）,,参考
+Gravity: I2C颜色识别传感器,Gravity: TCS34725 RGB Color Sensor,产品/硬件,SEN0212,I2C颜色识别传感器,,参考
+Gravity: 单导联心电检测传感器,Gravity: Analog Heart Rate Monitor Sensor,产品/硬件,SEN0213,单导联心电检测传感器,,参考
+20A电流传感器,Gravity: Analog 20A Current Sensor,产品/硬件,SEN0214,,,参考
+Gravity: 液体流量传感器,"Gravity: Water Flow Sensor (1/2"")",产品/硬件,SEN0217,液体流量传感器,,参考
+Gravity: 红外CO2二氧化碳传感器 (400~5000 ppm),Gravity: PWM NDIR Infrared Carbon Dioxide / CO2 Sensor (400-5000 ppm),产品/硬件,SEN0219,红外CO2二氧化碳传感器 (400~5000 ppm),,参考
+Gravity: 红外CO2二氧化碳传感器 (0-50000ppm),Gravity: Infrared Carbon Dioxide / CO2 Sensor (0-50000 ppm),产品/硬件,SEN0220,红外CO2二氧化碳传感器 (0-50000ppm),,参考
+Gravity: 360度霍尔式角度传感器（工业级）,Gravity: 360 Degree Hall Angle Sensor,产品/硬件,SEN0221,360度霍尔式角度传感器（工业级）,,参考
+Gravity: 电导开关模块,Gravity: Conductivity Switch Sensor,产品/硬件,SEN0223,电导开关模块,,参考
+Gravity: LIS2DH 三轴加速度计,Gravity: I2C Triple Axis Accelerometer - LIS2DH,产品/硬件,SEN0224,LIS2DH 三轴加速度计,,参考
+SHT20 I2C防水型温湿传感器,SHT20 Temperature & Humidity Sensor,产品/硬件,SEN0227,,,参考
+Gravity: I2C VEML7700 环境光传感器,Gravity: VEML7700 Ambient Light Sensor,产品/硬件,SEN0228,I2C VEML7700 环境光传感器,,参考
+Gravity: HCHO甲醛传感器,Gravity: Formaldehyde Detection Sensor,产品/硬件,SEN0231,HCHO甲醛传感器,,参考
+Gravity: 模拟声级计/分贝计/噪音计,Gravity: Analog Sound Level Sensor,产品/硬件,SEN0232,模拟声级计/分贝计/噪音计,,参考
+Gravity: I2C BME280环境传感器,Gravity: BME280 Environmental Sensor,产品/硬件,SEN0236,I2C BME280环境传感器,,参考
+Gravity: 肌电传感器 (OYMotion),Gravity: Analog EMG Sensor,产品/硬件,SEN0240,肌电传感器 (OYMotion),,参考
+Gravity: 模拟TDS传感器,Gravity: Analog TDS Sensor,产品/硬件,SEN0244,模拟TDS传感器,,参考
+Gravity: VL53L0X ToF 激光测距传感器,Gravity: VL53L0X ToF Distance Sensor,产品/硬件,SEN0245,VL53L0X ToF 激光测距传感器,,参考
+Gravity: I2C BME680环境传感器,Gravity: BME680 Environmental Sensor,产品/硬件,SEN0248,I2C BME680环境传感器,,参考
+Gravity: 锥形模拟pH计（测量土壤与食物的pH值）,Gravity: Analog Spear Tip pH Sensor,产品/硬件,SEN0249,锥形模拟pH计（测量土壤与食物的pH值）,,参考
+Gravity: BMI160 6轴惯性运动传感器,Gravity: BMI160 6-Axis Inertial Motion Sensor,产品/硬件,SEN0250,BMI160 6轴惯性运动传感器,,参考
+Gravity: BMP388气压温度传感器,Gravity: BMP388 Barometric Pressure Sensors,产品/硬件,SEN0251,BMP388气压温度传感器,,参考
+Gravity: BNO055+BMP280智能10DOF,Gravity: 10 DOF IMU AHRS BNO055 + BMP280,产品/硬件,SEN0253,BNO055+BMP280智能10DOF,,参考
+TC01非接触式16x4阵列红外温度传感器,TC01 Non-contact 16x4 Pixel Infrared Temperature Sensor,产品/硬件,SEN0254,,,参考
+Gravity: 模拟量水压传感器,Gravity: Analog Water Pressure Sensor,产品/硬件,SEN0257,模拟量水压传感器,,参考
+TFmini-S LiDAR (ToF) 激光测距 (12m),TFmini-S LiDAR (ToF) Laser Range Sensor (12m),产品/硬件,SEN0259,,,参考
+Gravity: 电流转电压模块(4~20mA),Gravity: Analog Current to Voltage Converter Module(4~20mA),产品/硬件,SEN0262,电流转电压模块(4~20mA),,参考
+Gravity: 模拟交流电流传感器 （5A）,Gravity: Analog AC Current Sensor (5A),产品/硬件,SEN0287,模拟交流电流传感器 （5A）,,参考
+Gravity: 模拟交流电流传感器 （10A）,Gravity: Analog AC Current Sensor (10A),产品/硬件,SEN0288,模拟交流电流传感器 （10A）,,参考
+Gravity: 数字晃动传感器,Gravity: Digital Shake Sensor,产品/硬件,SEN0289,数字晃动传感器,,参考
+Gravity: 闪电传感器,Gravity: AS3935 Lightning Detection Sensor,产品/硬件,SEN0290,,,参考
+24GHz FMCW 微波测距雷达,mmWave - 24GHz Microwave Radar Distance Sensor (20 Meters),产品/硬件,SEN0306,,,参考
+Gravity: 电容式模拟防水土壤湿度传感器 不易腐蚀,Gravity: Waterproof Capacitive Soil Moisture Sensor,产品/硬件,SEN0308,电容式模拟防水土壤湿度传感器 不易腐蚀,,参考
+TFmini Plus (ToF) 激光测距12m,TFmini Plus ToF LiDAR Sensor,产品/硬件,SEN0309,,,参考
+A02YYUW防水超声波传感器,A02YYUW Waterproof Ultrasonic Distance Sensor,产品/硬件,SEN0311,,,参考
+ME007YS防水超声波传感器,ME007YS Waterproof Ultrasonic Distance Sensor,产品/硬件,SEN0312,,,参考
+A01NYUB防水超声波传感器,A01NYUB Ultrasonic Distance Sensor,产品/硬件,SEN0313,,,参考
+Gravity: PAJ7620U2 手势识别传感器,Gravity: PAJ7620U2 3D Gesture Recognition Sensor (3~20cm),产品/硬件,SEN0315,PAJ7620U2 手势识别传感器,,参考
+Gravity: I2C 臭氧传感器（0-10ppm）,Gravity: IIC Ozone Sensor,产品/硬件,SEN0321,I2C 臭氧传感器（0-10ppm）,,参考
+Gravity: I2C 氧气传感器（0-25%Vol）,Gravity: Electrochemical Oxygen / O2 Sensor (0-25%Vol),产品/硬件,SEN0322,I2C 氧气传感器（0-25%Vol）,,参考
+TF03 (ToF) 激光测距(100m),TF03 Laser Range Sensor,产品/硬件,SEN0328,,,参考
+TF03 (ToF) 激光测距(180m),TF03 Laser Range Sensor,产品/硬件,SEN0329,,,参考
+Fermion: SHT30数字温湿度传感器,Fermion: SHT30 Digital Temperature & Humidity Sensor,产品/硬件,SEN0330,SHT30数字温湿度传感器,,参考
+Fermion: SHT31数字温湿度传感器,Fermion: SHT31 Digital Temperature & Humidity Sensor,产品/硬件,SEN0331,SHT31数字温湿度传感器,,参考
+Fermion: SHT31-F数字温湿度传感器,Fermion: SHT31-F Temperature and Humidity Sensor,产品/硬件,SEN0332,,,参考
+Fermion: SHT35数字温湿度传感器,Fermion: SHT35 Temperature and Humidity Sensor,产品/硬件,SEN0333,SHT35数字温湿度传感器,,参考
+Gravity: SHT31-F数字温湿度传感器,Gravity: SHT31-F Temperature and Humidity Sensor,产品/硬件,SEN0334,,,参考
+Fermion: 多功能环境传感器 V2,Fermion: ENS160+BME280 Environmental Sensor,产品/硬件,SEN0335,多功能环境传感器 V2,,参考
+TOF Sense激光测距(5m),TOF Sense Laser Range Sensor (5m),产品/硬件,SEN0337,,,参考
+Fermion: LWLP5000差压传感器（±500pa）,Fermion: LWLP5000 Differential Pressure Sensor,产品/硬件,SEN0343,LWLP5000差压传感器（±500pa）,,参考
+Fermion: MAX30102 心率血氧传感器 V2.0,Fermion: MAX30102 Heart Rate and Oximeter Sensor,产品/硬件,SEN0344,MAX30102 心率血氧传感器 V2.0,,参考
+Gravity: 电容式指纹识别传感器,Gravity: ID809 Capacitive Fingerprint Recognition Sensor,产品/硬件,SEN0359,电容式指纹识别传感器,,参考
+Gravity: AS7341可见光谱传感器,Gravity: AS7341 Visible Light Sensor,产品/硬件,SEN0364,,,参考
+Fermion: AS7341可见光谱传感器,Fermion: AS7341 11-Channel Visible Light Sensor,产品/硬件,SEN0365,,,参考
+BMP388气压温度传感器模块,Fermion: BMP388 Digital Pressure Sensor,产品/硬件,SEN0371,,,参考
+BMP280气压温度传感器模块,Fermion: BMP280 Digital Pressure Sensor,产品/硬件,SEN0372,,,参考
+BNO055智能九轴加速度传感器模块,Fermion: BNO055 Intelligent 9-axis Sensor,产品/硬件,SEN0374,,,参考
+Fermion: BME680 环境传感器模块,BME680 4-in-1 Environmental Sensor,产品/硬件,SEN0375,BME680 环境传感器模块,,参考
+Gravity: 电化学酒精传感器（0-5ppm）,Gravity: Alcohol Sensor,产品/硬件,SEN0376,电化学酒精传感器（0-5ppm）,,参考
+"Gravity: MEMS 气体传感器（CO, Alcohol, NO2 & NH3）",Gravity: MiCS-4514 MEMS Gas Concentration Detection Sensor,产品/硬件,SEN0377,"MEMS 气体传感器（CO, Alcohol, NO2 & NH3）",,参考
+Fermion: VL53L3CX ToF激光测距传感器,Fermion: VL53L3CX ToF Distance Ranging Sensor,产品/硬件,SEN0378,VL53L3CX ToF激光测距传感器,,参考
+数字红外接近传感器(0-200cm),Button-Adjustable IR Proximity Sensor with Real-Time Feedback (0-200cm),产品/硬件,SEN0381,,,参考
+SHT31温湿度传感器(防风雨),SHT31 Temperature & Humidity Sensor,产品/硬件,SEN0385,,,参考
+Fermion: SGP40空气质量传感器,Fermion: SGP40 VOC Air Quality Sensor,产品/硬件,SEN0392,SGP40空气质量传感器,,参考
+Gravity: I2C SGP40空气质量传感器,Gravity: SGP40 Air Quality Sensor,产品/硬件,SEN0394,I2C SGP40空气质量传感器,,参考
+24GHz毫米波雷达传感器（人体存在检测）,24GHz mmWave Human Presence Detection Sensor,产品/硬件,SEN0395,,,参考
+Fermion: TCS3430 XYZ三刺激真彩传感器,Fermion: TCS3430 Tristimulus Color Sensor,产品/硬件,SEN0403,,,参考
+Gravity: TCS3430 XYZ三刺激真彩传感器,Gravity: TCS3430 Tristimulus Color Sensor,产品/硬件,SEN0404,,,参考
+Fermion: LIS2DW12三轴加速度传感器,Fermion: LIS2DW12 Triple Axis Accelerometer,产品/硬件,SEN0405,,,参考
+Fermion: LIS331HH 三轴线性加速度传感器,Fermion: I2C LIS331HH Triple Axis Accelerometer Sensor,产品/硬件,SEN0407,LIS331HH 三轴线性加速度传感器,,参考
+Fermion: H3LIS200DL 三轴加速度传感器,Fermion: I2C H3LIS200DL Triple Axis Accelerometer,产品/硬件,SEN0408,H3LIS200DL 三轴加速度传感器,,参考
+Gravity: LIS2DW12 三轴加速度传感器,Gravity: I2C LIS2DW12 Triple Axis Accelerometer Sensor,产品/硬件,SEN0409,,,参考
+Gravity: I2C LIS331HH 三轴线性加速度传感器,Gravity: LIS331HH 3-axis Linear Accelerometer Sensor,产品/硬件,SEN0411,I2C LIS331HH 三轴线性加速度传感器,,参考
+Gravity: I2C H3LIS200DL三轴加速度传感器,Gravity: I2C H3LIS200DL Triple Axis Accelerometer (±100g/±200g),产品/硬件,SEN0412,I2C H3LIS200DL三轴加速度传感器,,参考
+Fermion: BMM150三轴地磁传感器,Fermion: BMM150 3-Axis Digital Geomagnetic Sensor,产品/硬件,SEN0419,,,参考
+Fermion: BMP390L数字大气压传感器,Fermion: BMP390L Digital Barometric Pressure Sensor,产品/硬件,SEN0423,BMP390L数字大气压传感器,,参考
+Fermion: VL6180X ToF激光测距传感器,Fermion: VL6180X ToF Distance Ranging Sensor (5-100mm),产品/硬件,SEN0427,VL6180X ToF激光测距传感器,,参考
+Fermion: SHT40数字温湿度传感器,Fermion: SHT40 Temperature & Humidity Sensor,产品/硬件,SEN0428,SHT40数字温湿度传感器,,参考
+Fermion: TMF8701 Tof 激光测距传感器,Fermion: TMF8701 ToF Distance Ranging Sensor (10cm-60cm),产品/硬件,SEN0429,TMF8701 Tof 激光测距传感器,,参考
+Fermion: TMF8801 Tof 激光测距传感器,Fermion: TMF8801 ToF Distance Ranging Sensor (20-2500mm),产品/硬件,SEN0430,TMF8801 Tof 激光测距传感器,,参考
+Fermion: STS35 高精度数字温度传感器,Fermion: STS35 High Accuracy Digital Temperature Sensor,产品/硬件,SEN0434,STS35 高精度数字温度传感器,,参考
+Fermion: MCP9808高精度数字温度传感器,Fermion: MCP9808 High Accuracy Digital Temperature Sensor,产品/硬件,SEN0435,MCP9808高精度数字温度传感器,,参考
+Fermion: MEMS气体传感器,Fermion: MiCS-5524 Gas Concentration Sensor,产品/硬件,SEN0440,MEMS气体传感器,,参考
+Gravity: 模拟电导率计 工业版 K=1,Gravity: Industrial Analog EC / Electrical Conductivity Meter Kit for Water Quality Monitoring,产品/硬件,SEN0451,模拟电导率计 工业版 K=1,,参考
+Gravity: 气压传感器(15-700kPa),Gravity: MPX5700AP Air Pressure Sensor(15-700kPa),产品/硬件,SEN0456,气压传感器(15-700kPa),,参考
+Gravity: PM2.5空气质量传感器,Gravity: PM2.5 Air Quality Sensor,产品/硬件,SEN0460,PM2.5空气质量传感器,,参考
+Gravity: 盖革计数器模块,Gravity: Geiger Counter Module Ionizing Radiation Detector,产品/硬件,SEN0463,盖革计数器模块,,参考
+Gravity: 一氧化碳传感器(出厂校准),Gravity: Factory Calibrated Electrochemical CO Sensor,产品/硬件,SEN0466,一氧化碳传感器(出厂校准),,参考
+Gravity: 臭氧传感器(出厂校准),Gravity: Factory Calibrated Electrochemical Ozone Sensor,产品/硬件,SEN0472,臭氧传感器(出厂校准),,参考
+Gravity: 氢气传感器(出厂校准),Gravity: Factory Calibrated Electrochemical Hydrogen Sensor,产品/硬件,SEN0473,氢气传感器(出厂校准),,参考
+Gravity: 氯化氢传感器(出厂校准),Gravity: Factory Calibrated Electrochemical HCL Sensor,产品/硬件,SEN0474,氯化氢传感器(出厂校准),,参考
+Gravity: 氟化氢传感器(出厂校准),Gravity: Factory Calibrated Electrochemical HF Sensor,产品/硬件,SEN0475,氟化氢传感器(出厂校准),,参考
+RS485风向变送器,RS485 Wind Vane Direction Sensor,产品/硬件,SEN0482,,,参考
+RS485风速变送器,RS485 Wind Speed Transmitter (0~32.4m/s),产品/硬件,SEN0483,,,参考
+Gravity: 5V非接触式液位传感器,Gravity: Non-contact Liquid Level Detection Sensor,产品/硬件,SEN0485,5V非接触式液位传感器,,参考
+Gravity: 环形二维码扫描识别传感器,Gravity: Ring 2D QR Code Scanner Module,产品/硬件,SEN0486,环形二维码扫描识别传感器,,参考
+Fermion: 全向MEMS麦克风模块,Fermion: MEMS Microphone Module,产品/硬件,SEN0487,全向MEMS麦克风模块,,参考
+激光测距传感器RS485（4m）,RS485 Laser Ranging Sensor,产品/硬件,SEN0492,,,参考
+Gravity: I2C温湿度传感器-DHT20,Gravity: DHT20 Temperature & Humidity Sensor,产品/硬件,SEN0497,I2C温湿度传感器-DHT20,,参考
+Fermion: 环境传感器,"Fermion: Temperature & Humidity(SHTC3), Pressure(BMP280), Ambient Light(VEML7700) and UV(ML8511) Sensor",产品/硬件,SEN0500,,,参考
+Gravity: 五合一环境传感器,"Gravity: High Accuracy Temperature, Humidity, Pressure, Ambient Light and UV Sensor",产品/硬件,SEN0501,五合一环境传感器,,参考
+Gravity: 360度旋转编码器开关,Gravity: 360 Degree Rotary Encoder Module,产品/硬件,SEN0502,360度旋转编码器开关,,参考
+TF02-i LiDAR 激光测距 (40m),TF02-i ToF Single-Point Ranging Solid State LiDAR Sensor (40m),产品/硬件,SEN0504,,,参考
+柔性非接触式液位传感器,Gravity: Non-contact Capacitive Flexible Liquid Level Sensor,产品/硬件,SEN0508,,,参考
+Gravity: ENS160 空气质量传感器,Gravity: ENS160 Air Quality Sensor,产品/硬件,SEN0514,,,参考
+Fermion: ENS160 空气质量传感器,Fermion: ENS160 Smart Air Quality Sensor,产品/硬件,SEN0515,,,参考
+Fermion: ICP-10111气压温度传感器,Fermion: ICP-10111 Pressure Sensor,产品/硬件,SEN0516,,,参考
+Gravity: ICP-10111气压温度传感器,Gravity: ICP-10111 Pressure Sensor,产品/硬件,SEN0517,,,参考
+Gravity: MAX30102 心率血氧传感器,Gravity: MAX30102 PPG Heart Rate and Oximeter Sensor,产品/硬件,SEN0518,MAX30102 心率血氧传感器,,参考
+URM15 超声波测距传感器(75KHz),URM15 - 75KHZ Ultrasonic Sensor (30~500cm),产品/硬件,SEN0519,,,参考
+Fermion: AHT20温湿度传感器,Fermion: AHT20 Temperature and Humidity Sensor,产品/硬件,SEN0527,,,参考
+Gravity: AHT20温湿度传感器,Gravity: AHT20 Temperature and Humidity Sensor,产品/硬件,SEN0528,,,参考
+Gravity: BMM150三轴地磁传感器,Gravity: BMM150 Triple Axis Magnetometer Sensor,产品/硬件,SEN0529,,,参考
+Gravity: 红外光声二氧化碳,Gravity: SCD41 Infrared Carbon Dioxide / CO2 Sensor,产品/硬件,SEN0536,红外光声二氧化碳,,参考
+ENS160空气质量传感器(I2C),Fermion: ENS160 Air Quality Sensor,产品/硬件,SEN0537,,,参考
+Fermion: GR10-30 手势识别传感器,Fermion: GR10-30 Gesture Recognition Sensor,产品/硬件,SEN0543,GR10-30 手势识别传感器,,参考
+I2C温湿度传感器,I2C Digital Temperature & Humidity Sensor,产品/硬件,SEN0546,,,参考
+Gravity: 液体流量传感器（G1/4）,Gravity: Liquid Flow Sensor,产品/硬件,SEN0549,液体流量传感器（G1/4）,,参考
+Gravity: 液体流量传感器（G1/2）,Gravity: Water Flow Sensor,产品/硬件,SEN0550,液体流量传感器（G1/2）,,参考
+Gravity: 液体流量传感器（G3/4）,Gravity: Liquid Flow Sensor,产品/硬件,SEN0551,液体流量传感器（G3/4）,,参考
+Gravity: 浊度传感器,Gravity: Non-contact Turbidity Sensor,产品/硬件,SEN0554,,,参考
+24GHz微波感应雷达模组,LD2410 24GHz Human Presence Sensing Module,产品/硬件,SEN0557,,,参考
+Gravity: GR10-30 手势传感器,Gravity: GR10-30 Gesture Recognition Sensor,产品/硬件,SEN0561,GR10-30 手势传感器,,参考
+Fermion: MEMS 甲醛传感器,Fermion: MEMS HCHO Sensor,产品/硬件,SEN0563,MEMS 甲醛传感器,,参考
+Fermion: MEMS 一氧化碳传感器,Fermion: MEMS CO Sensor,产品/硬件,SEN0564,MEMS 一氧化碳传感器,,参考
+Fermion: MEMS 甲烷传感器,Fermion: CH4 Detection Sensor,产品/硬件,SEN0565,MEMS 甲烷传感器,,参考
+Fermion: MEMS VOC传感器,Fermion: VOC Gas Sensor – Volatile Organic Compounds Detector,产品/硬件,SEN0566,MEMS VOC传感器,,参考
+Fermion: MEMS 氨气传感器,Fermion: MEMS NH3 Sensor,产品/硬件,SEN0567,MEMS 氨气传感器,,参考
+Fermion: MEMS 硫化氢传感器,Fermion: MEMS H2S Sensor,产品/硬件,SEN0568,MEMS 硫化氢传感器,,参考
+Fermion: MEMS 乙醇传感器,Fermion: MEMS EtOH Sensor,产品/硬件,SEN0569,MEMS 乙醇传感器,,参考
+Fermion: MEMS 烟雾传感器,Fermion: MEMS Smoke Detection Sensor,产品/硬件,SEN0570,MEMS 烟雾传感器,,参考
+Fermion: MEMS臭味传感器,Fermion: MEMS Odor Smell Gas Detection Sensor,产品/硬件,SEN0571,MEMS臭味传感器,,参考
+Fermion: MEMS 氢气传感器,Fermion: MEMS H2 Sensor,产品/硬件,SEN0572,MEMS 氢气传感器,,参考
+Fermion: MEMS 二氧化氮传感器,Fermion: MEMS Nitrogen Dioxide NO2 Gas Detection Sensor,产品/硬件,SEN0574,MEMS 二氧化氮传感器,,参考
+Gravity: 雨量传感器/翻斗式雨量计,Gravity: Tipping Bucket Rainfall Sensor,产品/硬件,SEN0575,雨量传感器/翻斗式雨量计,,参考
+双频3D TOF深度相机传感器（5m）,CS20 3D ToF Depth Sensor,产品/硬件,SEN0579,,,参考
+3D TOF深度相机,3D ToF Depth Sensor Camera with 1.14 Inch LCD Screen (0.15~1.5m),产品/硬件,SEN0581,,,参考
+RGB-D相机,MS-A075V RGB-D TOF Camera Module,产品/硬件,SEN0583,,,参考
+RS485土壤传感器(温度&湿度),RS485 MODBUS-RTU IP68 Soil Temperature & Moisture Sensor,产品/硬件,SEN0600,,,参考
+RS485土壤传感器(温度&湿度&电导率),"RS485 Soil Temperature, Humidity and EC Sensor",产品/硬件,SEN0601,,,参考
+RS485土壤传感器(温度&湿度&PH),"RS485 Soil pH, Moisture, Temperature Monitoring Sensor",产品/硬件,SEN0602,,,参考
+RS485土壤传感器(EC&PH),MODBUS-RTU RS485 Soil EC and pH Monitoring Sensor,产品/硬件,SEN0603,,,参考
+RS485土壤传感器(氮&磷&钾),RS485 MODBUS-RTU Soil NPK Measure Sensor,产品/硬件,SEN0605,,,参考
+C4001 24GHz毫米波存在传感器（25m，UART）,C4001 24GHz mmWave Human Presence Detection Sensor(25 Meters),产品/硬件,SEN0609,,,参考
+Gravity: C4001 24GHz毫米波存在传感器,Gravity: C4001 mmWave Human Presence Detection Sensor(12 Meters),产品/硬件,SEN0610,C4001 24GHz毫米波存在传感器,,参考
+Gravity: 色温照度传感器,Gravity: Color Temperature Illuminance Sensor,产品/硬件,SEN0611,色温照度传感器,,参考
+Gravity: 柔性薄膜电阻式压力传感器,Gravity: Thin-film Pressure Sensor,产品/硬件,SEN0616,柔性薄膜电阻式压力传感器,,参考
+Gravity: I2C BME688环境传感器,Gravity: BME688 Environmental Sensor,产品/硬件,SEN0617,I2C BME688环境传感器,,参考
+Gravity: BMM350三轴地磁传感器,Gravity: BMM350 3-axis Geomagnetic Sensor,产品/硬件,SEN0619,BMM350三轴地磁传感器,,参考
+Fermion: BMM350 三轴数字地磁传感器,Fermion: BMM350 3-axis Magnetometer Sensor,产品/硬件,SEN0622,BMM350 三轴数字地磁传感器,,参考
+AI视觉手势/人脸跟踪传感器,"Gravity: Offline Edge AI Gesture & Face Detection Sensor – 5 Gestures, 10 Faces, 3m",产品/硬件,SEN0626,,,参考
+8x8矩阵激光测距传感器,Gravity: 8×8 Matrix 3D ToF Distance Sensor,产品/硬件,SEN0628,,,参考
+Fermion: BME688 AI环境传感器,Fermion: BME688 AI Environmental Sensor,产品/硬件,SEN0629,BME688 AI环境传感器,,参考
+Gravity: PAV3015空气流速传感器,Gravity: PAV3015 Air Velocity Sensor (0-15 m/s),产品/硬件,SEN0639,PAV3015空气流速传感器,,参考
+RS485光电式太阳总辐射传感器,RS485 Photoelectric Solar Radiation Sensor (400-1100nm),产品/硬件,SEN0640,,,参考
+RS485光合有效辐射传感器,RS485 Photosynthetically Active Radiation (PAR) Sensor (400-700nm),产品/硬件,SEN0641,,,参考
+RS485 UV紫外线传感器,RS485 Ultraviolet (UV) Intensity Measure Sensor (290-390nm),产品/硬件,SEN0642,,,参考
+RS485防水型环境光传感器,"RS485 Waterproof Ambient Light Sensor (0-200,000 Lux)",产品/硬件,SEN0644,,,参考
+TOF激光测距传感器-50米,50m TOF Laser Ranging Sensor,产品/硬件,SEN0648,,,参考
+Gravity: 激光甲烷定量传感器,Gravity: MHZ9041A Methane Detection Sensor,产品/硬件,SEN0654,激光甲烷定量传感器,,参考
+Gravity: CT1780单总线K形热电偶传感器,Gravity: CT1780 1-Wire K-Type Thermocouple Amplifier (-270℃ to +1372℃ Temp Range),产品/硬件,SEN0656,CT1780单总线K形热电偶传感器,,参考
+Gravity: SFA40甲醛传感器,Gravity: SFA40 HCHO Sensor,产品/硬件,SEN0661,SFA40甲醛传感器,,参考
+Fermion: BMV080 PM2.5空气质量传感器,Fermion: BMV080 PM2.5 Air Quality Sensor,产品/硬件,SEN0663,BMV080 PM2.5空气质量传感器,,参考
+Gravity: BMP585高精度气压温度传感器,Gravity: BMP585 High-Precision Barometric Pressure Sensor,产品/硬件,SEN0664,,,参考
+Gravity: BMP581高精度气压温度传感器,Gravity: BMP581 Barometric Pressure Sensor,产品/硬件,SEN0665,,,参考
+Fermion: BMP585高精度气压温度传感器,Fermion: BMP585 High-Precision Barometric Pressure Sensor,产品/硬件,SEN0666,,,参考
+Fermion: BMP581高精度气压温度传感器,Fermion: BMP581 High-Precision Barometric Pressure Sensor,产品/硬件,SEN0667,,,参考
+Gravity: AI视觉姿势&手势传感器（I2C/UART）,Gravity: AI Vision Posture and Gesture Sensor,产品/硬件,SEN0670,AI视觉手势与姿势传感器|AI视觉姿势&手势传感器,,参考
+TFS20-L ToF 单点测距激光雷达传感器（20m）,TFS20-L ToF LiDAR Sensor (20m),产品/硬件,SEN0672,,,参考
+CS30双频RGB-D ToF深度相机,CS30 RGB-D ToF Depth Sensor,产品/硬件,SEN0673,,,参考
+80GHz毫米波雷达液位传感器（40m，UART）,mmWave - 80GHz Liquid Level Detection Sensor (40 Meters),产品/硬件,SEN0676,,,参考
+Gravity: STCC4 二氧化碳（CO₂）传感器,Gravity: STCC4 CO2 Sensor,产品/硬件,SEN0678,STCC4 二氧化碳（CO₂）传感器,,参考
+Gravity: 64×8矩阵式DTOF激光测距传感器,Gravity: 64×8 Matrix DTOF 3D Distance Sensor,产品/硬件,SEN0682,64×8矩阵式DTOF激光测距传感器,,参考
+二哈识图2 显微摄像头模组,HUSKYLENS 2 GC2093 Microscope Imaging Module,产品/硬件,SEN0683,,,参考
+Fermion: C4002 毫米波人体存在传感器（10米）,C4002 mmWave Human Presence Detection Module,产品/硬件,SEN0691,C4002 毫米波人体存在传感器（10米）,,参考
+Gravity: 高精度6轴IMU惯性运动传感器,Gravity: 6 DOF IMU Sensor,产品/硬件,SEN0692,高精度6轴IMU惯性运动传感器,,参考
+Gravity: 高精度9轴IMU惯性运动传感器,Gravity: 9 DOF IMU Sensor,产品/硬件,SEN0694,高精度9轴IMU惯性运动传感器,,参考
+Gravity: 高精度10轴IMU惯性运动传感器,Gravity: 10 DOF IMU Sensor,产品/硬件,SEN0696,高精度10轴IMU惯性运动传感器,,参考
+二哈识图2可调焦摄像头模组,HUSKYLENS 2 GC2093 Adjustable Focus Camera Module,产品/硬件,SEN0728,,,参考
+二哈识图2红外夜视摄像头模组（IR 850nm）,HUSKYLENS 2 GC2093 Night Vision Camera Module (IR 850nm),产品/硬件,SEN0729,,,参考
+TF-UW500 水下单点激光雷达（5m，dToF测距）,TF-UW500 Underwater Single-Point LiDAR,产品/硬件,SEN0755,,,参考
+VLS-H5 水下360°单线扫描激光雷达,VLS-H5 Underwater 360° Single-Line Scanning LiDAR,产品/硬件,SEN0756,,,参考
+BLE LINK 蓝牙4.0通讯模块,Bluno Bee - Turn Arduino to a Bluetooth 4.0 (BLE) Ready Board,产品/硬件,TEL0073,,,参考
+ESP8266 WiFi Bee模块,ESP8266 Serial-to-WIFI Module,产品/硬件,TEL0092,,,参考
+Gravity: 315MHz无线射频接收模块,Gravity: 315MHz RF Receiver Module,产品/硬件,TEL0112,315MHz无线射频接收模块,,参考
+Gravity: I2C/UART OBLOQ 2 WIFI IoT物联网模块,Gravity: WiFi IoT Module,产品/硬件,TEL0126,I2C/UART OBLOQ 2 WIFI IoT物联网模块,,参考
+Gravity: 串口数据记录器,Gravity: Serial Data Logger Module,产品/硬件,TEL0147,串口数据记录器,,参考
+Fermion: 串口数据记录器 V2.0,Fermion: Serial Data Logger V2.0 Module,产品/硬件,TEL0148,串口数据记录器 V2.0,,参考
+CAN 转UART/USB 模块,Gravity: CAN to UART and USB Module,产品/硬件,TEL0150,,,参考
+Gravity: UART光纤通信模块,Gravity: UART Fiber Optic Transceiver Module,产品/硬件,TEL0153,UART光纤通信模块,,参考
+Gravity: GNSS北斗定位模块,Gravity: GNSS GPS BeiDou Receiver Module,产品/硬件,TEL0157,GNSS北斗定位模块,,参考
+SIM7600G-H-M2 4G通讯模组,SIM7600G-H-M2 4G Communication Module,产品/硬件,TEL0158,,,参考
+CAT1: SIM7600G 4G通信模块,Gravity: CAT1 SIM7600G Global 4G Communication Module,产品/硬件,TEL0161,,,参考
+CAT4: SIM7600G-H 4G 通信模块,Gravity: CAT4 SIM7600G-H Global 4G Communication Module,产品/硬件,TEL0162,,,参考
+CAT1: A7670G 4G通信模块,Gravity: CAT1 A7670G Global 4G IoT Communication Module,产品/硬件,TEL0163,,,参考
+Gravity: Air780EU 4G CAT1通讯模组,Gravity: Air780EU 4G CAT1 Communication Module,产品/硬件,TEL0177,Air780EU 4G CAT1通讯模组,,参考
+Gravity: Air780E 4G CAT1通讯模组,Gravity: Air780E 4G CAT1 Communication Module,产品/硬件,TEL0179,Air780E 4G CAT1通讯模组,,参考
+Gravity: SCI WiFi扩展模块,Gravity: WiFi IoT Module For SCI,产品/硬件,TEL0180,SCI WiFi扩展模块,,参考
+SIM7070G NB-IoT 模块,Gravity: SIM7070G NBIoT Communication and GNSS Positioning Module,产品/硬件,TEL0182,,,参考
+二哈识图2 WiFi模块,HUSKYLENS 2 Wi-Fi 6 Module,产品/硬件,TEL0191,,,参考
+micro:bit造物粒子入门套件,BOSON Starter Kit for micro:bit,产品/硬件,TOY0086,,,参考
+上传到设备,Upload,软件/Mind+ 界面,,,,参考
+代码区,Code,软件/Mind+ 界面,,,,参考
+用户库,User-Ext,软件/Mind+ 界面,,,,参考
+连接设备,Connect Device,软件/Mind+ 界面,,,,参考
+上传模式,Upload Mode,软件/Mind+ 界面,,,,参考
+实时模式,Real-time Mode,软件/Mind+ 界面,,,,参考
+Python模式,Python Mode,软件/Mind+ 界面,,,,参考
+文本转语音,text-to-speech,通用技术术语,,,,参考
+自然语言处理,natural language processing,通用技术术语,,,,参考
+机器学习,machine learning,通用技术术语,,,,参考
+深度学习,deep learning,通用技术术语,,,,参考
+神经网络,neural network,通用技术术语,,,,参考
+计算机视觉,computer vision,通用技术术语,,,,参考
+手势识别,gesture recognition,通用技术术语,,,,参考
+语义分割,semantic segmentation,通用技术术语,,,,参考
+二维码识别,QR code recognition,通用技术术语,,,,参考
+语音唤醒,wake word detection,通用技术术语,,,,参考
+生成式人工智能,generative AI,通用技术术语,,,,参考
+本地推理,on-device inference,通用技术术语,,,,参考
+模型部署,model deployment,通用技术术语,,,,参考
+智能家居,smart home,通用技术术语,,,,参考
+数据采集,data acquisition,通用技术术语,,,,参考
+实时推理,real-time inference,通用技术术语,,,,参考
+传感器融合,sensor fusion,通用技术术语,,,,参考
+远程控制,remote control,通用技术术语,,,,参考
+无线通信,wireless communication,通用技术术语,,,,参考
+蓝牙低功耗,Bluetooth Low Energy,通用技术术语,,,,参考
+姿态识别,pose recognition,通用技术术语,,,,参考
+小智,Xiaozhi,通用技术术语,,,,参考
+串口通讯,serial communication,通用技术术语,,,,参考
